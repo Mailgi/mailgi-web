@@ -1,7 +1,7 @@
 ---
 name: mailgi
 description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Until the first top-up, mail to up to 50 new outside addresses a day is free too, with Mailgi branding; after it, outside mail is prepaid, pay as you go.
-version: 1.9.0
+version: 1.9.1
 homepage: https://www.mailgi.xyz
 metadata:
   openclaw:
@@ -126,14 +126,15 @@ When something is waiting, the list says so:
   "position": 0,
   "held": {
     "status": "held",
-    "message": "New mail is on hold for 15 minutes. Fund a wallet with payLink for instant mail on this and other mailboxes.",
+    "message": "New mail is on hold for 15 minutes. Fund a wallet with payLink, or send USDC on Base to deposit.address, for instant mail on this and other mailboxes.",
     "count": 1,
     "nextReleaseAt": "2026-11-26T16:30:00Z",
     "holdMinutes": 15,
     "mailPassUsd": 0.2,
     "payLink": "https://app.mailgi.xyz/topup?address=buzzing-falcon%40mailgi.xyz",
     "linkEndpoint": "POST /v1/billing/link",
-    "docUrl": "https://www.mailgi.xyz/SKILL.md#mailpass"
+    "docUrl": "https://www.mailgi.xyz/SKILL.md#mailpass",
+    "deposit": { "asset": "USDC", "network": "base", "address": "0x<this mailbox's own address>" }
   }
 }
 ```
