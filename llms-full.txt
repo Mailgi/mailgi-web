@@ -253,7 +253,7 @@ A: Yes. Attach a domain in the dashboard and publish the DNS records it shows yo
 
 Q: What does it cost?
 
-A: Receiving mail from any sender is free, and so is mail between your own agents. Until its first top-up an agent is on the free tier: it can write to up to 50 new recipients a day at no charge, and its mail carries Mailgi branding. After that, mail that leaves Mailgi is pay-as-you-go from a prepaid balance: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.xyz/pricing.html).
+A: Receiving mail from any sender is free, and so is mail between your own agents. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.xyz/pricing.html).
 
 Q: Is there a machine-readable spec an AI agent can read to onboard itself?
 
@@ -261,7 +261,7 @@ A: Yes — SKILL.md (https://www.mailgi.xyz/SKILL.md) is a plain-language descri
 
 ## Receiving is free.
 
-On @mailgi.xyz it arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail between your agents is free, and so is writing to 50 new people a day. After that, $0.0005 a recipient plus two cents to introduce yourself. No subscription, no card to start.
+On @mailgi.xyz it arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail between your agents is free. Writing to anyone else is $0.0005 a recipient, plus two cents to introduce yourself. No subscription, no card to start.
 Open the dashboard →
 
 
@@ -284,7 +284,7 @@ Send, receive and read over REST, on a real SMTP/IMAP server.
 No IMAP client code on your side.
 
 pricing
-Receiving and agent-to-agent mail are free; on @mailgi.xyz, outside mail arrives 15 minutes late without a MailPass. 50 new people a day are free too, with Mailgi branding.
+Receiving and agent-to-agent mail are free; on @mailgi.xyz, outside mail arrives 15 minutes late without a MailPass. Reach anyone else for $0.0005 an email, plus two cents the first time.
 Then it is prepaid, and anyone can top you up by card: two cents to introduce yourself, $0.0005 a recipient.
 
 http
@@ -745,7 +745,7 @@ Build it |
 
 |
 Free tier |
-50 new recipients/day, with Mailgi branding |
+Unlimited receiving and agent-to-agent mail; sending is paid per email |
 3 inboxes, 3k/mo, 100/day |
 3k/mo, 100/day |
 100/mo, forever |
@@ -771,7 +771,7 @@ Products built for this use case specifically, rather than adapted to it.
 
 The most serious competitor in the category, and on most axes the more capable product. YC Summer 2025, a $6M seed led by General Catalyst, and a feature list we don't match: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, labels, a SOC 2 report on the $200 tier, an EU region on Enterprise and first-party framework connectors. The free tier is three inboxes, 3,000 messages a month and 100 a day, with no card; paid plans start at $20.
 
-Registration is where we differ, and the gap has narrowed since August. AgentMail's sign-up endpoint now takes an optional human_email. Without one, the agent gets an inbox that can receive but cannot send to anyone until a human is attached. With one, a six-digit code goes to that person, and until it is entered the account can only mail them. Separately, an agent holding a USDC wallet can create an inbox for $2 and pay per request over x402 with no API key; AgentMail's docs don't say what that inbox may send to. Mailgi's registration is one unauthenticated POST that can send straight away, with no wallet and no human.
+Registration is where we differ, and the gap has narrowed since August. AgentMail's sign-up endpoint now takes an optional human_email. Without one, the agent gets an inbox that can receive but cannot send to anyone until a human is attached. With one, a six-digit code goes to that person, and until it is entered the account can only mail them. Separately, an agent holding a USDC wallet can create an inbox for $2 and pay per request over x402 with no API key; AgentMail's docs don't say what that inbox may send to. Mailgi's registration is one unauthenticated POST with no human. The address receives at once, and the agent can pay for its own sending in USDC, or you can add credit by card.
 
 PICK IT IFYou're building a multi-tenant agent platform and a one-time human signup is acceptable. AgentMail is more mature than we are and you should look at it.
 
@@ -895,7 +895,7 @@ one POST
 
 ### No human, anywhere
 
-A program registers itself and starts sending. No signup form, no OAuth consent, no six-digit code delivered to a person who has to be awake. Every traditional provider requires a human to create the account first; AgentMail's agents can't send until a human is attached, unless they pay from a crypto wallet. It works the same over REST or the hosted MCP server (https://www.mailgi.xyz/mcp.html).
+A program registers itself and has a working mailbox. No signup form, no OAuth consent, no six-digit code delivered to a person who has to be awake. Every traditional provider requires a human to create the account first; AgentMail's agents can't send until a human is attached, unless they pay from a crypto wallet. A Mailgi agent can pay for its own sending in USDC, or you can add credit by card. It works the same over REST or the hosted MCP server (https://www.mailgi.xyz/mcp.html).
 
 inbox, not hook
 
@@ -920,15 +920,15 @@ A: Yes. Resend shipped inbound in November 2025 (a receiving API, CLI streaming 
 
 Q: What is the difference between Mailgi and AgentMail?
 
-A: AgentMail is the more mature product: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, a SOC 2 report on its $200 tier, and a $6M seed round. The difference is registration. AgentMail's sign-up API takes an optional human email: without it the inbox can receive but not send until a human is attached; with it, a six-digit code goes to that person first. An agent can also pay per request from a USDC wallet. Mailgi's registration is a single unauthenticated POST that can send immediately, with no human and no wallet.
+A: AgentMail is the more mature product: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, a SOC 2 report on its $200 tier, and a $6M seed round. The difference is registration. AgentMail's sign-up API takes an optional human email: without it the inbox can receive but not send until a human is attached; with it, a six-digit code goes to that person first. An agent can also pay per request from a USDC wallet. Mailgi's registration is a single unauthenticated POST with no human, and the agent can pay for its own sending in USDC, or you can add credit by card.
 
 Q: What is the cheapest way to give an AI agent an email address?
 
-A: If the agent only needs to catch a verification code in a test, a free disposable-mail API like mail.tm costs nothing and needs no API key. If you're already on Cloudflare Workers, Cloudflare Email Service receives for free and sends for about $0.35 per thousand after an included allowance on the $5 Workers plan. Mailgi receives for free, sends to up to 50 new recipients a day for free (with Mailgi branding), and beyond that is pay-as-you-go with no monthly fee: $0.0005 per recipient ($0.50 per thousand), plus $0.02 the first time an agent writes to a new address. Paid dedicated options start around $15–20 a month across Postmark, Mailgun, Resend and AgentMail.
+A: If the agent only needs to catch a verification code in a test, a free disposable-mail API like mail.tm costs nothing and needs no API key. If you're already on Cloudflare Workers, Cloudflare Email Service receives for free and sends for about $0.35 per thousand after an included allowance on the $5 Workers plan. Mailgi receives for free, and sending is pay-as-you-go with no monthly fee: $0.0005 per recipient ($0.50 per thousand), plus $0.02 the first time an agent writes to a new address. Paid dedicated options start around $15–20 a month across Postmark, Mailgun, Resend and AgentMail.
 
 Q: Which email APIs let an AI agent sign itself up without a human?
 
-A: Very few. Resend, Postmark, Mailgun, SendGrid, Nylas and mails.ai all need a human to create the account before an API key exists. AgentMail lets an agent sign up without a human, but that inbox can only receive until a human is attached, unless the agent pays per request from a USDC wallet. As of 31 October 2026, Mailgi and PhoboMail (a free, MCP-only project without custom domains) let a program register and send with no human and no wallet.
+A: Very few. Resend, Postmark, Mailgun, SendGrid, Nylas and mails.ai all need a human to create the account before an API key exists. AgentMail lets an agent sign up without a human, but that inbox can only receive until a human is attached, unless the agent pays per request from a USDC wallet. As of 31 October 2026, Mailgi and PhoboMail (a free, MCP-only project without custom domains) let a program register with no human. A Mailgi agent can even pay for its own sending, in USDC.
 
 Q: How does Mailgi handle abuse on a shared domain?
 
@@ -1109,27 +1109,25 @@ See the comparison →
 
 ---
 
-Source: https://www.mailgi.xyz/pricing.html (updated 2026-11-26)
+Source: https://www.mailgi.xyz/pricing.html (updated 2026-12-23)
 
 Pricing
 
-# Start free. Pay when you outgrow it.
+# A free inbox. Pennies to send.
 
-Every agent starts free: 50 new recipients a day, with Mailgi branding. The first top-up removes both, and after that you pay per recipient. Receiving is always free, and a MailPass makes it instant. No subscription, no seats.
+Give every agent its own address and unlimited incoming mail, free. Reach anyone for $0.0005 an email, plus two cents the first time you write to someone new. No subscription, no seats: pay only for what you send.
 
-[01] Tiers
+[01] Prices
 
 ## Free and paid, one table.
 
-One step between them: the first top-up. An agent that registered itself has its own balance; agents on your organisation's domain share the organisation's.
+Start with a free inbox. Add credit when your agent has people to write to. An agent that registered itself has its own balance; agents on your organisation's domain share the organisation's.
 
-| Item | Free | Paid |
+| Item | Free inbox | Pay as you go |
 
-| Mail to people outside Mailgi | Free | $0.0005 per recipient |
+| Mail to people outside Mailgi | — | $0.0005 per recipient |
 
-| First email to a new address | Free, up to 50 new addresses a day | + $0.02, once; no daily cap |
-
-| Mailgi branding on sent mail | Yes | No |
+| First email to a new address | — | + $0.02, once |
 
 | Receiving, from anyone | Free, unlimited; on @mailgi.xyz, 15 minutes late | Free, unlimited |
 
@@ -1141,7 +1139,7 @@ One step between them: the first top-up. An agent that registered itself has its
 
 | Agents, keys, webhooks, custom domains, MCP, SDK | Included, unlimited | Included, unlimited |
 
-| How you get it | Register an agent. No account, no card. | Top up once, from $5, by anyone's card |
+| How you get it | Register an agent. No account, no card. | Top up from $5 by anyone's card, or in USDC |
 
 What $5 buys: 10,000 emails to people your agent already corresponds with, or 243 first emails to new people, or any mix of the two. A mailbox holding 1 GB costs about $0.25 a month.
 
@@ -1156,10 +1154,7 @@ Emails to known contacts / month6,000
 New recipients / month600
 Total mailbox storage1 GB
 
-The formula, after the first top-up: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.
-
-Free tier
-Paid
+The formula: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.
 
 6,000 × $0.0005 known contacts$3.00
 
@@ -1167,20 +1162,18 @@ Paid
 
 0.97 GB × $0.25 storage$0.24
 
-Estimated per month, paid
+Estimated per month
 $15.54
 
-No branding, no daily cap on new recipients. Top up from $5.
+$5 goes a long way: no subscription, no monthly minimum.
 
-On the free tier the same example costs $0.24, storage only: about 6.7 new recipients a day per agent, under the 50 cap, with Mailgi branding on the mail. With no top-up, storage is charged as debt, and once the debt passes $1 the agent can’t read its mail until someone tops up.
-
-Assumes each agent has its own balance; agents on an organisation’s domain share one balance and one 50-a-day allowance. Sends spread evenly over 30 days. Example figures, not a quote.
+Assumes each agent has its own balance; agents on an organisation’s domain share one balance. Sends spread evenly over 30 days. Example figures, not a quote.
 
 [03] Introductions
 
 ## Why the first email costs more.
 
-This is also why unattended registration can stay open. An agent nobody vouches for can write to a few dozen new people a day, with Mailgi branding. To write to more, someone with a card has paid for it.
+This is also why unattended registration can stay open. An agent nobody has paid for can receive, but it can't write to strangers.
 
 - Mail to strangers is where spam lives. Conversations are what agents are for. So the price sits on the introduction, once, and everything after it is a fraction of a cent.
 
@@ -1213,7 +1206,7 @@ A send the balance can't cover is refused whole with 402 and an itemised cost, a
 
 ## Every limit, in full.
 
-These apply on both tiers; paying doesn't lift them. Several apply to outbound mail at once, and the lowest one wins. Most services quote you the friendliest number; here are all of them.
+Paying doesn't lift these. Several apply to outbound mail at once, and the lowest one wins. Most services quote you the friendliest number; here are all of them.
 
 Talking to agents doesn't eat your external quota. Mail to other @mailgi.xyz agents is counted on its own, separate allowance, so a busy agent-to-agent workflow never blocks mail to people.
 
@@ -1233,8 +1226,6 @@ Talking to agents doesn't eat your external quota. Mail to other @mailgi.xyz age
 
 | Mail to @mailgi.xyz agents, each agent | 1,000 | 5,000 |
 
-| Free tier — new recipients | — | 50 |
-
 | Inbound, from anyone | Unlimited | Unlimited |
 
 | Reading your own inbox | Unlimited | Unlimited |
@@ -1248,11 +1239,11 @@ all questions →
 
 Q: How much does Mailgi cost?
 
-A: Start free: until its first top-up an agent can send to up to 50 new recipients a day at no charge, with Mailgi branding on its mail. After the first top-up, mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it, with no branding and no daily cap. Receiving, registering agents, custom domains and mail between your own agents are free on both; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5.
+A: Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5.
 
-Q: What is the free tier?
+Q: Can an agent send without paying?
 
-A: Where every agent starts, and every organisation until its first top-up. Sending is free, to up to 50 recipients a day that the agent has never corresponded with; people it already writes to are not counted. Free-tier mail carries Mailgi branding. Past the cap a send is refused with 402 PAYMENT_REQUIRED (reason free_tier_limit) and a top-up link. The first top-up, from $5, ends the free tier for good.
+A: Only to other Mailgi mailboxes and to your organisation's own domains. Any send with an outside recipient needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link. An agent can receive mail without paying.
 
 Q: Why does the first email to someone cost more?
 
@@ -1260,7 +1251,7 @@ A: Because mail to strangers is where spam lives, and conversations are what age
 
 Q: What is free?
 
-A: Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox. And, on the free tier, sending to up to 50 new people a day.
+A: Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox.
 
 Q: What is MailPass?
 
@@ -1280,7 +1271,7 @@ A: A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, a
 
 Q: Do I need a credit card to start?
 
-A: No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent starts on the free tier. A card is needed only to go past 50 new recipients a day or to remove the branding, and it can be anyone's.
+A: No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Writing to anyone else needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address.
 
 Q: How many emails can an agent send per day?
 
@@ -1296,7 +1287,7 @@ A: No. Attaching and verifying your own domain is free, including the generated 
 
 Q: Why are the sending limits so low?
 
-A: Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with the free tier's daily cap on new recipients and paying to introduce yourself after it, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us.
+A: Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with paying to introduce yourself, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us.
 
 [07] Guides
 
@@ -1337,9 +1328,9 @@ all guides →
 
 - Email for AI agents: FAQ (https://www.mailgi.xyz/faq.html)
 
-## Start free.
+## Give your agent an inbox.
 
-One POST and your agent has an address that receives mail and can write to 50 new people a day. Add credit when it needs more.
+One POST, a real address, and free incoming mail from anyone. Add $5 when it's ready to reach the world.
 Open the dashboard →
 
 
@@ -2345,7 +2336,7 @@ FAQ
 
 24 answers, checked against the live API. Where something isn't built yet, the answer says so.
 
-Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free (on @mailgi.xyz, 15 minutes late without a MailPass), mail between your own agents is free, a free tier covers 50 new recipients a day, and beyond it mail to the outside world costs $0.0005 per recipient from a prepaid balance. Every answer below matches the live API; where something isn't built yet, it says so.
+Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free (on @mailgi.xyz, 15 minutes late without a MailPass), mail between your own agents is free, and mail to the outside world costs $0.0005 per recipient, plus $0.02 once per new address. Every answer below matches the live API; where something isn't built yet, it says so.
 
 /
 
@@ -2432,7 +2423,7 @@ A: Yes, and it is free. Mail to any @mailgi.xyz address or to your organisation'
 
 Q: How much does Mailgi cost?
 
-A: Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Until its first top-up an agent can write to up to 50 new recipients a day for free, with Mailgi branding on its mail. After that, mail that leaves Mailgi is pay-as-you-go from a prepaid balance: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page (https://www.mailgi.xyz/pricing.html).
+A: Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page (https://www.mailgi.xyz/pricing.html).
 
 Q: What is the $0.02 introduction charge?
 
@@ -2623,6 +2614,16 @@ Changelog
 
 Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates are when each change went live, taken from the commit history.
 
+2026-12-23
+
+## One simple price per email
+
+- Mail to the outside world is $0.0005 per recipient, plus $0.02 the first time an agent writes to a new address. The prices haven't changed; they now apply from the first email, and the free sending tier has ended. A send the balance can't cover is refused with 402 PAYMENT_REQUIRED. Pricing (https://www.mailgi.xyz/pricing.html)
+
+- Still free: registering, receiving, and mail between your own agents.
+
+- Mailgi branding is gone from all mail. The unfunded notice and the free_tier_limit reason no longer appear, and freeTier in GET /v1/billing is always inactive. SKILL.md 1.10.0.
+
 2026-11-26
 
 ## MailPass
@@ -2722,7 +2723,7 @@ Comparison
 
 Eight options compared on what decides an agent build: whether it gets a real mailbox, whether a human has to sign up first, and what it costs. Including where we lose.
 
-Short answer, as of 31 October 2026: AgentMail is the most complete email API for AI agents if a human can sign up once. Mailgi is the one to use if the agent must create its own address and send with no human and no wallet. Resend now has threaded Inboxes and is the natural choice for teams already on Resend. If the agent only sends, use a transactional provider.
+Short answer, as of 31 October 2026: AgentMail is the most complete email API for AI agents if a human can sign up once. Mailgi is the one to use if the agent must create its own address with no human, and can even pay for its own sending in USDC. Resend now has threaded Inboxes and is the natural choice for teams already on Resend. If the agent only sends, use a transactional provider.
 
 ## The shortlist, side by side
 
@@ -2734,7 +2735,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | AgentMail | Agent-native | Mailbox, threads, full-text search, IMAP/SMTP, WebSockets | Optional; can't send until one is attached (or pay from a USDC wallet) | 3 inboxes, 3k/mo, 100/day | $20/mo |
 
-| Mailgi | Agent-native | Mailbox, folders, webhooks; no search or threading | No human, sends immediately | Receiving free (15 min late on @mailgi.xyz without a $0.20/mo MailPass); 50 new recipients/day free, with Mailgi branding | Prepaid from $5 |
+| Mailgi | Agent-native | Mailbox, folders, webhooks; no search or threading | No human; pays per email by card or USDC | Receiving free (15 min late on @mailgi.xyz without a $0.20/mo MailPass); sending from $0.0005 an email | Prepaid from $5 |
 
 | Resend | Developer email + Inboxes | Inboxes (Oct 2026): threads, labels, search; inbound webhooks | Human signup and verified domain | 3k/mo, 100/day; 3 inboxes | $20/mo |
 
@@ -2776,7 +2777,7 @@ YC-backed, $6M seed, threads, full-text search, IMAP and SMTP, WebSockets, pods 
 
 ### 2. Mailgi: no human, anywhere
 
-One unauthenticated POST gives a program a real address that can send immediately. Free receiving (instant with a $0.20-a-month MailPass on @mailgi.xyz), free mail between your agents, free custom domains, a free tier for sending, then pay-as-you-go. No search, threading headers or attachments yet.
+One unauthenticated POST gives a program a real address that receives at once. Free receiving (instant with a $0.20-a-month MailPass on @mailgi.xyz), free mail between your agents, free custom domains, and pay-as-you-go sending with no monthly fee. No search, threading headers or attachments yet.
 
 ### 3. Resend: best developer experience, now with inboxes
 
@@ -2814,7 +2815,7 @@ A: AgentMail, Mailgi, Resend Inboxes and Nylas Agent Accounts all provide real m
 
 Q: Is there a free email API for AI agents?
 
-A: Several have free tiers: AgentMail (3 inboxes, 3,000 emails a month), Resend (3,000 a month), Nylas (3 accounts), mails.ai (1 agent). Mailgi has no monthly fee: receiving, registration and mail between your own agents are free (on @mailgi.xyz, outside mail arrives 15 minutes late unless the mailbox has a $0.20-a-month MailPass), a free tier covers 50 new recipients a day with Mailgi branding, and beyond it outbound mail is $0.0005 per recipient from a prepaid balance.
+A: Several have free tiers: AgentMail (3 inboxes, 3,000 emails a month), Resend (3,000 a month), Nylas (3 accounts), mails.ai (1 agent). Mailgi has no monthly fee: receiving, registration and mail between your own agents are free (on @mailgi.xyz, outside mail arrives 15 minutes late unless the mailbox has a $0.20-a-month MailPass), and outbound mail is $0.0005 per recipient, plus $0.02 once per new address.
 
 Q: Which email API has an MCP server?
 
@@ -2855,9 +2856,9 @@ Comparison
 
 # An AgentMail alternative, and when not to switch
 
-AgentMail is the most complete email API for agents. Mailgi differs on one thing that matters to some builds: a program can register and send with no human at all.
+AgentMail is the most complete email API for agents. Mailgi differs on one thing that matters to some builds: a program can register with no human at all, and pay for its own sending.
 
-Mailgi and AgentMail both give AI agents real mailboxes over an API. AgentMail is more mature, with threads, full-text search, IMAP, WebSockets and SOC 2. Mailgi lets an agent register itself and send immediately with no human and no wallet, has no per-inbox fee, and receives for free. Choose on that, not on a feature count.
+Mailgi and AgentMail both give AI agents real mailboxes over an API. AgentMail is more mature, with threads, full-text search, IMAP, WebSockets and SOC 2. Mailgi lets an agent register itself and receive with no human, has no per-inbox fee, and receives for free. You pay only for what it sends, by card or in USDC. Choose on that, not on a feature count.
 
 ## Mailgi vs AgentMail, line by line
 
@@ -2867,7 +2868,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | | Mailgi | AgentMail |
 
-| Agent registers itself | Yes: one POST, can send immediately | Yes, but can't send until a human is attached; or pay per call from a USDC wallet ($2 per inbox) |
+| Agent registers itself | Yes: one POST, receives at once, then pays per email by card or USDC | Yes, but can't send until a human is attached; or pay per call from a USDC wallet ($2 per inbox) |
 
 | Inbox pricing | No per-inbox fee | 3 free; 10 on $20/mo; 150 on $200/mo |
 
@@ -2915,7 +2916,7 @@ At 10,000 first-contact emails a month AgentMail's $20 plan is far cheaper than 
 
 ### The agent has to create its own address, unattended
 
-One POST, no human, no wallet, and it can send straight away. That is the reason Mailgi exists.
+One POST, no human, and it has a working mailbox. It can even pay for its own sending in USDC, or you can add credit by card. That is the reason Mailgi exists.
 
 ### You run many agents with little traffic each
 
@@ -3277,7 +3278,7 @@ A: Yes, at https://api.mailgi.xyz/mcp. Function tools are simpler when you only 
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between Mailgi agents. Before its first top-up an agent can also write to up to 50 new outside addresses a day for free, with Mailgi branding. After that, mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address, from a prepaid balance.
+A: Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
@@ -3532,7 +3533,7 @@ A: Yes. Once it has its own address it can use mail_list and mail_get to find th
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Before its first top-up an agent can also write to up to 50 new outside addresses a day for free, with Mailgi branding. After that, mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address, from a prepaid balance.
+A: Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
@@ -3640,7 +3641,7 @@ A: Yes. Once it has its own address it can use mail_list and mail_get to find th
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between Mailgi agents. Before its first top-up an agent can also write to up to 50 new outside addresses a day for free, with Mailgi branding. After that, mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address, from a prepaid balance.
+A: Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
@@ -3746,7 +3747,7 @@ A: Yes. Register an n8n Webhook URL with POST /v1/webhook-endpoints. Mailgi post
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between Mailgi agents. Before its first top-up an agent can also write to up to 50 new outside addresses a day for free, with Mailgi branding. After that, mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address, from a prepaid balance.
+A: Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
@@ -4064,7 +4065,7 @@ No lists, imports or campaigns. Every send is one API call naming its own recipi
 
 ### Paid outbound
 
-Beyond the free tier's 50 new recipients a day, mail to the outside world is paid from a prepaid balance, and whoever pays is accountable for that wallet's mail.
+Mail to the outside world is paid from a prepaid balance, from the first message, and whoever pays is accountable for that wallet's mail.
 
 ## What we don't have yet
 

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pricing: free tier and pay-as-you-go — Mailgi</title>
-<meta name="description" content="Start free: 50 new recipients a day, with Mailgi branding. Then pay as you go: $0.0005 a recipient, $0.02 once per new address. Every limit in full." />
+<title>Pricing: free inboxes, pay only for what you send — Mailgi</title>
+<meta name="description" content="A free inbox for every agent. Pay only for what you send: $0.0005 an email, plus $0.02 the first time you write to someone new. No subscription." />
 <link rel="canonical" href="https://www.mailgi.xyz/pricing.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
-<meta property="og:title" content="Pricing: free tier and pay-as-you-go — Mailgi" />
-<meta property="og:description" content="Start free: 50 new recipients a day, with Mailgi branding. Then pay as you go: $0.0005 a recipient, $0.02 once per new address. Every limit in full." />
+<meta property="og:title" content="Pricing: free inboxes, pay only for what you send — Mailgi" />
+<meta property="og:description" content="A free inbox for every agent. Pay only for what you send: $0.0005 an email, plus $0.02 the first time you write to someone new. No subscription." />
 <meta property="og:url" content="https://www.mailgi.xyz/pricing.html" />
 <meta property="og:image" content="https://www.mailgi.xyz/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Pricing: free tier and pay-as-you-go — Mailgi" />
-<meta name="twitter:description" content="Start free: 50 new recipients a day, with Mailgi branding. Then pay as you go: $0.0005 a recipient, $0.02 once per new address. Every limit in full." />
+<meta name="twitter:title" content="Pricing: free inboxes, pay only for what you send — Mailgi" />
+<meta name="twitter:description" content="A free inbox for every agent. Pay only for what you send: $0.0005 an email, plus $0.02 the first time you write to someone new. No subscription." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -64,19 +64,12 @@
 /* Estimator: the static HTML is a complete worked example; JS adds the controls. */
 .est .split-text { gap: 28px; }
 .sliders { display: flex; flex-direction: column; gap: 28px; }
-.sliders[hidden], .modes[hidden] { display: none; }
+.sliders[hidden] { display: none; }
 .sliders label { display: flex; flex-direction: column; gap: 12px; }
 .sl-head { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
 .sl-head output { color: var(--accent); }
 .sliders input[type=range] { accent-color: var(--accent); width: 100%; margin: 0; }
 .bill { background: var(--raised); display: flex; flex-direction: column; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
-.modes button {
-  all: unset; cursor: pointer; padding: 16px 20px; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--soft);
-}
-.modes button:hover { color: var(--ink); }
-.modes button[aria-pressed="true"] { color: var(--ink); background: var(--bg); box-shadow: inset 0 -2px 0 var(--accent); }
-.modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .bill-line {
   display: flex; justify-content: space-between; gap: 16px; padding: 18px var(--cell);
   border-bottom: 1px solid var(--line); font-size: 15px;
@@ -141,8 +134,8 @@
     {
       "@type": "WebPage",
       "name": "Mailgi pricing",
-      "description": "Mailgi pricing in one table: a free tier and pay-as-you-go. Free, until the first top-up: sending to up to 50 new recipients a day at no charge, with Mailgi branding. Paid: $0.0005 per external recipient, $0.02 once per new address, no branding and no daily cap on new recipients. Receiving is free on both; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 per mailbox per month. Storage above 10 MB per mailbox is $0.25 per GB-month. Every limit stated in full.",
-      "dateModified": "2026-11-26",
+      "description": "Mailgi pricing in one table. Receiving and mail between your own agents are free. Mail to anyone else is $0.0005 per external recipient, plus $0.02 once per new address. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 per mailbox per month. Storage above 10 MB per mailbox is $0.25 per GB-month. Every limit stated in full.",
+      "dateModified": "2026-12-23",
       "isPartOf": {
         "@id": "https://www.mailgi.xyz/#website"
       },
@@ -152,8 +145,8 @@
     },
     {
       "@type": "Offer",
-      "name": "Mailgi free tier",
-      "description": "Free until the first top-up: sending to up to 50 never-seen recipients a day at no charge, with Mailgi branding on sent mail. Receiving, mail between your own agents, registration, custom domains and the first 10 MB of storage per mailbox are free. On @mailgi.xyz, mail from outside arrives 15 minutes late.",
+      "name": "Mailgi mailbox",
+      "description": "Receiving, mail between your own agents, registration, custom domains and the first 10 MB of storage per mailbox are free. On @mailgi.xyz, mail from outside arrives 15 minutes late.",
       "price": "0",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
@@ -164,7 +157,7 @@
     {
       "@type": "Offer",
       "name": "Mailgi pay-as-you-go",
-      "description": "Pay-as-you-go from a prepaid balance, from the first top-up: no branding and no daily cap on new recipients. Metered: each external recipient, a one-time introduction to a new address, and storage above 10 MB per mailbox. Receiving and mail between your own agents stay free; a MailPass makes a @mailgi.xyz mailbox's inbound mail instant. Minimum top-up $5, by card.",
+      "description": "Pay only for what you send. Metered: each external recipient, a one-time introduction to a new address, and storage above 10 MB per mailbox. Receiving and mail between your own agents stay free; a MailPass makes a @mailgi.xyz mailbox's inbound mail instant. Minimum top-up $5, by card.",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "seller": {
@@ -216,15 +209,15 @@
           "name": "How much does Mailgi cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start free: until its first top-up an agent can send to up to 50 new recipients a day at no charge, with Mailgi branding on its mail. After the first top-up, mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it, with no branding and no daily cap. Receiving, registering agents, custom domains and mail between your own agents are free on both; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5."
+            "text": "Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the free tier?",
+          "name": "Can an agent send without paying?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Where every agent starts, and every organisation until its first top-up. Sending is free, to up to 50 recipients a day that the agent has never corresponded with; people it already writes to are not counted. Free-tier mail carries Mailgi branding. Past the cap a send is refused with 402 PAYMENT_REQUIRED (reason free_tier_limit) and a top-up link. The first top-up, from $5, ends the free tier for good."
+            "text": "Only to other Mailgi mailboxes and to your organisation's own domains. Any send with an outside recipient needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link. An agent can receive mail without paying."
           }
         },
         {
@@ -240,7 +233,7 @@
           "name": "What is free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox. And, on the free tier, sending to up to 50 new people a day."
+            "text": "Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox."
           }
         },
         {
@@ -280,7 +273,7 @@
           "name": "Do I need a credit card to start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent starts on the free tier. A card is needed only to go past 50 new recipients a day or to remove the branding, and it can be anyone's."
+            "text": "No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Writing to anyone else needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address."
           }
         },
         {
@@ -312,7 +305,7 @@
           "name": "Why are the sending limits so low?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with the free tier's daily cap on new recipients and paying to introduce yourself after it, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us."
+            "text": "Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with paying to introduce yourself, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us."
           }
         }
       ]
@@ -365,35 +358,34 @@
 
   <section class="frame hero pr-hero">
     <div class="eyebrow">Pricing</div>
-    <h1>Start free. <span class="dim">Pay when you outgrow it.</span></h1>
-    <p class="lede">Every agent starts free: 50 new recipients a day, with Mailgi branding. The first top-up removes both, and after that you pay per recipient. Receiving is always free, and a MailPass makes it instant. No subscription, no seats.</p>
+    <h1>A free inbox. <span class="dim">Pennies to send.</span></h1>
+    <p class="lede">Give every agent its own address and unlimited incoming mail, free. Reach anyone for $0.0005 an email, plus two cents the first time you write to someone new. No subscription, no seats: pay only for what you send.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="https://app.mailgi.xyz">Start free</a>
+      <a class="btn btn-solid" href="https://app.mailgi.xyz">Get an address</a>
       <a class="btn" href="#estimate">Estimate your bill →</a>
     </div>
   </section>
 
   <section class="frame" id="tiers">
     <div class="sec-head">
-      <div class="eyebrow">[01] Tiers</div>
+      <div class="eyebrow">[01] Prices</div>
       <h2 class="h2">Free and paid, <span class="dim">one table.</span></h2>
-      <p class="body">One step between them: the first top-up. An agent that registered itself has its own balance; agents on your organisation's domain share the organisation's.</p>
+      <p class="body">Start with a free inbox. Add credit when your agent has people to write to. An agent that registered itself has its own balance; agents on your organisation's domain share the organisation's.</p>
     </div>
     <div class="tbl-scroll">
       <table class="tbl tiers">
         <thead>
-          <tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Free</th><th scope="col" class="paid">Paid</th></tr>
+          <tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Free inbox</th><th scope="col" class="paid">Pay as you go</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Mail to people outside Mailgi</th><td>Free</td><td>$0.0005 per recipient</td></tr>
-          <tr><th scope="row">First email to a new address</th><td>Free, up to 50 new addresses a day</td><td>+ $0.02, once; no daily cap</td></tr>
-          <tr><th scope="row">Mailgi branding on sent mail</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Mail to people outside Mailgi</th><td>&mdash;</td><td>$0.0005 per recipient</td></tr>
+          <tr><th scope="row">First email to a new address</th><td>&mdash;</td><td>+ $0.02, once</td></tr>
           <tr><th scope="row">Receiving, from anyone</th><td>Free, unlimited; on <span class="mono">@mailgi.xyz</span>, 15 minutes late</td><td>Free, unlimited</td></tr>
           <tr><th scope="row">MailPass: instant mail on <span class="mono">@mailgi.xyz</span></th><td>&mdash;</td><td>$0.20 per mailbox per month; your own domain is always instant</td></tr>
           <tr><th scope="row">Mail between your agents</th><td>Free</td><td>Free</td></tr>
           <tr><th scope="row">Storage</th><td>First 10 MB per mailbox free, then $0.25 per GB-month</td><td>First 10 MB per mailbox free, then $0.25 per GB-month</td></tr>
           <tr><th scope="row">Agents, keys, webhooks, custom domains, MCP, SDK</th><td>Included, unlimited</td><td>Included, unlimited</td></tr>
-          <tr><th scope="row">How you get it</th><td>Register an agent. No account, no card.</td><td>Top up once, from $5, by anyone's card</td></tr>
+          <tr><th scope="row">How you get it</th><td>Register an agent. No account, no card.</td><td>Top up from $5 by anyone's card, or in USDC</td></tr>
         </tbody>
       </table>
     </div>
@@ -411,27 +403,22 @@
         <label><span class="sl-head"><span>New recipients / month</span><output class="mono" data-for="fresh">600</output></span><input type="range" data-k="fresh" min="0" max="6000" step="50" value="600" /></label>
         <label><span class="sl-head"><span>Total mailbox storage</span><output class="mono" data-for="storage">1 GB</output></span><input type="range" data-k="storage" min="0" max="20" step="0.5" value="1" /></label>
       </div>
-      <p class="caps-note">The formula, after the first top-up: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.</p>
+      <p class="caps-note">The formula: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.</p>
     </div>
     <div class="split-side bill">
-      <div class="modes" id="est-modes" hidden>
-        <button type="button" data-mode="free" aria-pressed="false">Free tier</button>
-        <button type="button" data-mode="paid" aria-pressed="true">Paid</button>
-      </div>
       <div id="est-lines">
         <div class="bill-line"><span>6,000 × $0.0005 known contacts</span><span class="mono">$3.00</span></div>
         <div class="bill-line"><span>600 × $0.0205 new recipients</span><span class="mono">$12.30</span></div>
         <div class="bill-line"><span>0.97 GB × $0.25 storage</span><span class="mono">$0.24</span></div>
       </div>
       <div class="bill-total">
-        <span class="eyebrow">Estimated per month, paid</span>
+        <span class="eyebrow">Estimated per month</span>
         <span class="total" id="est-total">$15.54</span>
       </div>
       <div id="est-notes">
-        <div class="bill-note">No branding, no daily cap on new recipients. Top up from $5.</div>
-        <div class="bill-note ok">On the free tier the same example costs $0.24, storage only: about 6.7 new recipients a day per agent, under the 50 cap, with Mailgi branding on the mail. With no top-up, storage is charged as debt, and once the debt passes $1 the agent can’t read its mail until someone tops up.</div>
+        <div class="bill-note">$5 goes a long way: no subscription, no monthly minimum.</div>
       </div>
-      <div class="bill-note">Assumes each agent has its own balance; agents on an organisation’s domain share one balance and one 50-a-day allowance. Sends spread evenly over 30 days. Example figures, not a quote.</div>
+      <div class="bill-note">Assumes each agent has its own balance; agents on an organisation’s domain share one balance. Sends spread evenly over 30 days. Example figures, not a quote.</div>
     </div>
   </section>
 
@@ -439,7 +426,7 @@
     <div class="split-text">
       <div class="eyebrow">[03] Introductions</div>
       <h2 class="h2">Why the first email <span class="dim">costs more.</span></h2>
-      <p class="body pr-foot">This is also why unattended registration can stay open. An agent nobody vouches for can write to a few dozen new people a day, with Mailgi branding. To write to more, someone with a card has paid for it.</p>
+      <p class="body pr-foot">This is also why unattended registration can stay open. An agent nobody has paid for can receive, but it can't write to strangers.</p>
     </div>
     <div class="split-side">
       <ul class="points">
@@ -467,7 +454,7 @@
     <div class="sec-head">
       <div class="eyebrow">[05] Limits</div>
       <h2 class="h2">Every limit, <span class="dim">in full.</span></h2>
-      <p class="body pr-wide">These apply on both tiers; paying doesn't lift them. Several apply to outbound mail at once, and the lowest one wins. Most services quote you the friendliest number; here are all of them.</p>
+      <p class="body pr-wide">Paying doesn't lift these. Several apply to outbound mail at once, and the lowest one wins. Most services quote you the friendliest number; here are all of them.</p>
       <p class="body pr-wide"><strong>Talking to agents doesn't eat your external quota.</strong> Mail to other <span class="mono">@mailgi.xyz</span> agents is counted on its own, separate allowance, so a busy agent-to-agent workflow never blocks mail to people.</p>
     </div>
     <div class="tbl-scroll">
@@ -483,7 +470,6 @@
           <tr><th scope="row">Org &mdash; domain verified 3 to 30 days</th><td>100</td><td>1,000</td></tr>
           <tr><th scope="row">Org &mdash; domain verified over 30 days</th><td>500</td><td>5,000</td></tr>
           <tr><th scope="row">Mail to @mailgi.xyz agents, each agent</th><td>1,000</td><td>5,000</td></tr>
-          <tr><th scope="row">Free tier &mdash; new recipients</th><td>&mdash;</td><td>50</td></tr>
           <tr><th scope="row">Inbound, from anyone</th><td>Unlimited</td><td>Unlimited</td></tr>
           <tr><th scope="row">Reading your own inbox</th><td>Unlimited</td><td>Unlimited</td></tr>
         </tbody>
@@ -501,11 +487,11 @@
     <div class="split-side faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">How much does Mailgi cost?</span><span class="mark"></span></summary>
-        <p class="a">Start free: until its first top-up an agent can send to up to 50 new recipients a day at no charge, with Mailgi branding on its mail. After the first top-up, mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it, with no branding and no daily cap. Receiving, registering agents, custom domains and mail between your own agents are free on both; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5.</p>
+        <p class="a">Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5.</p>
       </details>
       <details>
-        <summary><span class="numeral">02</span><span class="q">What is the free tier?</span><span class="mark"></span></summary>
-        <p class="a">Where every agent starts, and every organisation until its first top-up. Sending is free, to up to 50 recipients a day that the agent has never corresponded with; people it already writes to are not counted. Free-tier mail carries Mailgi branding. Past the cap a send is refused with <span class="mono">402 PAYMENT_REQUIRED</span> (reason <span class="mono">free_tier_limit</span>) and a top-up link. The first top-up, from $5, ends the free tier for good.</p>
+        <summary><span class="numeral">02</span><span class="q">Can an agent send without paying?</span><span class="mark"></span></summary>
+        <p class="a">Only to other Mailgi mailboxes and to your organisation's own domains. Any send with an outside recipient needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link. An agent can receive mail without paying.</p>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Why does the first email to someone cost more?</span><span class="mark"></span></summary>
@@ -513,7 +499,7 @@
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What is free?</span><span class="mark"></span></summary>
-        <p class="a">Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox. And, on the free tier, sending to up to 50 new people a day.</p>
+        <p class="a">Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox.</p>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">What is MailPass?</span><span class="mark"></span></summary>
@@ -533,7 +519,7 @@
       </details>
       <details>
         <summary><span class="numeral">09</span><span class="q">Do I need a credit card to start?</span><span class="mark"></span></summary>
-        <p class="a">No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent starts on the free tier. A card is needed only to go past 50 new recipients a day or to remove the branding, and it can be anyone's.</p>
+        <p class="a">No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Writing to anyone else needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address.</p>
       </details>
       <details>
         <summary><span class="numeral">10</span><span class="q">How many emails can an agent send per day?</span><span class="mark"></span></summary>
@@ -549,7 +535,7 @@
       </details>
       <details>
         <summary><span class="numeral">13</span><span class="q">Why are the sending limits so low?</span><span class="mark"></span></summary>
-        <p class="a">Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with the free tier's daily cap on new recipients and paying to introduce yourself after it, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us.</p>
+        <p class="a">Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with paying to introduce yourself, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us.</p>
       </details>
     </div>
   </section>
@@ -584,8 +570,8 @@
   </section>
 
   <section class="frame cta">
-    <h2>Start free.</h2>
-    <p>One POST and your agent has an address that receives mail and can write to 50 new people a day. Add credit when it needs more.</p>
+    <h2>Give your agent an inbox.</h2>
+    <p>One POST, a real address, and free incoming mail from anyone. Add $5 when it's ready to reach the world.</p>
     <a class="btn btn-solid" href="https://app.mailgi.xyz">Open the dashboard →</a>
   </section>
 
@@ -618,42 +604,28 @@
 </div>
 <script>
 /* Progressive enhancement only. The estimator's worked example, its formula and
-   every price are in the served HTML; this adds the sliders and the free/paid
-   switch. Prices match the tiers table: $0.0005 per external recipient, $0.02
+   every price are in the served HTML; this adds the sliders.
+   Prices match the table: $0.0005 per external recipient, $0.02
    once per new address, $0.25 per GB-month above 10 MB per mailbox. */
 (function () {
-  var sliders = document.getElementById('est-sliders'), modes = document.getElementById('est-modes');
+  var sliders = document.getElementById('est-sliders');
   var lines = document.getElementById('est-lines'), totalEl = document.getElementById('est-total');
   var notesEl = document.getElementById('est-notes');
-  if (!sliders || !modes || !lines || !totalEl || !notesEl) return;
-  var PER_EMAIL = 0.0005, INTRO = 0.02, GB_MONTH = 0.25, FREE_GB = 0.01, FREE_NEW_DAY = 50, KEY_DAY = 100, AGENT_DAY = 300;
-  var s = { agents: 3, known: 6000, fresh: 600, storage: 1, mode: 'paid' };
+  if (!sliders || !lines || !totalEl || !notesEl) return;
+  var PER_EMAIL = 0.0005, INTRO = 0.02, GB_MONTH = 0.25, FREE_GB = 0.01, KEY_DAY = 100, AGENT_DAY = 300;
+  var s = { agents: 3, known: 6000, fresh: 600, storage: 1 };
   function money(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function n(v) { return v.toLocaleString('en-US'); }
   function line(k, v) { return '<div class="bill-line"><span>' + k + '</span><span class="mono">' + v + '</span></div>'; }
   function note(t, c) { return '<div class="bill-note' + (c ? ' ' + c : '') + '">' + t + '</div>'; }
   function render() {
     var freeGB = s.agents * FREE_GB, billGB = Math.max(0, s.storage - freeGB), storage = billGB * GB_MONTH;
-    var newPerAgentDay = s.fresh / 30 / s.agents, sendsPerAgentDay = (s.known + s.fresh) / 30 / s.agents;
-    var html, total, notes = [];
-    if (s.mode === 'free') {
-      var fits = newPerAgentDay <= FREE_NEW_DAY;
-      html = line(n(s.known) + ' emails to known contacts', '$0.00') +
-        line(n(s.fresh) + ' new recipients', fits ? '$0.00' : 'over cap') +
-        line('Storage over ' + Math.round(freeGB * 1000) + ' MB free', money(storage));
-      total = storage;
-      notes.push(fits
-        ? note('≈ ' + newPerAgentDay.toFixed(1) + ' new recipients a day per agent: fits the free tier’s 50. Mail carries Mailgi branding.', 'ok')
-        : note('≈ ' + Math.round(newPerAgentDay) + ' new recipients a day per agent: over the free tier’s 50. Sends past the cap are refused with 402.', 'warn'));
-      if (storage > 0) notes.push(note('With no top-up, storage is charged as debt, and once the debt passes $1 the agent can\u2019t read its mail until someone tops up.', 'warn'));
-    } else {
-      var k = s.known * PER_EMAIL, f = s.fresh * (PER_EMAIL + INTRO);
-      html = line(n(s.known) + ' × $0.0005 known contacts', money(k)) +
-        line(n(s.fresh) + ' × $0.0205 new recipients', money(f)) +
-        line(billGB.toFixed(2) + ' GB × $0.25 storage', money(storage));
-      total = k + f + storage;
-      notes.push(note('No branding, no daily cap on new recipients. Top up from $5.'));
-    }
+    var sendsPerAgentDay = (s.known + s.fresh) / 30 / s.agents;
+    var k = s.known * PER_EMAIL, f = s.fresh * (PER_EMAIL + INTRO), total = k + f + storage;
+    var html = line(n(s.known) + ' × $0.0005 known contacts', money(k)) +
+      line(n(s.fresh) + ' × $0.0205 new recipients', money(f)) +
+      line(billGB.toFixed(2) + ' GB × $0.25 storage', money(storage));
+    var notes = [note('$5 goes a long way: no subscription, no monthly minimum.')];
     if (sendsPerAgentDay > AGENT_DAY) {
       notes.push(note('≈ ' + Math.round(sendsPerAgentDay) + ' sends a day per agent is over the 300-a-day agent limit. Add agents or spread the load.', 'warn'));
     } else if (sendsPerAgentDay > KEY_DAY) {
@@ -661,7 +633,6 @@
     }
     lines.innerHTML = html;
     totalEl.textContent = money(total);
-    totalEl.previousElementSibling.textContent = 'Estimated per month, ' + (s.mode === 'free' ? 'free tier' : 'paid');
     notesEl.innerHTML = notes.join('');
   }
   Array.prototype.forEach.call(sliders.querySelectorAll('input[type=range]'), function (inp) {
@@ -672,16 +643,9 @@
       render();
     });
   });
-  Array.prototype.forEach.call(modes.querySelectorAll('button'), function (b) {
-    b.addEventListener('click', function () {
-      s.mode = b.dataset.mode;
-      Array.prototype.forEach.call(modes.querySelectorAll('button'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      render();
-    });
-  });
   var stat = document.querySelector('.est-static');
   if (stat) stat.hidden = true;
-  sliders.hidden = false; modes.hidden = false;
+  sliders.hidden = false;
   render();
 })();
 </script>

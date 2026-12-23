@@ -89,7 +89,7 @@ fi
 
 clawhub skill publish "$STAGE/$NAME" \
   --slug "$SLUG" \
-  --name "Mailgi — Free Email for Agents" \
+  --name "Mailgi — Email for Agents" \
   --version "$VERSION" \
   --categories "productivity" \
   --topics "email,agents,api,inbox,smtp" \

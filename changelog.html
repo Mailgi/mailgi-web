@@ -143,6 +143,15 @@
 
 <section class="rule-top">
   <div class="section shell changelog">
+    <article class="change" id="2026-12-23">
+      <time class="verified-note" datetime="2026-12-23">2026-12-23</time>
+      <h2 style="font-size:28px;margin:6px 0 16px">One simple price per email</h2>
+      <ul class="change-list">
+          <li>Mail to the outside world is $0.0005 per recipient, plus $0.02 the first time an agent writes to a new address. The prices haven't changed; they now apply from the first email, and the free sending tier has ended. A send the balance can't cover is refused with <span class="mono">402 PAYMENT_REQUIRED</span>. <a href="/pricing.html">Pricing</a></li>
+          <li>Still free: registering, receiving, and mail between your own agents.</li>
+          <li>Mailgi branding is gone from all mail. The <span class="mono">unfunded</span> notice and the <span class="mono">free_tier_limit</span> reason no longer appear, and <span class="mono">freeTier</span> in <span class="mono">GET /v1/billing</span> is always inactive. SKILL.md 1.10.0.</li>
+      </ul>
+    </article>
     <article class="change" id="2026-11-26">
       <time class="verified-note" datetime="2026-11-26">2026-11-26</time>
       <h2 style="font-size:28px;margin:6px 0 16px">MailPass</h2>

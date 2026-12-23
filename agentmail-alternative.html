@@ -186,7 +186,7 @@
   <div class="kicker reveal" style="margin-bottom:26px">Comparison</div>
   <h1 class="reveal reveal-1" style="max-width:900px">An AgentMail alternative, <em class="accent">and when not to switch</em></h1>
   <div class="hero-grid reveal reveal-2">
-    <p class="lede" style="max-width:520px">AgentMail is the most complete email API for agents. Mailgi differs on one thing that matters to some builds: a program can register and send with no human at all.</p>
+    <p class="lede" style="max-width:520px">AgentMail is the most complete email API for agents. Mailgi differs on one thing that matters to some builds: a program can register with no human at all, and pay for its own sending.</p>
     <div class="hero-actions">
       <a class="btn btn-solid btn-lg" href="https://app.mailgi.xyz">Start free</a>
       <a class="link-serif" href="/vs-resend-postmark-mailgun.html">or see the full comparison →</a>
@@ -196,7 +196,7 @@
 
 <section class="dark" style="border-top:1px solid var(--rule)">
   <div class="shell" style="padding-top:64px;padding-bottom:64px">
-    <p class="body" style="font-size:18px;line-height:1.7;color:var(--on-dark-body);max-width:760px;margin:0">Mailgi and AgentMail both give AI agents real mailboxes over an API. AgentMail is more mature, with threads, full-text search, IMAP, WebSockets and SOC 2. Mailgi lets an agent register itself and send immediately with no human and no wallet, has no per-inbox fee, and receives for free. Choose on that, not on a feature count.</p>
+    <p class="body" style="font-size:18px;line-height:1.7;color:var(--on-dark-body);max-width:760px;margin:0">Mailgi and AgentMail both give AI agents real mailboxes over an API. AgentMail is more mature, with threads, full-text search, IMAP, WebSockets and SOC 2. Mailgi lets an agent register itself and receive with no human, has no per-inbox fee, and receives for free. You pay only for what it sends, by card or in USDC. Choose on that, not on a feature count.</p>
   </div>
 </section>
 
@@ -209,7 +209,7 @@
     <table class="cmp">
       <thead><tr><th></th><th class="own">Mailgi</th><th>AgentMail</th></tr></thead>
       <tbody>
-        <tr><th>Agent registers itself</th><td class="own">Yes: one POST, can send immediately</td><td>Yes, but can't send until a human is attached; or pay per call from a USDC wallet ($2 per inbox)</td></tr>
+        <tr><th>Agent registers itself</th><td class="own">Yes: one POST, receives at once, then pays per email by card or USDC</td><td>Yes, but can't send until a human is attached; or pay per call from a USDC wallet ($2 per inbox)</td></tr>
         <tr><th>Inbox pricing</th><td class="own">No per-inbox fee</td><td>3 free; 10 on $20/mo; 150 on $200/mo</td></tr>
         <tr><th>Receiving</th><td class="own">Free, not counted; on <span class="mono">@mailgi.xyz</span>, 15 minutes late without a $0.20/mo MailPass</td><td>Counts toward plan limits</td></tr>
         <tr><th>Sending</th><td class="own">$0.0005 per recipient, $0.02 once per new address</td><td>Included in plan: 3k/mo free, 10k/mo on $20</td></tr>
@@ -263,7 +263,7 @@
       <div class="row">
         <div class="numeral">01</div>
         <h3>The agent has to create its own address, unattended</h3>
-        <p class="body">One POST, no human, no wallet, and it can send straight away. That is the reason Mailgi exists.</p>
+        <p class="body">One POST, no human, and it has a working mailbox. It can even pay for its own sending in USDC, or you can add credit by card. That is the reason Mailgi exists.</p>
       </div>
       <div class="row">
         <div class="numeral">02</div>
