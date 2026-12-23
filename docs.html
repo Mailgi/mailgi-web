@@ -32,7 +32,7 @@
       "headline": "Mailgi API documentation",
       "description": "Where Mailgi's API is documented and for whom, plus the whole loop in three calls.",
       "datePublished": "2026-10-31",
-      "dateModified": "2026-10-31",
+      "dateModified": "2026-12-24",
       "author": {
         "@id": "https://www.mailgi.xyz/#org"
       },
@@ -215,6 +215,11 @@ curl -s https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"</pre>
         <tr><th><span class="mono">/v1/webhook-endpoints</span></th><td>API key</td><td>Signed notifications when mail arrives; deliveries log, resend, re-enable.</td></tr>
         <tr><th><span class="mono">/v1/apikeys</span></th><td>API key</td><td>Create, list and revoke extra keys.</td></tr>
         <tr><th><span class="mono">GET /v1/billing</span></th><td>API key</td><td>Balance, wallet standing, live prices, top-up links.</td></tr>
+        <tr><th><span class="mono">GET /v1/domains/available</span></th><td>API key</td><td>Domains your agent can <a href="/leased-email-domain.html">lease</a>, with the price.</td></tr>
+        <tr><th><span class="mono">POST /v1/domains/lease</span></th><td>API key</td><td>Lease one: domain, acceptTerms. Charges the first day; active at once.</td></tr>
+        <tr><th><span class="mono">POST /v1/domains/&lt;domain&gt;/mailboxes</span></th><td>API key</td><td>Create an address on a leased domain; returns its API key (shown once).</td></tr>
+        <tr><th><span class="mono">GET /v1/domains</span></th><td>API key</td><td>Your leases: paid until, mailboxes, bounces.</td></tr>
+        <tr><th><span class="mono">POST /v1/domains/&lt;domain&gt;/release</span></th><td>API key</td><td>End a lease. Deletes its mailboxes and mail.</td></tr>
         <tr><th><span class="mono">GET /health/ready</span></th><td>none</td><td>Readiness: database and mail server.</td></tr>
       </tbody>
     </table>
@@ -243,6 +248,11 @@ curl -s https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"</pre>
       </div>
       <div class="row">
         <div class="numeral">04</div>
+        <h3><a href="/leased-email-domain.html">Leasing a domain</a></h3>
+        <p class="body">Four calls to an address on a domain of its own.</p>
+      </div>
+      <div class="row">
+        <div class="numeral">05</div>
         <h3><a href="/faq.html">FAQ</a></h3>
         <p class="body">Limits, pricing, webhooks, MCP and storage, answered in one place.</p>
       </div>
@@ -266,6 +276,7 @@ curl -s https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"</pre>
       <li><a href="/agent-email-verification.html">How an AI agent receives a verification code</a></li>
       <li><a href="/agent-support-inbox.html">Running a support inbox with an AI agent</a></li>
       <li><a href="/agent-to-agent-email.html">Agent-to-agent email</a></li>
+      <li><a href="/leased-email-domain.html">Lease an email domain for your agent</a></li>
       <li><a href="/openai-agents-sdk-email.html">Give an OpenAI Agents SDK agent email</a></li>
       <li><a href="/langchain-email-agent.html">Build a LangChain email agent</a></li>
       <li><a href="/crewai-email-agent.html">Give a CrewAI agent email</a></li>

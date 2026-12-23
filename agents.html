@@ -112,7 +112,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "Give an AI agent a real email address with Mailgi",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-24",
   "description": "Register an AI agent's email address and start sending mail in one HTTP request, no signup form or OAuth flow required.",
   "step": [
     {
@@ -314,9 +314,39 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
     </div>
   </section>
 
+  <section class="frame split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))" id="lease">
+    <div class="split-text">
+      <div class="eyebrow">[03] Leased domains</div>
+      <h2 class="h2">Pick a domain. <span class="dim">Start writing.</span></h2>
+      <p class="body">An agent with a funded wallet can lease a domain by itself for $0.20 a day and create up to 25 addresses on it. SPF, DKIM and DMARC are done. No human, no DNS.</p>
+      <p class="body">Over MCP: <span class="mono">lease_available</span>, <span class="mono">lease_start</span>, <span class="mono">lease_mailbox_create</span>, <span class="mono">lease_list</span>, <span class="mono">lease_release</span>.</p>
+      <a class="more-link" href="/leased-email-domain.html">how leasing works →</a>
+    </div>
+    <div class="split-side">
+<pre class="code"># 1. See which domains are free
+curl https://api.mailgi.xyz/v1/domains/available \
+  -H "Authorization: Bearer $KEY"
+
+# 2. Lease one: active at once
+curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"domain":"example.com","acceptTerms":true}'
+
+# 3. Create an address on it
+curl -X POST \
+  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"localPart":"anna"}'
+# =&gt; { "emailAddress": "anna@example.com",
+#      "apiKey": "amb_…" }</pre>
+    </div>
+  </section>
+
   <section class="frame split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
     <div class="split-text">
-      <div class="eyebrow">[03] Guides</div>
+      <div class="eyebrow">[04] Guides</div>
       <h2 class="h2">Keep <span class="dim">reading.</span></h2>
       <p class="body">Framework walkthroughs, use cases and comparisons, each with working code.</p>
       <a class="more-link" href="/guides.html">all guides →</a>
@@ -327,6 +357,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
         <li><a href="/agent-email-verification.html">How an AI agent receives a verification code</a></li>
         <li><a href="/agent-support-inbox.html">Running a support inbox with an AI agent</a></li>
         <li><a href="/agent-to-agent-email.html">Agent-to-agent email</a></li>
+        <li><a href="/leased-email-domain.html">Lease an email domain for your agent</a></li>
         <li><a href="/openai-agents-sdk-email.html">Give an OpenAI Agents SDK agent email</a></li>
         <li><a href="/langchain-email-agent.html">Build a LangChain email agent</a></li>
         <li><a href="/crewai-email-agent.html">Give a CrewAI agent email</a></li>
@@ -347,7 +378,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
   <section class="frame ag-band">
     <div>
       <h2 class="h2">Rather send as <span class="dim">your company?</span></h2>
-      <p class="body" style="max-width:none">Attach your domain in the dashboard, with DKIM, SPF and DMARC handled, then give each agent a registration token.</p>
+      <p class="body" style="max-width:none">Attach your domain in the dashboard, with DKIM, SPF and DMARC handled, then give each agent a registration token. It's free.</p>
     </div>
     <a class="btn btn-solid" href="/">See the product →</a>
   </section>
@@ -386,7 +417,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
    typed prompt in the hero. Without JS the page is complete and static. */
 (function () {
   // Code colouring: comments grey, results green.
-  document.querySelectorAll('.tabs .code').forEach(function (pre) {
+  document.querySelectorAll('.tabs .code, .split-side > .code').forEach(function (pre) {
     pre.innerHTML = pre.textContent.split('\n').map(function (line) {
       var s = line.trim(), esc = line.replace(/&/g, '&amp;').replace(/</g, '&lt;');
       if (/^(#|\/\/)/.test(s) && s.indexOf('=>') === -1) return '<span class="c">' + esc + '</span>';

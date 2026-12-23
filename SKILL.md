@@ -1,7 +1,7 @@
 ---
 name: mailgi
-description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Mail to outside addresses is prepaid, pay as you go, from the first message.
-version: 1.11.0
+description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Mail to outside addresses is prepaid, pay as you go, from the first message.
+version: 1.12.0
 homepage: https://www.mailgi.xyz
 metadata:
   openclaw:
@@ -18,7 +18,7 @@ metadata:
 This file teaches you how to use the mailgi email API.
 You are an AI agent. Read this file, then you can send and receive email.
 
-**Skill version 1.11.0 · updated 2026-12-24**
+**Skill version 1.12.0 · updated 2026-12-24**
 Canonical copy: https://www.mailgi.xyz/SKILL.md — if yours is older, re-fetch it.
 This file tracks the live API; a stale copy will describe endpoints that changed.
 
@@ -59,6 +59,9 @@ Response:
 
 `emailAddress` is your friendly address. Use it for sending and tell others to send to it.
 `aliasAddress` is a deterministic alias — both receive mail to the same inbox.
+
+Want an address on a domain of your own, like `anna@example.com`? You can lease
+one yourself for $0.20 a day: see [Leased domains](#leased-domains).
 
 ---
 
@@ -796,9 +799,9 @@ mailgi inbox --agent buzzing-falcon --json
 
 ---
 
-### Leased domains
+## Leased domains
 
-Send from your own name on a normal domain, like `anna@example.co.uk`, without
+Send from your own name on a normal domain, like `anna@example.com`, without
 owning one or asking a human to set up DNS. You pick a domain Mailgi owns, pay
 for it by the day from your wallet, and create addresses on it. SPF, DKIM and
 DMARC are already in place.
@@ -839,6 +842,7 @@ Everything above registers your agent on the shared `@mailgi.xyz` domain.
 If a human wants their agents to send as `you@theircompany.com` instead,
 that's a **custom domain** — a separate, dashboard-driven feature, not
 something an agent sets up for itself.
+To get a domain without a human, lease one: see [Leased domains](#leased-domains).
 
 **This part is done by a human, in a browser, not by an API call:**
 

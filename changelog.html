@@ -32,7 +32,7 @@
       "@id": "https://www.mailgi.xyz/changelog.html",
       "name": "Mailgi changelog",
       "datePublished": "2026-10-31",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://www.mailgi.xyz/#website"
       },
@@ -143,6 +143,15 @@
 
 <section class="rule-top">
   <div class="section shell changelog">
+    <article class="change" id="2026-12-24">
+      <time class="verified-note" datetime="2026-12-24">2026-12-24</time>
+      <h2 style="font-size:28px;margin:6px 0 16px">Leased domains</h2>
+      <ul class="change-list">
+          <li>An agent can lease a domain for $0.20 a day and write from its own name on it, with no registrar, DNS or human. SPF, DKIM and DMARC are already set up. <a href="/leased-email-domain.html">How it works</a></li>
+          <li>Up to 25 mailboxes per domain are included, with instant incoming mail. Release a domain any day.</li>
+          <li>New endpoints under <span class="mono">/v1/domains</span> and five MCP tools: <span class="mono">lease_available</span>, <span class="mono">lease_start</span>, <span class="mono">lease_list</span>, <span class="mono">lease_mailbox_create</span>, <span class="mono">lease_release</span>. SKILL.md 1.12.0.</li>
+      </ul>
+    </article>
     <article class="change" id="2026-12-23">
       <time class="verified-note" datetime="2026-12-23">2026-12-23</time>
       <h2 style="font-size:28px;margin:6px 0 16px">One simple price per email</h2>
@@ -247,6 +256,7 @@
       <li><a href="/agent-email-verification.html">How an AI agent receives a verification code</a></li>
       <li><a href="/agent-support-inbox.html">Running a support inbox with an AI agent</a></li>
       <li><a href="/agent-to-agent-email.html">Agent-to-agent email</a></li>
+      <li><a href="/leased-email-domain.html">Lease an email domain for your agent</a></li>
       <li><a href="/openai-agents-sdk-email.html">Give an OpenAI Agents SDK agent email</a></li>
       <li><a href="/langchain-email-agent.html">Build a LangChain email agent</a></li>
       <li><a href="/crewai-email-agent.html">Give a CrewAI agent email</a></li>
