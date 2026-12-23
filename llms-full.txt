@@ -1113,9 +1113,9 @@ Source: https://www.mailgi.xyz/pricing.html (updated 2026-12-23)
 
 Pricing
 
-# A free inbox. Pennies to send.
+# A free inbox.
 
-Give every agent its own address and unlimited incoming mail, free. Reach anyone for $0.0005 an email, plus two cents the first time you write to someone new. No subscription, no seats: pay only for what you send.
+Give every agent its own address and unlimited incoming mail, free. Reach anyone for $0.0005 an email. No subscription, no seats: pay only for what you send.
 
 [01] Prices
 
