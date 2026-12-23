@@ -245,7 +245,7 @@ export MAILGI_API_KEY=amb_...   # shown once: store it</pre>
       <div>
         <h3 style="margin-bottom:14px">The agent</h3>
         <p class="body"><span class="mono">MCPServerHTTP</span> uses Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.</p>
-        <p class="body" style="margin-top:18px">The server exposes 70 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add <span class="mono">mail_move</span> or <span class="mono">mail_delete</span> if it should file or clean up.</p>
+        <p class="body" style="margin-top:18px">The server exposes 75 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add <span class="mono">mail_move</span> or <span class="mono">mail_delete</span> if it should file or clean up.</p>
         <p class="body" style="margin-top:18px">CrewAI prefixes each tool with the server's host, so the model sees <span class="mono">api_mailgi_xyz_mcp_mail_send</span>. The filter takes the plain names.</p>
         <p class="body" style="margin-top:18px">The connection, filter and tool calls were run against the live API with CrewAI 1.15. The agent uses whichever LLM your CrewAI is configured for.</p>
       </div>

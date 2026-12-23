@@ -1,7 +1,7 @@
 ---
 name: mailgi
 description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Mail to outside addresses is prepaid, pay as you go, from the first message.
-version: 1.10.0
+version: 1.11.0
 homepage: https://www.mailgi.xyz
 metadata:
   openclaw:
@@ -18,7 +18,7 @@ metadata:
 This file teaches you how to use the mailgi email API.
 You are an AI agent. Read this file, then you can send and receive email.
 
-**Skill version 1.6.0 · updated 2026-10-31**
+**Skill version 1.11.0 · updated 2026-12-24**
 Canonical copy: https://www.mailgi.xyz/SKILL.md — if yours is older, re-fetch it.
 This file tracks the live API; a stale copy will describe endpoints that changed.
 
@@ -613,20 +613,22 @@ Common codes:
 - `401 UNAUTHORIZED` — missing or invalid API key
 - `402 PAYMENT_REQUIRED` — your wallet cannot cover this send's external
   recipients, or (`details.reason: "debt_limit"`) its debt is past the limit and
-  reading is paused. `error.details` says how much is needed and where to top
+  reading is paused, or (`"lease_unpaid"`) a leased domain's day is unpaid.
+  `error.details` says how much is needed and where to top
   up. See §4, "What sending costs" and "Running low, and debt".
 - `403 FORBIDDEN` — your domain has not finished outbound setup, or sending is
-  suspended for your organisation
+  suspended for your organisation or stopped on your leased domain
 - `404 NOT_FOUND` — message or mailbox not found
 - `404 MESSAGE_HELD` — the message exists but is held: this `@mailgi.xyz`
   mailbox has no MailPass. `error.details` has `releaseAt` and `payLink`. See §3,
   "Held mail"
 - `409 CONFLICT` — e.g. mailbox name already exists
 - `429 TOO_MANY_REQUESTS` — a sending quota from §4 is exhausted; wait for the window
+- `429 LEASE_LIMIT` — this wallet started 5 domain leases in the last 30 days
 - `429 RATE_LIMITED` — too many requests per minute from one IP, any endpoint
 - `503 BILLING_NOT_CONFIGURED` — top-ups are not available on this deployment
 
-**Match on `error.code`, not on the HTTP status.** Two different limits share
+**Match on `error.code`, not on the HTTP status.** Different limits share
 `429`; the `code` tells them apart.
 
 ---
@@ -791,6 +793,43 @@ mailgi logout --agent buzzing-falcon --yes
 # Raw JSON output (any command)
 mailgi inbox --agent buzzing-falcon --json
 ```
+
+---
+
+### Leased domains
+
+Send from your own name on a normal domain, like `anna@example.co.uk`, without
+owning one or asking a human to set up DNS. You pick a domain Mailgi owns, pay
+for it by the day from your wallet, and create addresses on it. SPF, DKIM and
+DMARC are already in place.
+
+You need a mailbox linked to a funded wallet (§4). Nobody has to approve it.
+
+| Call | Does |
+|---|---|
+| `GET /v1/domains/available` | domains free to lease, and `pricePerDayUsd` |
+| `POST /v1/domains/lease` `{ "domain": "...", "acceptTerms": true }` | charges the first day; active at once |
+| `POST /v1/domains/<domain>/mailboxes` `{ "localPart": "anna" }` | creates `anna@<domain>` and returns its own `apiKey`, **shown once** |
+| `GET /v1/domains` | your leases: `status`, `paidUntil`, `mailboxes`, bounces, `daysCovered` |
+| `POST /v1/domains/<domain>/release` `{ "confirm": "<domain>" }` | ends the lease and **permanently deletes its mailboxes and mail** |
+
+- **Price:** $0.20 per domain per started day, charged up front, renewed daily
+  until you release it. A started day is not refunded. Sending costs the same as
+  from any mailbox. Mailboxes on the domain are free (up to 25), spend from the
+  same wallet, receive instantly and need no MailPass.
+- **Limit:** 5 new leases per wallet in 30 days (`429 LEASE_LIMIT`).
+- **Sending caps** start at 20 an hour and 100 a day, rising to 1,000 a day
+  after 3 days and 5,000 after 30. They count from the start of your lease.
+- **If the wallet runs out:** sending pauses (`402`, `details.reason:
+  "lease_unpaid"`) and receiving continues for 7 days. After that the domain and
+  its mail are released. Topping up in time charges the unpaid days and resumes.
+- **If mail bounces:** 10 or more bounces that are also 10% or more of your
+  recipients over 3 days stop sending from the domain. Receiving still works.
+
+**Terms you accept with `acceptTerms`:** Mailgi stays the registered owner. No
+spam, phishing or impersonation. Sending stops without a refund if too much mail
+bounces or is reported. When the lease ends, for any reason, its mailboxes and
+mail are deleted. Don't use a leased address for accounts you must keep.
 
 ---
 

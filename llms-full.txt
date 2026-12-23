@@ -2085,7 +2085,7 @@ The two headers are independent. Send both and the connection has agent and org 
 
 [04] Tools
 
-## All 70 tools.
+## All 75 tools.
 
 Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the API docs (https://api.mailgi.xyz/docs) or SKILL.md (https://www.mailgi.xyz/SKILL.md). Tools that delete, revoke or remove carry the MCP destructiveHint annotation, so a client that honours it asks before calling them.
 
@@ -2142,6 +2142,16 @@ Agent tools
 | billing_unlink | DELETE /v1/billing/link | Unlink this mailbox; its paid month stays |
 
 | billing_link_code | POST /v1/billing/link-codes | Code that links another mailbox to this wallet |
+
+| lease_available | GET /v1/domains/available | Domains you can lease by the day, and the price |
+
+| lease_start | POST /v1/domains/lease | Lease a domain; the first day is charged at once |
+
+| lease_list | GET /v1/domains | Domains your wallet leases |
+
+| lease_mailbox_create | POST /v1/domains/{domain}/mailboxes | Create an address on a leased domain |
+
+| lease_release | POST /v1/domains/{domain}/release | End a lease and delete its mail destructive |
 
 | webhook_list | GET /v1/webhook-endpoints | List webhook endpoints |
 
@@ -3465,7 +3475,7 @@ CrewAI speaks MCP itself since 1.0, so the hosted server plugs straight into the
 
 MCPServerHTTP uses Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.
 
-The server exposes 70 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add mail_move or mail_delete if it should file or clean up.
+The server exposes 75 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add mail_move or mail_delete if it should file or clean up.
 
 CrewAI prefixes each tool with the server's host, so the model sees api_mailgi_xyz_mcp_mail_send. The filter takes the plain names.
 
@@ -3575,7 +3585,7 @@ The AI SDK's MCP client turns every tool on the server into an AI SDK tool, sche
 
 The http transport is Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.
 
-tools() returns all 70 tools: domains, keys, webhooks, billing. Destructuring the three mail tools keeps the model focused; add mail_move or mail_delete if it should file or clean up.
+tools() returns all 75 tools: domains, keys, webhooks, billing. Destructuring the three mail tools keeps the model focused; add mail_move or mail_delete if it should file or clean up.
 
 Close the client when the request is done. In a route handler, close it in onFinish when you use streamText.
 
@@ -3685,7 +3695,7 @@ Add an AI Agent node with any chat model, then add an MCP Client Tool under its 
 
 Create a Bearer Auth credential whose token is the amb_... key. n8n stores it encrypted like any other credential.
 
-The server offers 70 tools: domains, keys, webhooks, billing. Choose Selected and tick the three mail tools; add mail_move or mail_delete if the agent should file or clean up.
+The server offers 75 tools: domains, keys, webhooks, billing. Choose Selected and tick the three mail tools; add mail_move or mail_delete if the agent should file or clean up.
 
 Field names are from the MCP Client Tool node, version 1.4, in n8n 2.x. Older versions show “SSE Endpoint” instead: update the node, since Mailgi serves Streamable HTTP only.
 
