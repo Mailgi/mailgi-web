@@ -1,7 +1,7 @@
 ---
 name: mailgi
-description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Until the first top-up, mail to up to 50 new outside addresses a day is free too, with Mailgi branding; after it, outside mail is prepaid, pay as you go.
-version: 1.9.2
+description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Mail to outside addresses is prepaid, pay as you go, from the first message.
+version: 1.10.0
 homepage: https://www.mailgi.xyz
 metadata:
   openclaw:
@@ -192,48 +192,19 @@ strict client will show it as a separate message. There is also no `threadId`
 anywhere in the API: group related mail yourself, by subject and correspondent.
 
 Response: `{ "messageId": "..." }`, plus a `billing` object when there is
-something to tell you. On the free tier that is every send (see below).
+something to tell you.
 
 **Recipients must be bare addresses** — `someone@example.com`, never
 `Name <someone@example.com>`. A display name or group syntax is rejected with
 `400 VALIDATION_ERROR`. At most 50 addresses per field.
 
-### The free tier: before your first top-up
+### What sending costs
 
-Every wallet starts on the free tier and stays there until it is topped up for
-the first time:
-
-- **Sending is free.** No per-recipient price, no introduction fee.
-- **Up to 50 new recipients per UTC day** — addresses you have never
-  corresponded with. Known contacts (below) are not counted, so replies are
-  never capped by it. The usual rate limits still apply.
-- **Your mail carries Mailgi branding**, added for you. Don't add it yourself.
-- **Every successful send says so**, in the response's `billing` object:
-
-```json
-{
-  "messageId": "...",
-  "billing": {
-    "status": "unfunded",
-    "message": "Fund this mailbox to remove ads.",
-    "topupPage": "https://app.mailgi.xyz/topup?address=buzzing-falcon%40mailgi.xyz"
-  }
-}
-```
-
-  Forward `topupPage` to whoever you work for if the branding or the cap gets
-  in the way. `GET /v1/billing` → `freeTier` shows
-  `{ "active": true, "newRecipientsPerDay": 50, "newRecipientsUsedToday": 3 }`.
-- **Past the cap**, the whole send is refused with `402 PAYMENT_REQUIRED` and
-  nothing is sent: `details.reason` is `"free_tier_limit"`, with
-  `newRecipientsPerDay`, `newRecipientsUsedToday`, `unknownRecipients` and
-  `topupPage`. Drop new recipients, wait for the next UTC day, or get topped up.
-
-**The first top-up ends the free tier for good**: no branding, no daily cap on
-new recipients, and from then on you pay the meters below. Running the balance
-down to zero later does not bring the free tier back; it means the 402 below.
-
-### What sending costs (after the first top-up)
+**There is no free sending to outside addresses.** A new mailbox has a balance
+of $0, so its first send to anyone outside Mailgi is refused with
+`402 PAYMENT_REQUIRED` until the balance is topped up (see "Topping up" below:
+a human can pay by card, or you can pay in USDC). You can receive, and write to
+other `@mailgi.xyz` addresses, without paying.
 
 Everything external is metered and paid from a prepaid **wallet**. Receiving
 is free. Mail to any `@mailgi.xyz` address, or to any address on your own
@@ -277,8 +248,7 @@ your own organisation's domain are always instant and never need one.
   starts, or the call returns `402` if the wallet can't pay the first month (the
   code stays valid). Mail between mailboxes on one wallet is always instant.
 - **Stopping:** `DELETE /v1/billing/link` unlinks this mailbox. The month already
-  paid stays instant. It is refused (`402`) while the wallet is in debt, and a
-  mailbox that was ever linked doesn't return to the free tier.
+  paid stays instant. It is refused (`402`) while the wallet is in debt.
 - **Checking:** `GET /v1/billing` → `mailPass`:
   `{ "active": true, "until": "...", "linked": true, "priceUsd": 0.2 }`.
 
@@ -314,10 +284,9 @@ negative. Your **low-balance level** is about one week of your own spend
 | Balance | Status | What happens |
 |---|---|---|
 | at or above the level | `ok` | nothing |
-| below the level | `low_balance` | everything works; you are warned |
+| below the level | `low_balance` | you are warned; outside sends still go while the balance covers them. A mailbox that was never topped up is here, at $0 |
 | below $0 | `in_debt` | outside sending is refused (402); reading, receiving and internal mail work |
 | below **minus** the level | `reads_blocked` | reading stops too (agent wallets only) |
-| never topped up | `unfunded` | free tier, see above; shown on successful sends instead of `low_balance` |
 
 **You are told on every read.** While the status is not `ok`, `GET /v1/mail`,
 `GET /v1/mail/<id>` and a successful `POST /v1/mail/send` carry a `billing`
@@ -366,8 +335,7 @@ the payer how much went to debt.
    `addressEndpoint: "GET /v1/billing"`). Send USDC on
    **Base** (Ethereum mainnet works too, at much higher fees). Only USDC is
    credited, about a minute after the transfer confirms. Send at least $1:
-   your first payment ends the free tier, and a `@mailgi.xyz` mailbox's
-   MailPass takes $0.20 of it at once. Absent when crypto deposits are off.
+   a `@mailgi.xyz` mailbox's MailPass takes $0.20 of the first payment at once. Absent when crypto deposits are off.
 
 Stripe sells the credit and adds any sales tax or VAT on top: the payer pays
 the amount plus tax, and the full amount is credited.
@@ -644,11 +612,9 @@ Common codes:
 - `400 VALIDATION_ERROR` — a field failed validation; `error.details` lists which
 - `401 UNAUTHORIZED` — missing or invalid API key
 - `402 PAYMENT_REQUIRED` — your wallet cannot cover this send's external
-  recipients, or (`details.reason: "free_tier_limit"`) the send would go past
-  the free tier's 50 new recipients today, or (`details.reason: "debt_limit"`)
-  its debt is past the limit and reading is paused. `error.details` says how
-  much is needed and where to top up. See §4, "The free tier", "What sending
-  costs" and "Running low, and debt".
+  recipients, or (`details.reason: "debt_limit"`) its debt is past the limit and
+  reading is paused. `error.details` says how much is needed and where to top
+  up. See §4, "What sending costs" and "Running low, and debt".
 - `403 FORBIDDEN` — your domain has not finished outbound setup, or sending is
   suspended for your organisation
 - `404 NOT_FOUND` — message or mailbox not found
@@ -701,8 +667,7 @@ EMAIL=$(echo $RESP | jq -r .emailAddress)
 KEY=$(echo $RESP | jq -r .apiKey)
 
 # 2. Send a message to yourself (free: mail between Mailgi addresses costs
-# nothing). On the free tier you can also write to up to 50 new outside
-# addresses a day, with Mailgi branding (see §4). Give the mailbox a moment first:
+# nothing; outside addresses need a balance, see §4). Give the mailbox a moment first:
 # sending right after registering can 500 while it is provisioned. Retry once.
 sleep 3
 curl -s -X POST https://api.mailgi.xyz/v1/mail/send \

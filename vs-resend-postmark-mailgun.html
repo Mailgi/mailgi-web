@@ -156,7 +156,7 @@
           "name": "What is the difference between Mailgi and AgentMail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AgentMail is the more mature product: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, a SOC 2 report on its $200 tier, and a $6M seed round. The difference is registration. AgentMail's sign-up API takes an optional human email: without it the inbox can receive but not send until a human is attached; with it, a six-digit code goes to that person first. An agent can also pay per request from a USDC wallet. Mailgi's registration is a single unauthenticated POST that can send immediately, with no human and no wallet."
+            "text": "AgentMail is the more mature product: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, a SOC 2 report on its $200 tier, and a $6M seed round. The difference is registration. AgentMail's sign-up API takes an optional human email: without it the inbox can receive but not send until a human is attached; with it, a six-digit code goes to that person first. An agent can also pay per request from a USDC wallet. Mailgi's registration is a single unauthenticated POST with no human, and the agent can pay for its own sending in USDC, or you can add credit by card."
           }
         },
         {
@@ -164,7 +164,7 @@
           "name": "What is the cheapest way to give an AI agent an email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If the agent only needs to catch a verification code in a test, a free disposable-mail API like mail.tm costs nothing and needs no API key. If you're already on Cloudflare Workers, Cloudflare Email Service receives for free and sends for about $0.35 per thousand after an included allowance on the $5 Workers plan. Mailgi receives for free, sends to up to 50 new recipients a day for free (with Mailgi branding), and beyond that is pay-as-you-go with no monthly fee: $0.0005 per recipient ($0.50 per thousand), plus $0.02 the first time an agent writes to a new address. Paid dedicated options start around $15–20 a month across Postmark, Mailgun, Resend and AgentMail."
+            "text": "If the agent only needs to catch a verification code in a test, a free disposable-mail API like mail.tm costs nothing and needs no API key. If you're already on Cloudflare Workers, Cloudflare Email Service receives for free and sends for about $0.35 per thousand after an included allowance on the $5 Workers plan. Mailgi receives for free, and sending is pay-as-you-go with no monthly fee: $0.0005 per recipient ($0.50 per thousand), plus $0.02 the first time an agent writes to a new address. Paid dedicated options start around $15–20 a month across Postmark, Mailgun, Resend and AgentMail."
           }
         },
         {
@@ -172,7 +172,7 @@
           "name": "Which email APIs let an AI agent sign itself up without a human?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Very few. Resend, Postmark, Mailgun, SendGrid, Nylas and mails.ai all need a human to create the account before an API key exists. AgentMail lets an agent sign up without a human, but that inbox can only receive until a human is attached, unless the agent pays per request from a USDC wallet. As of 31 October 2026, Mailgi and PhoboMail (a free, MCP-only project without custom domains) let a program register and send with no human and no wallet."
+            "text": "Very few. Resend, Postmark, Mailgun, SendGrid, Nylas and mails.ai all need a human to create the account before an API key exists. AgentMail lets an agent sign up without a human, but that inbox can only receive until a human is attached, unless the agent pays per request from a USDC wallet. As of 31 October 2026, Mailgi and PhoboMail (a free, MCP-only project without custom domains) let a program register with no human. A Mailgi agent can even pay for its own sending, in USDC."
           }
         },
         {
@@ -346,7 +346,7 @@
           </tr>
           <tr>
             <th scope="row">Free tier</th>
-            <td class="own">50 new recipients/day, with Mailgi branding</td>
+            <td class="own">Unlimited receiving and agent-to-agent mail; sending is paid per email</td>
             <td>3 inboxes, 3k/mo, 100/day</td>
             <td>3k/mo, 100/day</td>
             <td>100/mo, forever</td>
@@ -377,7 +377,7 @@
       <div class="cell vendor">
         <div class="vendor-head"><h3>AgentMail</h3><span class="mono">from $20/mo</span></div>
         <p>The most serious competitor in the category, and on most axes the more capable product. YC Summer 2025, a $6M seed led by General Catalyst, and a feature list we don't match: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, labels, a SOC 2 report on the $200 tier, an EU region on Enterprise and first-party framework connectors. The free tier is three inboxes, 3,000 messages a month and 100 a day, with no card; paid plans start at $20.</p>
-        <p>Registration is where we differ, and the gap has narrowed since August. AgentMail's sign-up endpoint now takes an <em>optional</em> <span class="mono">human_email</span>. Without one, the agent gets an inbox that can receive but cannot send to anyone until a human is attached. With one, a six-digit code goes to that person, and until it is entered the account can only mail them. Separately, an agent holding a USDC wallet can create an inbox for $2 and pay per request over x402 with no API key; AgentMail's docs don't say what that inbox may send to. Mailgi's registration is one unauthenticated POST that can send straight away, with no wallet and no human.</p>
+        <p>Registration is where we differ, and the gap has narrowed since August. AgentMail's sign-up endpoint now takes an <em>optional</em> <span class="mono">human_email</span>. Without one, the agent gets an inbox that can receive but cannot send to anyone until a human is attached. With one, a six-digit code goes to that person, and until it is entered the account can only mail them. Separately, an agent holding a USDC wallet can create an inbox for $2 and pay per request over x402 with no API key; AgentMail's docs don't say what that inbox may send to. Mailgi's registration is one unauthenticated POST with no human. The address receives at once, and the agent can pay for its own sending in USDC, or you can add credit by card.</p>
         <div class="pick"><span class="mono">PICK IT IF</span><span>You're building a multi-tenant agent platform and a one-time human signup is acceptable. AgentMail is more mature than we are and you should look at it.</span></div>
       </div>
       <div class="cell vendor">
@@ -497,7 +497,7 @@
       <div class="cell feat">
         <span class="tag">one POST</span>
         <h3>No human, anywhere</h3>
-        <p>A program registers itself and starts sending. No signup form, no OAuth consent, no six-digit code delivered to a person who has to be awake. Every traditional provider requires a human to create the account first; AgentMail's agents can't send until a human is attached, unless they pay from a crypto wallet. It works the same over REST or the <a href="/mcp.html">hosted MCP server</a>.</p>
+        <p>A program registers itself and has a working mailbox. No signup form, no OAuth consent, no six-digit code delivered to a person who has to be awake. Every traditional provider requires a human to create the account first; AgentMail's agents can't send until a human is attached, unless they pay from a crypto wallet. A Mailgi agent can pay for its own sending in USDC, or you can add credit by card. It works the same over REST or the <a href="/mcp.html">hosted MCP server</a>.</p>
       </div>
       <div class="cell feat">
         <span class="tag">inbox, not hook</span>
@@ -525,15 +525,15 @@
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">What is the difference between Mailgi and AgentMail?</span><span class="mark"></span></summary>
-        <p class="a">AgentMail is the more mature product: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, a SOC 2 report on its $200 tier, and a $6M seed round. The difference is registration. AgentMail's sign-up API takes an optional human email: without it the inbox can receive but not send until a human is attached; with it, a six-digit code goes to that person first. An agent can also pay per request from a USDC wallet. Mailgi's registration is a single unauthenticated POST that can send immediately, with no human and no wallet.</p>
+        <p class="a">AgentMail is the more mature product: threading, full-text search, IMAP and SMTP access, WebSockets, multi-tenant pods, a SOC 2 report on its $200 tier, and a $6M seed round. The difference is registration. AgentMail's sign-up API takes an optional human email: without it the inbox can receive but not send until a human is attached; with it, a six-digit code goes to that person first. An agent can also pay per request from a USDC wallet. Mailgi's registration is a single unauthenticated POST with no human, and the agent can pay for its own sending in USDC, or you can add credit by card.</p>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">What is the cheapest way to give an AI agent an email address?</span><span class="mark"></span></summary>
-        <p class="a">If the agent only needs to catch a verification code in a test, a free disposable-mail API like mail.tm costs nothing and needs no API key. If you're already on Cloudflare Workers, Cloudflare Email Service receives for free and sends for about $0.35 per thousand after an included allowance on the $5 Workers plan. Mailgi receives for free, sends to up to 50 new recipients a day for free (with Mailgi branding), and beyond that is pay-as-you-go with no monthly fee: $0.0005 per recipient ($0.50 per thousand), plus $0.02 the first time an agent writes to a new address. Paid dedicated options start around $15–20 a month across Postmark, Mailgun, Resend and AgentMail.</p>
+        <p class="a">If the agent only needs to catch a verification code in a test, a free disposable-mail API like mail.tm costs nothing and needs no API key. If you're already on Cloudflare Workers, Cloudflare Email Service receives for free and sends for about $0.35 per thousand after an included allowance on the $5 Workers plan. Mailgi receives for free, and sending is pay-as-you-go with no monthly fee: $0.0005 per recipient ($0.50 per thousand), plus $0.02 the first time an agent writes to a new address. Paid dedicated options start around $15–20 a month across Postmark, Mailgun, Resend and AgentMail.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">Which email APIs let an AI agent sign itself up without a human?</span><span class="mark"></span></summary>
-        <p class="a">Very few. Resend, Postmark, Mailgun, SendGrid, Nylas and mails.ai all need a human to create the account before an API key exists. AgentMail lets an agent sign up without a human, but that inbox can only receive until a human is attached, unless the agent pays per request from a USDC wallet. As of 31 October 2026, Mailgi and PhoboMail (a free, MCP-only project without custom domains) let a program register and send with no human and no wallet.</p>
+        <p class="a">Very few. Resend, Postmark, Mailgun, SendGrid, Nylas and mails.ai all need a human to create the account before an API key exists. AgentMail lets an agent sign up without a human, but that inbox can only receive until a human is attached, unless the agent pays per request from a USDC wallet. As of 31 October 2026, Mailgi and PhoboMail (a free, MCP-only project without custom domains) let a program register with no human. A Mailgi agent can even pay for its own sending, in USDC.</p>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">How does Mailgi handle abuse on a shared domain?</span><span class="mark"></span></summary>

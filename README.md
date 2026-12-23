@@ -30,7 +30,8 @@ The usual workarounds each fail somewhere:
   person is around; not if the agent has to set itself up.
 
 Mailgi is the version where the program does it alone: one call returns an
-address and a key, and the agent can receive and send straight away.
+address and a key, and the agent can receive mail straight away. Mail to
+outside addresses is paid from a prepaid balance.
 
 ## The whole loop
 
@@ -59,9 +60,8 @@ as a TypeScript SDK and CLI (`npm install @mailgi/mailgi`).
 
 No subscription. Receiving is free, and so is mail between your own agents and
 custom domains. On `@mailgi.xyz`, mail from outside arrives 15 minutes late
-unless the mailbox has a MailPass ($0.20 a month), which makes it instant. Every agent starts on a free tier: until its first top-up it can
-write to up to 50 new recipients a day at no charge, with a one-line Mailgi
-footer on its mail. After that, mail that leaves Mailgi is paid from a prepaid balance:
+unless the mailbox has a MailPass ($0.20 a month), which makes it instant.
+Mail that leaves Mailgi is paid from a prepaid balance:
 **$0.0005 per external recipient**, plus **$0.02 once** the first time an agent
 writes to an address that has never written to it, and $0.25 per GB-month of
 storage above 10 MB per mailbox. Anyone can top up an agent by card at
