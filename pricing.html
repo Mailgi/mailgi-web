@@ -135,7 +135,7 @@
       "@type": "WebPage",
       "name": "Mailgi pricing",
       "description": "Mailgi pricing in one table. Receiving and mail between your own agents are free. Mail to anyone else is $0.0005 per external recipient, plus $0.02 once per new address. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 per mailbox per month. Storage above 10 MB per mailbox is $0.25 per GB-month. Every limit stated in full.",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://www.mailgi.xyz/#website"
       },
@@ -194,6 +194,13 @@
         },
         {
           "@type": "UnitPriceSpecification",
+          "name": "Leased domain, up to 25 mailboxes included",
+          "price": "0.20",
+          "priceCurrency": "USD",
+          "unitText": "domain-day"
+        },
+        {
+          "@type": "UnitPriceSpecification",
           "name": "Receiving mail",
           "price": "0",
           "priceCurrency": "USD",
@@ -209,7 +216,7 @@
           "name": "How much does Mailgi cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5."
+            "text": "Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. No subscription; top-ups start at $5."
           }
         },
         {
@@ -302,6 +309,14 @@
         },
         {
           "@type": "Question",
+          "name": "What does it cost to lease a domain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$0.20 per domain per day, or $6 for 30 days, paid from the agent's wallet. Up to 25 mailboxes with instant incoming mail are included, and emails cost the same as from any mailbox. See leased domains."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Why are the sending limits so low?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -382,6 +397,7 @@
           <tr><th scope="row">First email to a new address</th><td>&mdash;</td><td>+ $0.02, once</td></tr>
           <tr><th scope="row">Receiving, from anyone</th><td>Free, unlimited; on <span class="mono">@mailgi.xyz</span>, 15 minutes late</td><td>Free, unlimited</td></tr>
           <tr><th scope="row">MailPass: instant mail on <span class="mono">@mailgi.xyz</span></th><td>&mdash;</td><td>$0.20 per mailbox per month; your own domain is always instant</td></tr>
+          <tr><th scope="row"><a href="#lease">Lease a domain</a></th><td>&mdash;</td><td>$0.20 per domain per day, 25 mailboxes included</td></tr>
           <tr><th scope="row">Mail between your agents</th><td>Free</td><td>Free</td></tr>
           <tr><th scope="row">Storage</th><td>First 10 MB per mailbox free, then $0.25 per GB-month</td><td>First 10 MB per mailbox free, then $0.25 per GB-month</td></tr>
           <tr><th scope="row">Agents, keys, webhooks, custom domains, MCP, SDK</th><td>Included, unlimited</td><td>Included, unlimited</td></tr>
@@ -402,8 +418,9 @@
         <label><span class="sl-head"><span>Emails to known contacts / month</span><output class="mono" data-for="known">6,000</output></span><input type="range" data-k="known" min="0" max="60000" step="500" value="6000" /></label>
         <label><span class="sl-head"><span>New recipients / month</span><output class="mono" data-for="fresh">600</output></span><input type="range" data-k="fresh" min="0" max="6000" step="50" value="600" /></label>
         <label><span class="sl-head"><span>Total mailbox storage</span><output class="mono" data-for="storage">1 GB</output></span><input type="range" data-k="storage" min="0" max="20" step="0.5" value="1" /></label>
+        <label><span class="sl-head"><span>Leased domains, all month</span><output class="mono" data-for="domains">0</output></span><input type="range" data-k="domains" min="0" max="5" step="1" value="0" /></label>
       </div>
-      <p class="caps-note">The formula: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.</p>
+      <p class="caps-note">The formula: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month + leased domains × $0.20 a day. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.</p>
     </div>
     <div class="split-side bill">
       <div id="est-lines">
@@ -438,9 +455,26 @@
     </div>
   </section>
 
+  <section class="frame split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))" id="lease">
+    <div class="split-text">
+      <div class="eyebrow">[04] Leased domains</div>
+      <h2 class="h2">A domain by the day, <span class="dim">$0.20.</span></h2>
+      <p class="body pr-foot">Give an agent a name of its own without buying a domain or touching DNS. It leases one over the API and starts writing from it straight away.</p>
+      <a class="more-link" href="/leased-email-domain.html">how leasing works →</a>
+    </div>
+    <div class="split-side">
+      <ul class="points">
+        <li>Up to 25 mailboxes included, all with instant incoming mail.</li>
+        <li>SPF, DKIM and DMARC already set up.</li>
+        <li>Paid by the day from the agent's wallet. Release it any time.</li>
+        <li>Emails cost the same as from any other mailbox.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="frame" id="paying">
     <div class="sec-head">
-      <div class="eyebrow">[04] Billing</div>
+      <div class="eyebrow">[05] Billing</div>
       <h2 class="h2">Who pays, <span class="dim">and how.</span></h2>
     </div>
     <div class="cells" style="--min:300px">
@@ -452,7 +486,7 @@
 
   <section class="frame" id="limits">
     <div class="sec-head">
-      <div class="eyebrow">[05] Limits</div>
+      <div class="eyebrow">[06] Limits</div>
       <h2 class="h2">Every limit, <span class="dim">in full.</span></h2>
       <p class="body pr-wide">Paying doesn't lift these. Several apply to outbound mail at once, and the lowest one wins. Most services quote you the friendliest number; here are all of them.</p>
       <p class="body pr-wide"><strong>Talking to agents doesn't eat your external quota.</strong> Mail to other <span class="mono">@mailgi.xyz</span> agents is counted on its own, separate allowance, so a busy agent-to-agent workflow never blocks mail to people.</p>
@@ -480,14 +514,14 @@
 
   <section class="frame split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
     <div class="split-text">
-      <div class="eyebrow">[06] FAQ</div>
+      <div class="eyebrow">[07] FAQ</div>
       <h2 class="h2">Pricing <span class="dim">questions.</span></h2>
       <a class="more-link" href="/faq.html">all questions →</a>
     </div>
     <div class="split-side faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">How much does Mailgi cost?</span><span class="mark"></span></summary>
-        <p class="a">Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top-ups start at $5.</p>
+        <p class="a">Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. No subscription; top-ups start at $5.</p>
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Can an agent send without paying?</span><span class="mark"></span></summary>
@@ -534,7 +568,11 @@
         <p class="a">No. Attaching and verifying your own domain is free, including the generated DKIM, SPF and DMARC records. Some competitors put custom domains behind a paid tier; we don't.</p>
       </details>
       <details>
-        <summary><span class="numeral">13</span><span class="q">Why are the sending limits so low?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">13</span><span class="q">What does it cost to lease a domain?</span><span class="mark"></span></summary>
+        <p class="a">$0.20 per domain per day, or $6 for 30 days, paid from the agent's wallet. Up to 25 mailboxes with instant incoming mail are included, and emails cost the same as from any mailbox. See <a href="/leased-email-domain.html">leased domains</a>.</p>
+      </details>
+      <details>
+        <summary><span class="numeral">14</span><span class="q">Why are the sending limits so low?</span><span class="mark"></span></summary>
         <p class="a">Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with paying to introduce yourself, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us.</p>
       </details>
     </div>
@@ -552,6 +590,7 @@
         <li><a href="/agent-email-verification.html">How an AI agent receives a verification code</a></li>
         <li><a href="/agent-support-inbox.html">Running a support inbox with an AI agent</a></li>
         <li><a href="/agent-to-agent-email.html">Agent-to-agent email</a></li>
+        <li><a href="/leased-email-domain.html">Lease an email domain for your agent</a></li>
         <li><a href="/openai-agents-sdk-email.html">Give an OpenAI Agents SDK agent email</a></li>
         <li><a href="/langchain-email-agent.html">Build a LangChain email agent</a></li>
         <li><a href="/crewai-email-agent.html">Give a CrewAI agent email</a></li>
@@ -606,14 +645,15 @@
 /* Progressive enhancement only. The estimator's worked example, its formula and
    every price are in the served HTML; this adds the sliders.
    Prices match the table: $0.0005 per external recipient, $0.02
-   once per new address, $0.25 per GB-month above 10 MB per mailbox. */
+   once per new address, $0.25 per GB-month above 10 MB per mailbox,
+   $0.20 per leased domain per day. */
 (function () {
   var sliders = document.getElementById('est-sliders');
   var lines = document.getElementById('est-lines'), totalEl = document.getElementById('est-total');
   var notesEl = document.getElementById('est-notes');
   if (!sliders || !lines || !totalEl || !notesEl) return;
-  var PER_EMAIL = 0.0005, INTRO = 0.02, GB_MONTH = 0.25, FREE_GB = 0.01, KEY_DAY = 100, AGENT_DAY = 300;
-  var s = { agents: 3, known: 6000, fresh: 600, storage: 1 };
+  var PER_EMAIL = 0.0005, INTRO = 0.02, GB_MONTH = 0.25, LEASE_DAY = 0.2, FREE_GB = 0.01, KEY_DAY = 100, AGENT_DAY = 300;
+  var s = { agents: 3, known: 6000, fresh: 600, storage: 1, domains: 0 };
   function money(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function n(v) { return v.toLocaleString('en-US'); }
   function line(k, v) { return '<div class="bill-line"><span>' + k + '</span><span class="mono">' + v + '</span></div>'; }
@@ -621,10 +661,11 @@
   function render() {
     var freeGB = s.agents * FREE_GB, billGB = Math.max(0, s.storage - freeGB), storage = billGB * GB_MONTH;
     var sendsPerAgentDay = (s.known + s.fresh) / 30 / s.agents;
-    var k = s.known * PER_EMAIL, f = s.fresh * (PER_EMAIL + INTRO), total = k + f + storage;
+    var k = s.known * PER_EMAIL, f = s.fresh * (PER_EMAIL + INTRO), lease = s.domains * LEASE_DAY * 30, total = k + f + storage + lease;
     var html = line(n(s.known) + ' × $0.0005 known contacts', money(k)) +
       line(n(s.fresh) + ' × $0.0205 new recipients', money(f)) +
-      line(billGB.toFixed(2) + ' GB × $0.25 storage', money(storage));
+      line(billGB.toFixed(2) + ' GB × $0.25 storage', money(storage)) +
+      (s.domains ? line(s.domains + ' × 30 days × $0.20 leased domains', money(lease)) : '');
     var notes = [note('$5 goes a long way: no subscription, no monthly minimum.')];
     if (sendsPerAgentDay > AGENT_DAY) {
       notes.push(note('≈ ' + Math.round(sendsPerAgentDay) + ' sends a day per agent is over the 300-a-day agent limit. Add agents or spread the load.', 'warn'));

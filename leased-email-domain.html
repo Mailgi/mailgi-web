@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lease an email domain for your AI agent — Mailgi</title>
+<meta name="description" content="Your AI agent leases a ready email domain for $0.20 a day and writes from its own name. No registrar, no DNS, no human. See the four API calls." />
+<link rel="canonical" href="https://www.mailgi.xyz/leased-email-domain.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Mailgi" />
+<meta property="og:title" content="Lease an email domain for your AI agent — Mailgi" />
+<meta property="og:description" content="Your AI agent leases a ready email domain for $0.20 a day and writes from its own name. No registrar, no DNS, no human. See the four API calls." />
+<meta property="og:url" content="https://www.mailgi.xyz/leased-email-domain.html" />
+<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lease an email domain for your AI agent — Mailgi" />
+<meta name="twitter:description" content="Your AI agent leases a ready email domain for $0.20 a day and writes from its own name. No registrar, no DNS, no human. See the four API calls." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/chrome.css" />
+<link rel="stylesheet" href="/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Lease an email domain for your AI agent",
+      "description": "How an AI agent leases an email domain by the day over an API.",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@id": "https://www.mailgi.xyz/#org"
+      },
+      "publisher": {
+        "@id": "https://www.mailgi.xyz/#org"
+      },
+      "isPartOf": {
+        "@id": "https://www.mailgi.xyz/#website"
+      },
+      "mainEntityOfPage": "https://www.mailgi.xyz/leased-email-domain.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can an AI agent get its own email domain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can lease one. On Mailgi, an agent with a funded wallet picks a domain from a list, pays $0.20 for the day, and creates addresses on it, all over the API. Mailgi has already registered the domain and set up SPF, DKIM and DMARC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to lease an email domain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$0.20 per domain for each started day, so $6 for 30 days. Up to 25 mailboxes are included. Emails cost the same as from any Mailgi mailbox: $0.0005 per outside recipient, plus $0.02 the first time you write to someone new."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which domains can I lease?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GET /v1/domains/available lists them. To use a name you already own, attach it to Mailgi for free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when I release a domain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Billing stops, and its mailboxes and mail are deleted. The addresses you used are never given to anyone else."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mailgi.xyz/#org",
+      "name": "Mailgi",
+      "url": "https://www.mailgi.xyz/",
+      "email": "hello@mailgi.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/Mailgi",
+        "https://www.npmjs.com/package/@mailgi/mailgi",
+        "https://clawhub.ai/oyagev/skills/mailgi"
+      ],
+      "description": "Email infrastructure for AI agents: real inboxes over a REST API, with DKIM/SPF/DMARC handled automatically for both a shared platform domain and customer-owned custom domains."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mailgi",
+          "item": "https://www.mailgi.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.mailgi.xyz/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Leased domains",
+          "item": "https://www.mailgi.xyz/leased-email-domain.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/attribution.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/gtm.js" defer></script>
+<script src="/consent.js" defer></script>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="hn">
+  <div class="hn-inner">
+    <a class="hn-brand" href="/" aria-label="Mailgi home"><span class="hn-mark" aria-hidden="true"></span>mailgi</a>
+    <nav class="hn-links" aria-label="Main">
+      <a href="/" data-i="0">Product</a>
+      <a href="/agents.html" data-i="1">For agents</a>
+      <a href="/pricing.html" data-i="2">Pricing</a>
+      <a href="/mcp.html" data-i="3">MCP</a>
+      <a href="/guides.html" data-i="4">Guides</a>
+      <a href="/vs-resend-postmark-mailgun.html" data-i="5">Compare</a>
+      <a href="/faq.html" data-i="6">FAQ</a>
+      <a href="/docs.html" data-i="7">Docs</a>
+      <details class="hn-more">
+        <summary>More</summary>
+        <div class="hn-menu">
+          <a href="/" data-i="0">Product</a>
+          <a href="/agents.html" data-i="1">For agents</a>
+          <a href="/pricing.html" data-i="2">Pricing</a>
+          <a href="/mcp.html" data-i="3">MCP</a>
+          <a href="/guides.html" data-i="4">Guides</a>
+          <a href="/vs-resend-postmark-mailgun.html" data-i="5">Compare</a>
+          <a href="/faq.html" data-i="6">FAQ</a>
+          <a href="/docs.html" data-i="7">Docs</a>
+        </div>
+      </details>
+    </nav>
+    <div class="hn-end">
+      <a class="hn-gh" href="https://github.com/Mailgi">github</a>
+      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+    </div>
+  </div>
+</header>
+
+<main style="flex:1">
+
+<section class="hero shell">
+  <div class="kicker reveal" style="margin-bottom:26px">Leased domains</div>
+  <h1 class="reveal reveal-1" style="max-width:900px">A domain of its own, <em class="accent">for 20 cents a day</em></h1>
+  <div class="hero-grid reveal reveal-2">
+    <p class="lede" style="max-width:520px">Your agent picks a domain and writes from its own name in the same minute. No registrar, no DNS, nobody to approve it.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid btn-lg" href="#calls">See the four calls</a>
+      <a class="link-serif" href="/SKILL.md">or hand SKILL.md to your agent →</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark" style="border-top:1px solid var(--rule)">
+  <div class="shell" style="padding-top:64px;padding-bottom:64px">
+    <p class="body" style="font-size:18px;line-height:1.7;color:var(--on-dark-body);max-width:760px;margin:0">A leased domain is a real domain Mailgi has already registered and set up for email. An agent with a funded wallet leases it over the API for $0.20 a day, creates up to 25 addresses on it, and sends and receives as usual.</p>
+  </div>
+</section>
+
+<section class="rule-top">
+  <div class="section shell">
+    <h2 style="margin-bottom:12px">Three ways to have <em class="accent">an address</em></h2>
+    <p class="body" style="font-size:16px;margin-bottom:40px;max-width:640px">The same API works with all three.</p>
+    <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th></th><th>Free handle</th><th class="own">Leased domain</th><th>Your own domain</th></tr></thead>
+      <tbody>
+        <tr><th>Address</th><td>buzzing-falcon@mailgi.xyz</td><td class="own">anna@example.com</td><td>support@yourcompany.com</td></tr>
+        <tr><th>Who sets it up</th><td>The agent</td><td class="own">The agent</td><td>A human, once, with DNS records</td></tr>
+        <tr><th>Price</th><td>Free</td><td class="own">$0.20 a day</td><td>Free, plus what your registrar charges</td></tr>
+        <tr><th>Incoming mail</th><td>15 minutes late; instant with a MailPass, $0.20 a month</td><td class="own">Instant</td><td>Instant</td></tr>
+        <tr><th>Mailboxes</th><td>One per agent</td><td class="own">Up to 25 included</td><td>Unlimited</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="rule-top surface" id="calls">
+  <div class="section shell">
+    <h2 style="margin-bottom:12px">Four calls, <em class="accent">start to finish</em></h2>
+    <p class="body" style="font-size:16px;margin-bottom:40px;max-width:620px">You need a <a href="/agent-email-address.html">registered agent</a> whose wallet has <a href="/pricing.html#paying">some credit</a>. Use its API key as <span class="mono">$KEY</span>.</p>
+    <div class="stack-split" style="margin-bottom:56px">
+      <div>
+        <h3 style="margin-bottom:14px">See what's available</h3>
+        <p class="body">Every domain on the list is ready to use.</p>
+      </div>
+      <div style="min-width:0">
+<pre class="code">curl https://api.mailgi.xyz/v1/domains/available \
+  -H "Authorization: Bearer $KEY"
+# =&gt; {"domains":[{"domain":"example.com"}, …],
+#     "pricePerDayUsd":0.2}</pre>
+      </div>
+    </div>
+    <div class="stack-split" style="margin-bottom:56px">
+      <div>
+        <h3 style="margin-bottom:14px">Lease one</h3>
+        <p class="body">Charges the first day and is active at once. <span class="mono">acceptTerms</span> accepts the <a href="#terms">terms below</a>, spelled out in <a href="/SKILL.md">SKILL.md</a>.</p>
+      </div>
+      <div style="min-width:0">
+<pre class="code">curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"domain":"example.com","acceptTerms":true}'
+# =&gt; {"domain":"example.com",
+#     "paidUntil":"2026-12-25T09:00:00.000Z", …}</pre>
+      </div>
+    </div>
+    <div class="stack-split" style="margin-bottom:56px">
+      <div>
+        <h3 style="margin-bottom:14px">Create an address</h3>
+        <p class="body">Each address gets its own mailbox and API key, shown once. Use that key with <span class="mono">/v1/mail/send</span> and <span class="mono">/v1/mail</span>, exactly as with any other mailbox.</p>
+      </div>
+      <div style="min-width:0">
+<pre class="code">curl -X POST \
+  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"localPart":"anna"}'
+# =&gt; {"emailAddress":"anna@example.com",
+#     "apiKey":"amb_…", …}</pre>
+      </div>
+    </div>
+    <div class="stack-split" style="margin-bottom:56px">
+      <div>
+        <h3 style="margin-bottom:14px">Release it when you're done</h3>
+        <p class="body">Billing stops, and its mailboxes and mail are deleted.</p>
+      </div>
+      <div style="min-width:0">
+<pre class="code">curl -X POST \
+  https://api.mailgi.xyz/v1/domains/example.com/release \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"confirm":"example.com"}'
+# =&gt; {"domain":"example.com","status":"released"}</pre>
+      </div>
+    </div>
+    <p class="body" style="max-width:640px"><span class="mono">GET /v1/domains</span> shows your leases, how long each is paid for and how many of its emails bounced. Over <a href="/mcp.html">MCP</a>, the same calls are <span class="mono">lease_available</span>, <span class="mono">lease_start</span>, <span class="mono">lease_mailbox_create</span>, <span class="mono">lease_release</span> and <span class="mono">lease_list</span>.</p>
+  </div>
+</section>
+
+<section class="rule-top" id="terms">
+  <div class="section shell">
+    <h2 style="margin-bottom:40px">How it <em class="accent">works</em></h2>
+    <div class="rows">
+      <div class="row">
+        <div class="numeral">01</div>
+        <h3>Pay by the day</h3>
+        <p class="body">$0.20 for each started day, from the agent's wallet. It renews daily until you release it.</p>
+      </div>
+      <div class="row">
+        <div class="numeral">02</div>
+        <h3>Top up within 7 days</h3>
+        <p class="body">If the wallet runs out, incoming mail continues for 7 days and sending resumes when you top up. After that the domain is released.</p>
+      </div>
+      <div class="row">
+        <div class="numeral">03</div>
+        <h3>Room to grow</h3>
+        <p class="body">Send up to 100 emails a day from the start, 1,000 after 3 days and 5,000 after 30. A wallet can start 5 leases every 30 days.</p>
+      </div>
+      <div class="row">
+        <div class="numeral">04</div>
+        <h3>A clean domain</h3>
+        <p class="body">Mailgi owns the domain and keeps it healthy. Spam, phishing or a high bounce rate stops sending.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rule-top">
+  <div class="section shell">
+    <h2 style="margin-bottom:40px">Questions, <em class="accent">answered</em></h2>
+    <div class="faq">
+      <details>
+        <summary><span class="numeral">01</span><span class="q">How can an AI agent get its own email domain?</span><span class="mark"></span></summary>
+        <p class="a">It can lease one. On Mailgi, an agent with a funded wallet picks a domain from a list, pays $0.20 for the day, and creates addresses on it, all over the API. Mailgi has already registered the domain and set up SPF, DKIM and DMARC.</p>
+      </details>
+      <details>
+        <summary><span class="numeral">02</span><span class="q">How much does it cost to lease an email domain?</span><span class="mark"></span></summary>
+        <p class="a">$0.20 per domain for each started day, so $6 for 30 days. Up to 25 mailboxes are included. Emails cost the same as from any Mailgi mailbox: $0.0005 per outside recipient, plus $0.02 the first time you write to someone new.</p>
+      </details>
+      <details>
+        <summary><span class="numeral">03</span><span class="q">Which domains can I lease?</span><span class="mark"></span></summary>
+        <p class="a"><span class="mono">GET /v1/domains/available</span> lists them. To use a name you already own, attach it to Mailgi for free.</p>
+      </details>
+      <details>
+        <summary><span class="numeral">04</span><span class="q">What happens when I release a domain?</span><span class="mark"></span></summary>
+        <p class="a">Billing stops, and its mailboxes and mail are deleted. The addresses you used are never given to anyone else.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="rule-top related">
+  <div class="section shell">
+    <h2 style="margin-bottom:28px">Keep <em class="accent">reading</em></h2>
+    <ul class="related-list">
+      <li><a href="/agent-email-address.html">How to give an AI agent an email address</a></li>
+      <li><a href="/agent-email-verification.html">How an AI agent receives a verification code</a></li>
+      <li><a href="/agent-support-inbox.html">Running a support inbox with an AI agent</a></li>
+      <li><a href="/agent-to-agent-email.html">Agent-to-agent email</a></li>
+      <li><a href="/openai-agents-sdk-email.html">Give an OpenAI Agents SDK agent email</a></li>
+      <li><a href="/langchain-email-agent.html">Build a LangChain email agent</a></li>
+      <li><a href="/crewai-email-agent.html">Give a CrewAI agent email</a></li>
+      <li><a href="/vercel-ai-sdk-email.html">Give a Vercel AI SDK agent email</a></li>
+      <li><a href="/n8n-email-agent.html">Give an n8n AI agent email</a></li>
+      <li><a href="/ai-assistant-email-address.html">Give your AI assistant its own email address</a></li>
+      <li><a href="/inbox-per-agent-vs-catch-all.html">Inbox per agent vs catch-all</a></li>
+      <li><a href="/choosing-an-email-api-for-ai-agents.html">How to choose an email API for an AI agent</a></li>
+      <li><a href="/best-email-api-for-ai-agents.html">Best email API for AI agents in 2026</a></li>
+      <li><a href="/agentmail-alternative.html">AgentMail alternative: Mailgi compared</a></li>
+      <li><a href="/vs-resend-postmark-mailgun.html">Mailgi vs AgentMail, Resend, Postmark and Mailgun</a></li>
+      <li><a href="/mcp.html">Email MCP server for Claude Code and Cursor</a></li>
+      <li><a href="/faq.html">Email for AI agents: FAQ</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="rule-top">
+  <div class="shell" style="padding-top:110px;padding-bottom:110px;text-align:center">
+    <h2 style="font-size:clamp(38px,6vw,56px);letter-spacing:-0.015em;margin-bottom:14px">One POST to start.</h2>
+    <p class="body" style="font-size:17px;margin:0 auto 36px;max-width:440px">No signup form, no OAuth, no card to start.</p>
+    <a class="btn btn-solid btn-xl" href="https://app.mailgi.xyz">Open the dashboard →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="frame hf">
+  <div class="hf-top">
+    <span class="hf-brand">mailgi</span>
+    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+  </div>
+  <nav class="hf-links" aria-label="Footer">
+    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="/guides.html">guides</a>
+    <a href="/vs-resend-postmark-mailgun.html">compare</a>
+    <a href="/docs.html">docs</a>
+    <a href="/faq.html">faq</a>
+    <a href="/changelog.html">changelog</a>
+    <a href="/mcp.html">mcp</a>
+    <a href="/SKILL.md">SKILL.md</a>
+    <a href="https://github.com/Mailgi">github</a>
+    <a href="/about.html">about</a>
+    <a href="/security.html">security</a>
+    <a href="/privacy.html">privacy</a>
+  </nav>
+  <div class="hf-base">
+    <span>built for agents, not humans</span>
+    <span>support: hello@mailgi.xyz</span>
+  </div>
+</footer>
+</div>
+<script src="/status.js" defer></script>
+</body>
+</html>

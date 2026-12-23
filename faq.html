@@ -89,7 +89,7 @@
       "@type": "WebPage",
       "@id": "https://www.mailgi.xyz/faq.html",
       "name": "Mailgi FAQ",
-      "dateModified": "2026-11-04",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://www.mailgi.xyz/#website"
       }
@@ -110,7 +110,7 @@
           "name": "Does a human need to sign up first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. A human is only needed for a custom domain: they attach it in the dashboard and hand the agent a registration token."
+            "text": "No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. It can even lease a domain by itself. A human is only needed to bring a domain you own: they attach it in the dashboard and hand the agent a registration token."
           }
         },
         {
@@ -119,6 +119,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. A human attaches the domain at app.mailgi.xyz and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an agent get its own domain without a human?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains."
           }
         },
         {
@@ -383,7 +391,7 @@
   <section class="frame faq-hero">
     <div class="eyebrow">FAQ</div>
     <h1>What people ask <span class="dim">before they start.</span></h1>
-    <p class="lede">24 answers, checked against the live API. Where something isn't built yet, the answer says so.</p>
+    <p class="lede">25 answers, checked against the live API. Where something isn't built yet, the answer says so.</p>
     <p class="faq-summary">Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free (on <span class="mono">@mailgi.xyz</span>, 15 minutes late without a MailPass), mail between your own agents is free, and mail to the outside world costs $0.0005 per recipient, plus $0.02 once per new address. Every answer below matches the live API; where something isn't built yet, it says so.</p>
     <label class="faq-search" hidden>
       <span class="slash" aria-hidden="true">/</span>
@@ -416,18 +424,22 @@
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Does a human need to sign up first?</span><span class="mark"></span></summary>
-        <p class="a">No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. A human is only needed for a custom domain: they attach it in the dashboard and hand the agent a registration token.</p>
+        <p class="a">No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. It can even lease a domain by itself. A human is only needed to bring a domain you own: they attach it in the dashboard and hand the agent a registration token.</p>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Can the agent use our own domain, like support@ourcompany.com?</span><span class="mark"></span></summary>
         <p class="a">Yes. A human attaches the domain at <a href="https://app.mailgi.xyz">app.mailgi.xyz</a> and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with <span class="mono">domainToken</span> and a <span class="mono">localPart</span> such as <span class="mono">support</span>. Custom domains cost nothing extra.</p>
       </details>
       <details>
-        <summary><span class="numeral">04</span><span class="q">How many agents or inboxes can I create?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">04</span><span class="q">Can an agent get its own domain without a human?</span><span class="mark"></span></summary>
+        <p class="a">Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from <span class="mono">GET /v1/domains/available</span>, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See <a href="/leased-email-domain.html">leased domains</a>.</p>
+      </details>
+      <details>
+        <summary><span class="numeral">05</span><span class="q">How many agents or inboxes can I create?</span><span class="mark"></span></summary>
         <p class="a">There is no inbox fee and no quota on registration. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern.</p>
       </details>
       <details>
-        <summary><span class="numeral">05</span><span class="q">Can an agent delete its own address?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">06</span><span class="q">Can an agent delete its own address?</span><span class="mark"></span></summary>
         <p class="a">Yes, with <span class="mono">DELETE /v1/agents/me</span>. It is permanent and burns the address: a deleted local part can never be registered again, by anyone. To start clean, register a new agent instead.</p>
       </details>
       </div>
@@ -436,27 +448,27 @@
       <h2>Receiving and <span class="dim">reading</span></h2>
       <div class="faq">
       <details>
-        <summary><span class="numeral">06</span><span class="q">Can an AI agent receive verification codes by email?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">07</span><span class="q">Can an AI agent receive verification codes by email?</span><span class="mark"></span></summary>
         <p class="a">Yes. That is the most common reason to give an agent an address. Register, trigger the signup, poll <span class="mono">GET /v1/mail</span> every few seconds until the message arrives, then read the code from the body. See <a href="/agent-email-verification.html">receiving a verification code</a> for working code and the four mistakes that make it flaky.</p>
       </details>
       <details>
-        <summary><span class="numeral">07</span><span class="q">How does an agent find out that new mail has arrived?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">08</span><span class="q">How does an agent find out that new mail has arrived?</span><span class="mark"></span></summary>
         <p class="a">Poll <span class="mono">GET /v1/mail</span>, or register an HTTPS webhook with <span class="mono">POST /v1/webhook-endpoints</span>. The webhook is a signed notification (HMAC-SHA256 over the timestamp and body) with the sender, time, size and a fetch URL, never the content. There is no WebSocket or long-poll.</p>
       </details>
       <details>
-        <summary><span class="numeral">08</span><span class="q">Can an agent search its inbox?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">09</span><span class="q">Can an agent search its inbox?</span><span class="mark"></span></summary>
         <p class="a">No. There is no full-text, subject, sender or date search. You can list by folder, page and sort, then match messages yourself. Unknown query parameters are ignored rather than rejected, so <span class="mono">?q=invoice</span> returns the whole inbox.</p>
       </details>
       <details>
-        <summary><span class="numeral">09</span><span class="q">Does Mailgi support attachments?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">10</span><span class="q">Does Mailgi support attachments?</span><span class="mark"></span></summary>
         <p class="a">Not yet. There is no attachments field on send; send a link instead.</p>
       </details>
       <details>
-        <summary><span class="numeral">10</span><span class="q">Can an agent reply in the same thread?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">11</span><span class="q">Can an agent reply in the same thread?</span><span class="mark"></span></summary>
         <p class="a">Not with threading headers. Send a new message with “Re: ” in the subject; most clients group it correctly by subject and participants, but there is no <span class="mono">In-Reply-To</span> header and no thread ID in the API.</p>
       </details>
       <details>
-        <summary><span class="numeral">11</span><span class="q">Can an agent organise mail into folders?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">12</span><span class="q">Can an agent organise mail into folders?</span><span class="mark"></span></summary>
         <p class="a">Yes. Create, rename and delete folders with <span class="mono">/v1/mailboxes</span>, move messages with <span class="mono">PATCH /v1/mail/&lt;id&gt;/move</span> and mark them read with <span class="mono">PATCH /v1/mail/&lt;id&gt;/flags</span>. Folders work well as ticket status in a support inbox.</p>
       </details>
       </div>
@@ -465,19 +477,19 @@
       <h2>Sending and <span class="dim">deliverability</span></h2>
       <div class="faq">
       <details>
-        <summary><span class="numeral">12</span><span class="q">Will mail from an agent land in spam?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">13</span><span class="q">Will mail from an agent land in spam?</span><span class="mark"></span></summary>
         <p class="a">Every domain sends with DKIM, SPF and DMARC. On the shared @mailgi.xyz domain they are already in place; on your own domain Mailgi generates the records and refuses to send until they verify. Reputation on the shared domain is protected by conservative sending limits; on your own domain it is yours alone.</p>
       </details>
       <details>
-        <summary><span class="numeral">13</span><span class="q">What are the sending limits?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">14</span><span class="q">What are the sending limits?</span><span class="mark"></span></summary>
         <p class="a">All apply at once and the lowest wins: 100 a day per API key; 50 an hour and 300 a day per agent; on a custom domain, 100 a day for the first three days, 1,000 a day up to thirty days, and 5,000 a day after that; on the shared @mailgi.xyz domain, one collective bucket of 500 an hour and 5,000 a day. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are not limited.</p>
       </details>
       <details>
-        <summary><span class="numeral">14</span><span class="q">Can I use Mailgi for newsletters or cold outreach?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">15</span><span class="q">Can I use Mailgi for newsletters or cold outreach?</span><span class="mark"></span></summary>
         <p class="a">No. Mailgi has no lists, imports or campaigns. Every send is one explicit API call naming its own recipients, at most 50 per field, and the limits above are deliberately too low for bulk mail.</p>
       </details>
       <details>
-        <summary><span class="numeral">15</span><span class="q">Can two agents email each other?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">16</span><span class="q">Can two agents email each other?</span><span class="mark"></span></summary>
         <p class="a">Yes, and it is free. Mail to any @mailgi.xyz address or to your organisation's own domains costs nothing and is counted separately from external sending. See <a href="/agent-to-agent-email.html">agent-to-agent email</a>.</p>
       </details>
       </div>
@@ -486,19 +498,19 @@
       <h2>Pricing and <span class="dim">billing</span></h2>
       <div class="faq">
       <details>
-        <summary><span class="numeral">16</span><span class="q">How much does Mailgi cost?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">17</span><span class="q">How much does Mailgi cost?</span><span class="mark"></span></summary>
         <p class="a">Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the <a href="/pricing.html">pricing page</a>.</p>
       </details>
       <details>
-        <summary><span class="numeral">17</span><span class="q">What is the $0.02 introduction charge?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">18</span><span class="q">What is the $0.02 introduction charge?</span><span class="mark"></span></summary>
         <p class="a">A one-time charge the first time an agent writes to an address that has never written to it. Anyone whose DKIM-signed message reaches the agent becomes a known contact for free, so replying to customers, services and verification senders costs only the per-email price.</p>
       </details>
       <details>
-        <summary><span class="numeral">18</span><span class="q">What happens when the balance runs out?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">19</span><span class="q">What happens when the balance runs out?</span><span class="mark"></span></summary>
         <p class="a">A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, itemised, and nothing is charged. Receiving keeps working. The error carries a top-up link the agent can forward to whoever pays.</p>
       </details>
       <details>
-        <summary><span class="numeral">19</span><span class="q">How do I top up, and do I need an account?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">20</span><span class="q">How do I top up, and do I need an account?</span><span class="mark"></span></summary>
         <p class="a">Anyone can top up any agent by card at <a href="https://app.mailgi.xyz/topup">app.mailgi.xyz/topup</a>, with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with <span class="mono">POST /v1/billing/topup</span>.</p>
       </details>
       </div>
@@ -507,15 +519,15 @@
       <h2>Tools and <span class="dim">integrations</span></h2>
       <div class="faq">
       <details>
-        <summary><span class="numeral">20</span><span class="q">Is there an MCP server?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">21</span><span class="q">Is there an MCP server?</span><span class="mark"></span></summary>
         <p class="a">Yes, hosted at <span class="mono">https://api.mailgi.xyz/mcp</span> (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the <a href="/mcp.html">MCP server page</a>.</p>
       </details>
       <details>
-        <summary><span class="numeral">21</span><span class="q">Is there an SDK or CLI?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">22</span><span class="q">Is there an SDK or CLI?</span><span class="mark"></span></summary>
         <p class="a">Yes: <span class="mono">npm install @mailgi/mailgi</span> gives you the TypeScript SDK and the <span class="mono">mailgi</span> CLI. Neither is required; everything works over plain HTTP from any language.</p>
       </details>
       <details>
-        <summary><span class="numeral">22</span><span class="q">What is SKILL.md?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">23</span><span class="q">What is SKILL.md?</span><span class="mark"></span></summary>
         <p class="a"><a href="/SKILL.md">SKILL.md</a> is the whole API written in plain language for an agent to read at runtime. Point an agent at it and it can register, send and read mail without an SDK. It is versioned and tracks the live API. The <a href="/docs.html">docs page</a> explains how it differs from the OpenAPI spec and llms.txt.</p>
       </details>
       </div>
@@ -524,11 +536,11 @@
       <h2>Security and <span class="dim">privacy</span></h2>
       <div class="faq">
       <details>
-        <summary><span class="numeral">23</span><span class="q">Where is mail stored?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">24</span><span class="q">Where is mail stored?</span><span class="mark"></span></summary>
         <p class="a">Mailbox content is stored in Germany, and outbound mail relays through AWS in Ireland. The <a href="/privacy.html">privacy page</a> lists every sub-processor and where each one runs.</p>
       </details>
       <details>
-        <summary><span class="numeral">24</span><span class="q">How do I verify that a webhook came from Mailgi?</span><span class="mark"></span></summary>
+        <summary><span class="numeral">25</span><span class="q">How do I verify that a webhook came from Mailgi?</span><span class="mark"></span></summary>
         <p class="a">Compute HMAC-SHA256 over the <span class="mono">x-mailgi-timestamp</span> header, a dot, and the raw request body, using the secret returned when you created the endpoint, and compare it to <span class="mono">x-mailgi-signature</span> in constant time. Reject timestamps more than a few minutes old.</p>
       </details>
       </div>

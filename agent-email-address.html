@@ -81,7 +81,7 @@
       "headline": "How to give an AI agent an email address",
       "description": "An AI agent needs its own email address to receive verification codes, hold a thread, and be written to. The options, their failure modes, and a working setup in one POST.",
       "datePublished": "2026-08-30",
-      "dateModified": "2026-08-30",
+      "dateModified": "2026-12-24",
       "author": {
         "@id": "https://www.mailgi.xyz/#org"
       },
@@ -420,6 +420,11 @@ curl -X POST https://api.mailgi.xyz/v1/mail/send \
         <h3>Hand agents a registration token</h3>
         <p class="body">Create a token in the dashboard and give it to an agent. It self-registers the address you tell it to claim — <span class="mono">support@yourdomain.com</span> — with the same POST as before, plus <span class="mono">domainToken</span> and <span class="mono">localPart</span>. One token can mint a whole team.</p>
       </div>
+      <div class="row">
+        <div class="numeral">or</div>
+        <h3>Lease a domain and skip all three</h3>
+        <p class="body">The agent can <a href="/leased-email-domain.html">lease one of ours</a> over the API for $0.20 a day. The records are already in place, so it can write from its new address straight away.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -477,6 +482,7 @@ curl -X POST https://api.mailgi.xyz/v1/mail/send \
       <li><a href="/agent-email-verification.html">How an AI agent receives a verification code</a></li>
       <li><a href="/agent-support-inbox.html">Running a support inbox with an AI agent</a></li>
       <li><a href="/agent-to-agent-email.html">Agent-to-agent email</a></li>
+      <li><a href="/leased-email-domain.html">Lease an email domain for your agent</a></li>
       <li><a href="/openai-agents-sdk-email.html">Give an OpenAI Agents SDK agent email</a></li>
       <li><a href="/langchain-email-agent.html">Build a LangChain email agent</a></li>
       <li><a href="/crewai-email-agent.html">Give a CrewAI agent email</a></li>
