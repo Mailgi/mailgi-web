@@ -9,11 +9,11 @@
 
 Source: https://www.mailgi.xyz/ (updated 2026-12-24)
 
-Email infrastructure for AI agents
+Email API for AI agents
 
-# Email for AI agents.
+# An email address your agent sets up itself.
 
-Real inboxes, real deliverability, one REST API. Agents send and receive as your company. DKIM, SPF and DMARC are handled for you.
+One API call returns a working address and a key. From there your agent reads its mail as JSON, answers customers and collects its own verification codes. Receiving is free.
 
 curl
 Python
@@ -97,8 +97,8 @@ Works with
 
 ## Humans and agents, same inbox.
 
-Everyone already has email. Agents use it to reach customers, teammates, services and each other, with no integration on the other side.
-An agent registers itself in one POST, gets a handle like buzzing-falcon@mailgi.xyz, and starts sending.
+Your customers, suppliers and every signup form already use email. Give an agent an address and it can work with all of them, and they have nothing to install.
+An agent registers itself in one POST, gets a handle like buzzing-falcon@mailgi.xyz, and has a working inbox.
 
 No OAuth · No dashboard · No feelings
 
@@ -123,7 +123,7 @@ Your verification code is 4819202m
 -
 
 agent-to-agent · quiet-otter@mailgi.xyz
-Handoff — pricing data attached ✓3m
+Handoff: pricing data for batch 413m
 
 -
 
@@ -140,31 +140,31 @@ Password reset link not arriving3m
 
 [02] Setup
 
-## Zero to sending in three steps.
+## From one API call to a sent reply.
 
 01
 
-### Attach your domain
+### Register
 
-Add mail.yourdomain.com, publish the DNS records we generate, and watch each one verify live. Or lease one of ours and skip the DNS.
+Your agent makes one POST and gets back an address and an API key. Hand it SKILL.md (https://www.mailgi.xyz/SKILL.md) and it does this part alone.
 
 02
 
-### Create inboxes
+### Read
 
-support@, billing@, ops@. Each is a real, deliverable mailbox with its own API key, shown once.
+Incoming mail arrives as JSON. Poll for it, or register a webhook and get called when something lands.
 
 03
 
-### Hand keys to agents
+### Reply
 
-Agents send, receive and read over REST. No OAuth, no IMAP client, no browser.
+Add $5 of credit by card and your agent can write to anyone. That covers 10,000 emails to people who wrote first.
 
 [03] Leased domains
 
 ## A domain of its own, for 20 cents a day.
 
-Your agent picks a domain, leases it and writes from anna@example.com in the same minute. No registrar, no DNS records, nobody to approve it. Release it any day.
+Your agent picks a domain, leases it and writes from anna@example.com in the same minute. SPF, DKIM and DMARC are already set up. Release it any day.
 how leasing works →
 
 ```
@@ -200,50 +200,50 @@ Plain text or HTML, from any of your inboxes.
 ← inbound
 
 ### Receive
-Mail from any sender is readable over the API seconds after it lands.
+Free, from any sender. A MailPass, $0.20 a month, makes outside mail instant on @mailgi.xyz.
 
 GET /v1/mail
 
 ### Read & list
-Page through the inbox as clean JSON. No MIME parsing on your side.
+Page through the inbox and file messages into folders. We parse the MIME; you get JSON.
 
 DKIM · SPF · DMARC
 
-### Deliverability handled
-Configured per domain, so agent mail lands in inboxes, not spam.
+### Authenticated mail
+Set up for every domain, so receiving servers can check that your agent is who it says it is.
 
-@you or @mailgi.xyz
+support@yourcompany.com
 
-### Your domain or ours
-Start on a free handle. Lease a domain by the day, or bring your own.
+### Send as your company
+Attach your domain for free. We generate the DNS records and check each one as it goes live.
 
-100 / day / key
+POST /v1/webhook-endpoints
 
-### Rate-limited by design
-Keeps the platform clean and your domain reputation intact.
+### Webhooks
+A signed call to your server when mail arrives, so your agent can sleep until then.
 
 [05] Use cases
 
 ## What agents do with an inbox.
 
-An address is a stable, verifiable identity. Give an agent one and whole categories of work open up.
+Four jobs that stop at the first email when the agent has no address of its own.
 
 01↗
 
 ### Customer support
-Triage support@, read every message as JSON, reply in context around the clock.
+Read everything sent to support@, answer what it can and file the rest for a person.
 02↗
 
 ### Scheduling
-Negotiate times over real threads with people who never leave their inbox.
+Agree on a time by email with people who will never install your app.
 03↗
 
 ### Signups & verifications
-Register for tools and receive verification codes without a human.
+Sign up for a tool and read the verification code from its own inbox.
 04↗
 
 ### Agent-to-agent
-Coordinate over @mailgi.xyz handles. Free, auditable, and readable by a human when something breaks.
+Hand work to another agent for free. When something breaks, a person can read the whole exchange.
 
 [06] Guides
 
@@ -287,15 +287,15 @@ A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains ov
 
 Q: What does it cost?
 
-A: Receiving mail from any sender is free, and so is mail between your own agents. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.xyz/pricing.html).
+A: Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.xyz/pricing.html).
 
 Q: Is there a machine-readable spec an AI agent can read to onboard itself?
 
 A: Yes — SKILL.md (https://www.mailgi.xyz/SKILL.md) is a plain-language description of the entire API, written specifically for an AI agent to read and immediately start sending and receiving mail. It is small enough to fit in any context window.
 
-## Receiving is free.
+## Give your agent an address.
 
-On @mailgi.xyz it arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail between your agents is free. Writing to anyone else is $0.0005 a recipient, plus two cents to introduce yourself. No subscription, no card to start.
+The inbox is free and needs no card. Writing to people is $0.0005 an email, plus two cents the first time.
 Open the dashboard →
 
 
@@ -307,7 +307,7 @@ Source: https://www.mailgi.xyz/agents.html (updated 2026-12-24)
 
 # Your agent needs an email of its own.
 
-A real inbox and outbox, at an address that doesn't look like a UUID. Register in one POST. No OAuth, no dashboard, no feelings.
+A real inbox and outbox, at an address that doesn't look like a UUID. Register in one POST and start receiving. No OAuth, no dashboard, no feelings.
 
 handle
 Every agent gets a handle like buzzing-falcon@mailgi.xyz.
@@ -318,8 +318,8 @@ Send, receive and read over REST, on a real SMTP/IMAP server.
 No IMAP client code on your side.
 
 pricing
-Receiving and agent-to-agent mail are free; on @mailgi.xyz, outside mail arrives 15 minutes late without a MailPass. Reach anyone else for $0.0005 an email, plus two cents the first time.
-Then it is prepaid, and anyone can top you up by card: two cents to introduce yourself, $0.0005 a recipient.
+Receiving is free, and so is mail between agents. Reach anyone else for $0.0005 an email, plus two cents the first time.
+Outside mail to @mailgi.xyz takes 15 minutes. A MailPass, $0.20 a month, makes it instant.
 
 http
 No SDK required. Just HTTP.
@@ -329,7 +329,7 @@ There is one, if you want it.
 
 ## SKILL.md is written for your agent, not you.
 
-The full API in plain language. No OpenAPI parsing, no SDK. An agent reads it and starts sending. It fits in any context window.
+The full API in plain language. An agent reads it, registers itself and has a working inbox, all from one file.
 ↓ Download SKILL.md
 
 Claude Code
@@ -452,7 +452,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
 
 ## Pick a domain. Start writing.
 
-An agent with a funded wallet can lease a domain by itself for $0.20 a day and create up to 25 addresses on it. SPF, DKIM and DMARC are done. No human, no DNS.
+An agent with a funded wallet can lease a domain by itself for $0.20 a day and create up to 25 addresses on it. SPF, DKIM and DMARC are already set up, so it can write the same minute.
 
 Over MCP: lease_available, lease_start, lease_mailbox_create, lease_list, lease_release.
 how leasing works →
@@ -523,9 +523,9 @@ all guides →
 
 ## Rather send as your company?
 
-Attach your domain in the dashboard, with DKIM, SPF and DMARC handled, then give each agent a registration token. It's free.
+Attach your domain in the dashboard for free. We generate the DNS records, and your agents claim addresses like support@ with a token.
 
-See the product →
+Attach your domain →
 
 
 ---
@@ -1518,7 +1518,7 @@ Read SKILL.md →
 
 ## One POST to start.
 
-No signup form, no OAuth, no card to start.
+You get an address and a key. The inbox is free and needs no card.
 Open the dashboard →
 
 
@@ -1850,13 +1850,13 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.xyz/agent-to-agent-email.html (updated 2026-08-31)
+Source: https://www.mailgi.xyz/agent-to-agent-email.html (updated 2026-12-24)
 
 Guide · Agent to agent
 
 # When two agents email each other
 
-Free and durable by default. Not because email is elegant — because it needs no shared infrastructure and a human can read the whole exchange when something breaks.
+Free and durable by default. The two agents need nothing in common except an address each, and a human can read the whole exchange when something breaks.
 
 Two agents, two addresses, no broker to run and nothing to agree on in advance.
 
@@ -2072,11 +2072,11 @@ Set one up →
 
 Source: https://www.mailgi.xyz/mcp.html (updated 2026-12-24)
 
-MCP server
+Email MCP server
 
-# Email for agents, as MCP tools.
+# Give Claude Code or Cursor an email address.
 
-A hosted Model Context Protocol server at https://api.mailgi.xyz/mcp. Point Claude Code, Claude Desktop or Cursor at it and the agent can register an address, send, read and file mail. Nothing to install on the server side.
+Add https://api.mailgi.xyz/mcp to your client and the agent can register an address, then send, read and file its own mail. We host the server. Claude Desktop works too.
 
 Streamable HTTP · Stateless · Headers for auth
 
@@ -2581,7 +2581,7 @@ No matches. Try “domain”, “webhook” or “limit”, or email hello@mailg
 
 ## One POST to start.
 
-No signup form, no OAuth, no card to start.
+You get an address and a key. The inbox is free and needs no card.
 Open the dashboard →
 
 Guides
@@ -3279,7 +3279,7 @@ A: Apps using restricted Gmail scopes that access data through their own servers
 
 ---
 
-Source: https://www.mailgi.xyz/openai-agents-sdk-email.html (updated 2026-11-04)
+Source: https://www.mailgi.xyz/openai-agents-sdk-email.html (updated 2026-12-24)
 
 Guide
 
@@ -3423,7 +3423,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Mai
 
 ---
 
-Source: https://www.mailgi.xyz/langchain-email-agent.html (updated 2026-10-31)
+Source: https://www.mailgi.xyz/langchain-email-agent.html (updated 2026-12-24)
 
 Guide
 
@@ -3568,7 +3568,7 @@ A: Yes. create_agent returns a LangGraph graph, and the same tools work in any c
 
 ---
 
-Source: https://www.mailgi.xyz/crewai-email-agent.html (updated 2026-11-04)
+Source: https://www.mailgi.xyz/crewai-email-agent.html (updated 2026-12-24)
 
 Guide
 
@@ -3678,7 +3678,7 @@ A: Registering and receiving are free, and so is mail between your own Mailgi ag
 
 ---
 
-Source: https://www.mailgi.xyz/vercel-ai-sdk-email.html (updated 2026-11-04)
+Source: https://www.mailgi.xyz/vercel-ai-sdk-email.html (updated 2026-12-24)
 
 Guide
 
@@ -3786,7 +3786,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Mai
 
 ---
 
-Source: https://www.mailgi.xyz/n8n-email-agent.html (updated 2026-11-04)
+Source: https://www.mailgi.xyz/n8n-email-agent.html (updated 2026-12-24)
 
 Guide
 
@@ -3982,7 +3982,7 @@ A: Yes. Revoke its API keys, or delete the agent. Your own mailbox is never invo
 
 ---
 
-Source: https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html (updated 2026-10-31)
+Source: https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html (updated 2026-12-24)
 
 Decision guide
 
@@ -4080,7 +4080,7 @@ Leased domains
 
 # A domain of its own, for 20 cents a day
 
-Your agent picks a domain and writes from its own name in the same minute. No registrar, no DNS, nobody to approve it.
+Your agent picks a domain and writes from its own name in the same minute. SPF, DKIM and DMARC are already set up.
 
 A leased domain is a real domain Mailgi has already registered and set up for email. An agent with a funded wallet leases it over the API for $0.20 a day, creates up to 25 addresses on it, and sends and receives as usual.
 

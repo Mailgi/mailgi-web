@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://www.mailgi.xyz/llms.txt</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://www.mailgi.xyz/agent-to-agent-email.html</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -128,31 +128,31 @@
   </url>
   <url>
     <loc>https://www.mailgi.xyz/openai-agents-sdk-email.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mailgi.xyz/langchain-email-agent.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mailgi.xyz/crewai-email-agent.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mailgi.xyz/vercel-ai-sdk-email.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mailgi.xyz/n8n-email-agent.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
