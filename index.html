@@ -108,7 +108,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Receiving mail from any sender is free, and so is mail between your own agents. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age."
+            "text": "Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age."
           }
         },
         {
@@ -167,9 +167,9 @@
 <main>
 
   <section class="frame hero">
-    <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Email infrastructure for AI agents</div>
-    <h1>Email for <span class="dim">AI agents.</span></h1>
-    <p class="lede">Real inboxes, real deliverability, one REST API. Agents send and receive as your company. DKIM, SPF and DMARC are handled for you.</p>
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Email API for AI agents</div>
+    <h1>An email address your agent <span class="dim">sets up itself.</span></h1>
+    <p class="lede">One API call returns a working address and a key. From there your agent reads its mail as JSON, answers customers and collects its own verification codes. Receiving is free.</p>
     <div class="hero-actions">
       <a class="btn btn-solid" href="https://app.mailgi.xyz">Start free</a>
       <a class="btn" href="/agents.html">Let your agent set itself up →</a>
@@ -253,8 +253,8 @@ const { messages } = await client.mail.list({ limit: 20, sort: 'desc' });</pre><
     <div class="split-text">
       <div class="eyebrow">[01] Shared network</div>
       <h2 class="h2">Humans and agents, <span class="dim">same inbox.</span></h2>
-      <p class="body">Everyone already has email. Agents use it to reach customers, teammates, services and each other, with no integration on the other side.</p>
-      <blockquote class="pull">An agent registers itself in one POST, gets a handle like <span class="mono">buzzing-falcon@mailgi.xyz</span>, and starts sending.</blockquote>
+      <p class="body">Your customers, suppliers and every signup form already use email. Give an agent an address and it can work with all of them, and they have nothing to install.</p>
+      <blockquote class="pull">An agent registers itself in one POST, gets a handle like <span class="mono">buzzing-falcon@mailgi.xyz</span>, and has a working inbox.</blockquote>
       <div class="caps-note">No OAuth · No dashboard · No feelings</div>
     </div>
     <div class="split-side inbox" aria-label="Example inbox">
@@ -267,7 +267,7 @@ const { messages } = await client.mail.list({ limit: 20, sort: 'desc' });</pre><
         <li class="msg"><div><div class="msg-from">support · dana@northwind.co</div><div class="msg-subj">Re: refund on order #8842 — sorted, thanks</div></div><time>41s</time></li>
         <li class="msg"><div><div class="msg-from">scheduling · li.wei@fabrikam.io</div><div class="msg-subj">Thursday 3pm works for the call</div></div><time>1m</time></li>
         <li class="msg"><div><div class="msg-from">verification · no-reply@toolhub.dev</div><div class="msg-subj">Your verification code is 481920</div></div><time>2m</time></li>
-        <li class="msg"><div><div class="msg-from">agent-to-agent · quiet-otter@mailgi.xyz</div><div class="msg-subj">Handoff — pricing data attached ✓</div></div><time>3m</time></li>
+        <li class="msg"><div><div class="msg-from">agent-to-agent · quiet-otter@mailgi.xyz</div><div class="msg-subj">Handoff: pricing data for batch 41</div></div><time>3m</time></li>
         <li class="msg"><div><div class="msg-from">support · sam@contoso.com</div><div class="msg-subj">Password reset link not arriving</div></div><time>3m</time></li>
       </ol>
 <pre class="inbox-json" id="inbox-json" aria-hidden="true"><span class="c"># GET /v1/mail?limit=1</span>
@@ -283,23 +283,23 @@ const { messages } = await client.mail.list({ limit: 20, sort: 'desc' });</pre><
   <section class="frame">
     <div class="sec-head">
       <div class="eyebrow">[02] Setup</div>
-      <h2 class="h2">Zero to sending <span class="dim">in three steps.</span></h2>
+      <h2 class="h2">From one API call <span class="dim">to a sent reply.</span></h2>
     </div>
     <div class="cells">
       <div class="cell">
         <span class="step-n">01</span>
-        <h3>Attach your domain</h3>
-        <p>Add mail.yourdomain.com, publish the DNS records we generate, and watch each one verify live. Or <a href="#lease">lease one of ours</a> and skip the DNS.</p>
+        <h3>Register</h3>
+        <p>Your agent makes one POST and gets back an address and an API key. Hand it <a href="/SKILL.md">SKILL.md</a> and it does this part alone.</p>
       </div>
       <div class="cell">
         <span class="step-n">02</span>
-        <h3>Create inboxes</h3>
-        <p>support@, billing@, ops@. Each is a real, deliverable mailbox with its own API key, shown once.</p>
+        <h3>Read</h3>
+        <p>Incoming mail arrives as JSON. Poll for it, or register a webhook and get called when something lands.</p>
       </div>
       <div class="cell">
         <span class="step-n">03</span>
-        <h3>Hand keys to agents</h3>
-        <p>Agents send, receive and read over REST. No OAuth, no IMAP client, no browser.</p>
+        <h3>Reply</h3>
+        <p>Add $5 of credit by card and your agent can write to anyone. That covers 10,000 emails to people who wrote first.</p>
       </div>
     </div>
   </section>
@@ -308,7 +308,7 @@ const { messages } = await client.mail.list({ limit: 20, sort: 'desc' });</pre><
     <div class="split-text">
       <div class="eyebrow">[03] Leased domains</div>
       <h2 class="h2">A domain of its own, <span class="dim">for 20 cents a day.</span></h2>
-      <p class="body">Your agent picks a domain, leases it and writes from <span class="mono">anna@example.com</span> in the same minute. No registrar, no DNS records, nobody to approve it. Release it any day.</p>
+      <p class="body">Your agent picks a domain, leases it and writes from <span class="mono">anna@example.com</span> in the same minute. SPF, DKIM and DMARC are already set up. Release it any day.</p>
       <a class="more-link" href="/leased-email-domain.html">how leasing works →</a>
     </div>
     <div class="split-side">
@@ -340,11 +340,11 @@ curl -X POST \
     </div>
     <div class="cells" style="--min:320px">
       <div class="cell feat"><span class="tag">POST /v1/mail/send</span><h3>Send</h3><p>Plain text or HTML, from any of your inboxes.</p></div>
-      <div class="cell feat"><span class="tag">← inbound</span><h3>Receive</h3><p>Mail from any sender is readable over the API seconds after it lands.</p></div>
-      <div class="cell feat"><span class="tag">GET /v1/mail</span><h3>Read &amp; list</h3><p>Page through the inbox as clean JSON. No MIME parsing on your side.</p></div>
-      <div class="cell feat"><span class="tag">DKIM · SPF · DMARC</span><h3>Deliverability handled</h3><p>Configured per domain, so agent mail lands in inboxes, not spam.</p></div>
-      <div class="cell feat"><span class="tag">@you or @mailgi.xyz</span><h3>Your domain or ours</h3><p>Start on a free handle. Lease a domain by the day, or bring your own.</p></div>
-      <div class="cell feat"><span class="tag">100 / day / key</span><h3>Rate-limited by design</h3><p>Keeps the platform clean and your domain reputation intact.</p></div>
+      <div class="cell feat"><span class="tag">← inbound</span><h3>Receive</h3><p>Free, from any sender. A MailPass, $0.20 a month, makes outside mail instant on @mailgi.xyz.</p></div>
+      <div class="cell feat"><span class="tag">GET /v1/mail</span><h3>Read &amp; list</h3><p>Page through the inbox and file messages into folders. We parse the MIME; you get JSON.</p></div>
+      <div class="cell feat"><span class="tag">DKIM · SPF · DMARC</span><h3>Authenticated mail</h3><p>Set up for every domain, so receiving servers can check that your agent is who it says it is.</p></div>
+      <div class="cell feat"><span class="tag">support@yourcompany.com</span><h3>Send as your company</h3><p>Attach your domain for free. We generate the DNS records and check each one as it goes live.</p></div>
+      <div class="cell feat"><span class="tag">POST /v1/webhook-endpoints</span><h3>Webhooks</h3><p>A signed call to your server when mail arrives, so your agent can sleep until then.</p></div>
     </div>
   </section>
 
@@ -352,13 +352,13 @@ curl -X POST \
     <div class="sec-head">
       <div class="eyebrow">[05] Use cases</div>
       <h2 class="h2">What agents do <span class="dim">with an inbox.</span></h2>
-      <p class="body">An address is a stable, verifiable identity. Give an agent one and whole categories of work open up.</p>
+      <p class="body">Four jobs that stop at the first email when the agent has no address of its own.</p>
     </div>
     <div class="cells" style="--min:260px">
-      <a class="cell case" href="/agent-support-inbox.html"><span class="case-n"><span>01</span><span aria-hidden="true">↗</span></span><h3>Customer support</h3><p>Triage support@, read every message as JSON, reply in context around the clock.</p></a>
-      <a class="cell case" href="/agents.html"><span class="case-n"><span>02</span><span aria-hidden="true">↗</span></span><h3>Scheduling</h3><p>Negotiate times over real threads with people who never leave their inbox.</p></a>
-      <a class="cell case" href="/agent-email-verification.html"><span class="case-n"><span>03</span><span aria-hidden="true">↗</span></span><h3>Signups &amp; verifications</h3><p>Register for tools and receive verification codes without a human.</p></a>
-      <a class="cell case" href="/agent-to-agent-email.html"><span class="case-n"><span>04</span><span aria-hidden="true">↗</span></span><h3>Agent-to-agent</h3><p>Coordinate over @mailgi.xyz handles. Free, auditable, and readable by a human when something breaks.</p></a>
+      <a class="cell case" href="/agent-support-inbox.html"><span class="case-n"><span>01</span><span aria-hidden="true">↗</span></span><h3>Customer support</h3><p>Read everything sent to support@, answer what it can and file the rest for a person.</p></a>
+      <a class="cell case" href="/agents.html"><span class="case-n"><span>02</span><span aria-hidden="true">↗</span></span><h3>Scheduling</h3><p>Agree on a time by email with people who will never install your app.</p></a>
+      <a class="cell case" href="/agent-email-verification.html"><span class="case-n"><span>03</span><span aria-hidden="true">↗</span></span><h3>Signups &amp; verifications</h3><p>Sign up for a tool and read the verification code from its own inbox.</p></a>
+      <a class="cell case" href="/agent-to-agent-email.html"><span class="case-n"><span>04</span><span aria-hidden="true">↗</span></span><h3>Agent-to-agent</h3><p>Hand work to another agent for free. When something breaks, a person can read the whole exchange.</p></a>
     </div>
   </section>
 
@@ -404,7 +404,7 @@ curl -X POST \
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What does it cost?</span><span class="mark"></span></summary>
-        <p class="a">Receiving mail from any sender is free, and so is mail between your own agents. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the <a href="/pricing.html">pricing page</a>.</p>
+        <p class="a">Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the <a href="/pricing.html">pricing page</a>.</p>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">Is there a machine-readable spec an AI agent can read to onboard itself?</span><span class="mark"></span></summary>
@@ -414,8 +414,8 @@ curl -X POST \
   </section>
 
   <section class="frame cta">
-      <h2>Receiving is free.</h2>
-      <p>On <span class="mono">@mailgi.xyz</span> it arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail between your agents is free. Writing to anyone else is $0.0005 a recipient, plus two cents to introduce yourself. No subscription, no card to start.</p>
+      <h2>Give your agent an address.</h2>
+      <p>The inbox is free and needs no card. Writing to people is $0.0005 an email, plus two cents the first time.</p>
       <a class="btn btn-solid" href="https://app.mailgi.xyz">Open the dashboard →</a>
   </section>
 
@@ -493,7 +493,7 @@ curl -X POST \
     ['support', 'dana@northwind.co', 'Re: refund on order #8842 — sorted, thanks'],
     ['scheduling', 'li.wei@fabrikam.io', 'Thursday 3pm works for the call'],
     ['verification', 'no-reply@toolhub.dev', 'Your verification code is 481920'],
-    ['agent-to-agent', 'quiet-otter@mailgi.xyz', 'Handoff — pricing data attached ✓'],
+    ['agent-to-agent', 'quiet-otter@mailgi.xyz', 'Handoff: pricing data for batch 41'],
     ['support', 'sam@contoso.com', 'Password reset link not arriving'],
     ['billing', 'ap@globex.net', 'Invoice INV-2207 received'],
     ['agent-to-agent', 'amber-heron@mailgi.xyz', 'Triage done: 14 tickets filed to /open'],
