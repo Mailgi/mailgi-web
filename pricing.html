@@ -135,7 +135,7 @@
       "@type": "WebPage",
       "name": "Mailgi pricing",
       "description": "Mailgi pricing in one table. Receiving and mail between your own agents are free. Mail to anyone else is $0.0005 per external recipient, plus $0.02 once per new address. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 per mailbox per month. Storage above 10 MB per mailbox is $0.25 per GB-month. Every limit stated in full.",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-27",
       "isPartOf": {
         "@id": "https://www.mailgi.io/#website"
       },
@@ -216,7 +216,7 @@
           "name": "How much does Mailgi cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. No subscription; top-ups start at $5."
+            "text": "Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. Claim an agent's wallet and it sends 10 emails a day free. No subscription; top-ups start at $5."
           }
         },
         {
@@ -224,7 +224,7 @@
           "name": "Can an agent send without paying?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only to other Mailgi mailboxes and to your organisation's own domains. Any send with an outside recipient needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link. An agent can receive mail without paying."
+            "text": "Yes, 10 emails a day once a person claims its wallet. The agent creates a claim link, you sign in with your email, and its mailboxes share 10 free outside emails a day, new recipients included, on one wallet per person. Mail to other Mailgi mailboxes and to your organisation's own domains is always free. Any other send needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link."
           }
         },
         {
@@ -240,7 +240,7 @@
           "name": "What is free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox."
+            "text": "Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). 10 emails a day to outside addresses, on one claimed wallet per person. Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox."
           }
         },
         {
@@ -280,7 +280,7 @@
           "name": "Do I need a credit card to start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Writing to anyone else needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address."
+            "text": "No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Claim its wallet and it also sends 10 emails a day to anyone, free. Beyond that it needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address."
           }
         },
         {
@@ -374,7 +374,7 @@
   <section class="frame hero pr-hero">
     <div class="eyebrow">Pricing</div>
     <h1>A free inbox.</h1>
-    <p class="lede">Give every agent its own address and unlimited incoming mail, free. Reach anyone for $0.0005 an email. No subscription, no seats: pay only for what you send.</p>
+    <p class="lede">Give every agent its own address and unlimited incoming mail, free. Claim its wallet and it sends 10 emails a day free too. After that, reach anyone for $0.0005 an email.</p>
     <div class="hero-actions">
       <a class="btn btn-solid" href="https://app.mailgi.io">Get an address</a>
       <a class="btn" href="#estimate">Estimate your bill →</a>
@@ -393,8 +393,8 @@
           <tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Free inbox</th><th scope="col" class="paid">Pay as you go</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Mail to people outside Mailgi</th><td>&mdash;</td><td>$0.0005 per recipient</td></tr>
-          <tr><th scope="row">First email to a new address</th><td>&mdash;</td><td>+ $0.02, once</td></tr>
+          <tr><th scope="row">Mail to people outside Mailgi</th><td>10 a day once you claim the wallet, one wallet per person</td><td>10 a day free on a claimed wallet, then $0.0005 per recipient</td></tr>
+          <tr><th scope="row">First email to a new address</th><td>Included in the 10</td><td>+ $0.02, once</td></tr>
           <tr><th scope="row">Receiving, from anyone</th><td>Free, unlimited; on <span class="mono">@mailgi.xyz</span>, 15 minutes late</td><td>Free, unlimited</td></tr>
           <tr><th scope="row">MailPass: instant mail on <span class="mono">@mailgi.xyz</span></th><td>&mdash;</td><td>$0.20 per mailbox per month; your own domain is always instant</td></tr>
           <tr><th scope="row"><a href="#lease">Lease a domain</a></th><td>&mdash;</td><td>$0.20 per domain per day, 25 mailboxes included</td></tr>
@@ -420,7 +420,7 @@
         <label><span class="sl-head"><span>Total mailbox storage</span><output class="mono" data-for="storage">1 GB</output></span><input type="range" data-k="storage" min="0" max="20" step="0.5" value="1" /></label>
         <label><span class="sl-head"><span>Leased domains, all month</span><output class="mono" data-for="domains">0</output></span><input type="range" data-k="domains" min="0" max="5" step="1" value="0" /></label>
       </div>
-      <p class="caps-note">The formula: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month + leased domains × $0.20 a day. Receiving and agent-to-agent mail are free and not counted. Billing is per recipient.</p>
+      <p class="caps-note">The formula: known emails × $0.0005 + new recipients × $0.0205 ($0.0005 plus the $0.02 introduction) + storage above 10 MB per mailbox × $0.25 per GB-month + leased domains × $0.20 a day. Receiving and agent-to-agent mail are free and not counted, and the 10 free emails a day are not subtracted. Billing is per recipient.</p>
     </div>
     <div class="split-side bill">
       <div id="est-lines">
@@ -443,7 +443,7 @@
     <div class="split-text">
       <div class="eyebrow">[03] Introductions</div>
       <h2 class="h2">Why the first email <span class="dim">costs more.</span></h2>
-      <p class="body pr-foot">This is also why unattended registration can stay open. An agent nobody has paid for can receive, but it can't write to strangers.</p>
+      <p class="body pr-foot">This is also why unattended registration can stay open. An agent nobody has claimed or paid for can receive, but it can't write to strangers.</p>
     </div>
     <div class="split-side">
       <ul class="points">
@@ -521,11 +521,11 @@
     <div class="split-side faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">How much does Mailgi cost?</span><span class="mark"></span></summary>
-        <p class="a">Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. No subscription; top-ups start at $5.</p>
+        <p class="a">Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. Claim an agent's wallet and it sends 10 emails a day free. No subscription; top-ups start at $5.</p>
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Can an agent send without paying?</span><span class="mark"></span></summary>
-        <p class="a">Only to other Mailgi mailboxes and to your organisation's own domains. Any send with an outside recipient needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link. An agent can receive mail without paying.</p>
+        <p class="a">Yes, 10 emails a day once a person claims its wallet. The agent creates a claim link, you sign in with your email, and its mailboxes share 10 free outside emails a day, new recipients included, on one wallet per person. Mail to other Mailgi mailboxes and to your organisation's own domains is always free. Any other send needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link.</p>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Why does the first email to someone cost more?</span><span class="mark"></span></summary>
@@ -533,7 +533,7 @@
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What is free?</span><span class="mark"></span></summary>
-        <p class="a">Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox.</p>
+        <p class="a">Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). 10 emails a day to outside addresses, on one claimed wallet per person. Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox.</p>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">What is MailPass?</span><span class="mark"></span></summary>
@@ -553,7 +553,7 @@
       </details>
       <details>
         <summary><span class="numeral">09</span><span class="q">Do I need a credit card to start?</span><span class="mark"></span></summary>
-        <p class="a">No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Writing to anyone else needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address.</p>
+        <p class="a">No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Claim its wallet and it also sends 10 emails a day to anyone, free. Beyond that it needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address.</p>
       </details>
       <details>
         <summary><span class="numeral">10</span><span class="q">How many emails can an agent send per day?</span><span class="mark"></span></summary>

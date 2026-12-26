@@ -51,7 +51,7 @@
       "@id": "https://www.mailgi.io/#website",
       "url": "https://www.mailgi.io/",
       "name": "Mailgi",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-27",
       "publisher": { "@id": "https://www.mailgi.io/#org" }
     },
     {
@@ -67,7 +67,7 @@
         "@type": "Offer",
         "name": "Mailgi pay-as-you-go",
         "priceCurrency": "USD",
-        "description": "Receiving and mail between your own agents are free. Mail leaving Mailgi is prepaid: $0.0005 per external recipient, plus $0.02 once per new address. Storage above 10 MB per mailbox is $0.25 per GB-month. Minimum top-up $5.",
+        "description": "Receiving and mail between your own agents are free, and a claimed wallet sends 10 emails a day free. Other mail leaving Mailgi is prepaid: $0.0005 per external recipient, plus $0.02 once per new address. Storage above 10 MB per mailbox is $0.25 per GB-month. Minimum top-up $5.",
         "url": "https://www.mailgi.io/pricing.html",
         "priceSpecification": [
           { "@type": "UnitPriceSpecification", "name": "Outbound email, per external recipient", "price": "0.0005", "priceCurrency": "USD", "unitText": "recipient" },
@@ -108,7 +108,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age."
+            "text": "Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Claim your agent's wallet and it sends 10 emails a day free. After that, mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age."
           }
         },
         {
@@ -404,7 +404,7 @@ curl -X POST \
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What does it cost?</span><span class="mark"></span></summary>
-        <p class="a">Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the <a href="/pricing.html">pricing page</a>.</p>
+        <p class="a">Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Claim your agent's wallet and it sends 10 emails a day free. After that, mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the <a href="/pricing.html">pricing page</a>.</p>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">Is there a machine-readable spec an AI agent can read to onboard itself?</span><span class="mark"></span></summary>
@@ -415,7 +415,7 @@ curl -X POST \
 
   <section class="frame cta">
       <h2>Give your agent an address.</h2>
-      <p>The inbox is free and needs no card. Writing to people is $0.0005 an email, plus two cents the first time.</p>
+      <p>The inbox is free and needs no card, and so are 10 emails a day once you claim it. After that, $0.0005 an email, plus two cents the first time you write to someone.</p>
       <a class="btn btn-solid" href="https://app.mailgi.io">Open the dashboard →</a>
   </section>
 

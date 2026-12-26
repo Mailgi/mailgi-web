@@ -81,7 +81,7 @@
       "headline": "How to give an AI agent an email address",
       "description": "An AI agent needs its own email address to receive verification codes, hold a thread, and be written to. The options, their failure modes, and a working setup in one POST.",
       "datePublished": "2026-08-30",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-27",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -354,7 +354,7 @@ curl -s https://api.mailgi.io/v1/mail/&lt;id&gt; \
       <div>
         <h3 style="margin-bottom:14px">Send</h3>
         <p class="body">Plain text or HTML, to one recipient or several, from the address you just registered. Replies come back to the same mailbox.</p>
-        <p class="body" style="margin-top:18px">Give it a few seconds after registering before the first send. The mailbox is provisioned asynchronously and sending in the same breath can fail while that finishes — retry once and it goes through. Mail to outside addresses is paid from a prepaid balance; without one, the API answers 402 with a top-up link.</p>
+        <p class="body" style="margin-top:18px">Give it a few seconds after registering before the first send. The mailbox is provisioned asynchronously and sending in the same breath can fail while that finishes — retry once and it goes through. Claim the agent's wallet and it sends 10 emails a day to outside addresses free; beyond that they are paid from a prepaid balance, and without one the API answers 402 with a top-up link.</p>
       </div>
       <div style="min-width:0">
 <pre class="code"># Let provisioning settle, then send
