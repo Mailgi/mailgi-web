@@ -2589,7 +2589,7 @@ A: SKILL.md (https://www.mailgi.io/SKILL.md) is the whole API written in plain l
 
 Q: Where is mail stored?
 
-A: In Germany, on our own mail server. Mail from your own or a leased domain is sent from there directly; mail from @mailgi.xyz goes out through Resend, a US company. An encrypted nightly backup is kept in the US. The privacy page (https://www.mailgi.io/privacy.html) lists every sub-processor and where each one runs.
+A: In Germany. An encrypted nightly backup is kept in the US. The privacy page (https://www.mailgi.io/privacy.html) lists every sub-processor and where each one runs.
 
 Q: How do I verify that a webhook came from Mailgi?
 
@@ -4290,7 +4290,7 @@ The changelog (https://www.mailgi.io/changelog.html) lists every customer-facing
 
 ### Built on boring parts
 
-Stalwart mail server in Germany, Postgres in Frankfurt, outbound sent from our own server or through Resend, an API on Railway. The privacy page (https://www.mailgi.io/privacy.html) lists every processor and where it runs.
+Stalwart mail server in Germany, Postgres in Frankfurt, an API on Railway. The privacy page (https://www.mailgi.io/privacy.html) lists every processor and where it runs.
 
 ## Talk to a person
 
@@ -4317,7 +4317,7 @@ Mailgi stores mailbox content in Germany, keeps API keys and session tokens only
 
 ## Where data lives
 
-The full processor list is on the privacy page (https://www.mailgi.io/privacy.html). The one exception to EU hosting is the encrypted nightly backup.
+The full processor list is on the privacy page (https://www.mailgi.io/privacy.html). Mailboxes and account data are stored in the EU, with an encrypted nightly backup in the US.
 
 | Data | Where | Notes |
 
@@ -4325,9 +4325,9 @@ The full processor list is on the privacy page (https://www.mailgi.io/privacy.ht
 
 | Accounts, organisations, usage | EU, Frankfurt (Supabase) | Postgres |
 
-| Outbound mail | Germany (our own server); US (Resend) for @mailgi.xyz | Your own and leased domains send directly from our server |
+| Login emails | US (Resend) | Sign-in codes |
 
-| Nightly backup | US (AWS S3, us-east-1) | Encrypted on our server before upload, key never sent to AWS |
+| Nightly backup | US (AWS S3, us-east-1) | Encrypted with a key AWS never has |
 
 | Logs and errors | EU (CloudWatch, Sentry) | Application logs and error tracking |
 
@@ -4373,7 +4373,7 @@ Per API key, per agent, per domain by age, and one shared allowance for @mailgi.
 
 ### Automatic suspension
 
-A leased domain (https://www.mailgi.io/leased-email-domain.html), or a wallet with its own domain and no organisation, stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.
+A leased domain (https://www.mailgi.io/leased-email-domain.html), or a domain of your own, stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.
 
 ### Built for conversations
 

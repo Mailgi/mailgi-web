@@ -149,15 +149,15 @@
 <section class="rule-top">
   <div class="section shell">
     <h2 style="margin-bottom:12px">Where data <em class="accent">lives</em></h2>
-    <p class="body" style="font-size:16px;margin-bottom:40px;max-width:640px">The full processor list is on the <a href="/privacy.html">privacy page</a>. The one exception to EU hosting is the encrypted nightly backup.</p>
+    <p class="body" style="font-size:16px;margin-bottom:40px;max-width:640px">The full processor list is on the <a href="/privacy.html">privacy page</a>. Mailboxes and account data are stored in the EU, with an encrypted nightly backup in the US.</p>
     <div class="table-scroll">
     <table class="cmp">
       <thead><tr><th>Data</th><th>Where</th><th>Notes</th></tr></thead>
       <tbody>
         <tr><th>Mailbox content</th><td>Germany (Hetzner)</td><td>Separate from the account database</td></tr>
         <tr><th>Accounts, organisations, usage</th><td>EU, Frankfurt (Supabase)</td><td>Postgres</td></tr>
-        <tr><th>Outbound mail</th><td>Germany (our own server); US (Resend) for @mailgi.xyz</td><td>Your own and leased domains send directly from our server</td></tr>
-        <tr><th>Nightly backup</th><td>US (AWS S3, us-east-1)</td><td>Encrypted on our server before upload, key never sent to AWS</td></tr>
+        <tr><th>Login emails</th><td>US (Resend)</td><td>Sign-in codes</td></tr>
+        <tr><th>Nightly backup</th><td>US (AWS S3, us-east-1)</td><td>Encrypted with a key AWS never has</td></tr>
         <tr><th>Logs and errors</th><td>EU (CloudWatch, Sentry)</td><td>Application logs and error tracking</td></tr>
       </tbody>
     </table>
@@ -229,7 +229,7 @@
       <div class="row">
         <div class="numeral">02</div>
         <h3>Automatic suspension</h3>
-        <p class="body">A <a href="/leased-email-domain.html">leased domain</a>, or a wallet with its own domain and no organisation, stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.</p>
+        <p class="body">A <a href="/leased-email-domain.html">leased domain</a>, or a domain of your own, stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.</p>
       </div>
       <div class="row">
         <div class="numeral">03</div>

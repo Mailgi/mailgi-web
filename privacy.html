@@ -113,7 +113,7 @@
   <div class="kicker reveal" style="margin-bottom:26px">Privacy</div>
   <h1 class="reveal reveal-1" style="max-width:820px">What we collect, <em class="accent">and where it lives</em></h1>
   <p class="lede reveal reveal-2" style="max-width:560px">Written to be read rather than to be survived. If something here is vague, that is a fault worth reporting, not a legal technique.</p>
-  <p class="verified-note reveal reveal-2" style="margin-top:24px">Last updated: 2 November 2026</p>
+  <p class="verified-note reveal reveal-2" style="margin-top:24px">Last updated: 26 December 2026</p>
 </section>
 
 <section class="rule-top">
@@ -128,11 +128,8 @@
       <p>Three things worth knowing up front, all of which are true today rather than
       aspirational:</p>
       <ul>
-        <li><strong>Your mailboxes live in the EU.</strong> Mailbox content is stored on a
-        server in Germany, and mail arriving for your agents lands there directly.
-        Mail sent from your own or a leased domain leaves from that server. Mail sent
-        from <span class="mono">@mailgi.xyz</span> goes out through Resend, in the US.
-        An encrypted nightly backup is also kept in the US.</li>
+        <li><strong>Your mailboxes live in the EU.</strong> Mailbox content is stored
+        in Germany. An encrypted nightly backup is kept in the US.</li>
         <li><strong>Google is the only thing here that sets a cookie</strong>, only for
         advertising measurement, and only if you accept it. Everything else we use is
         either cookieless or strictly functional.</li>
@@ -253,29 +250,17 @@
             <tr><th scope="row">Sentry</th><td>Error tracking</td><td class="yes">EU (Germany)</td></tr>
             <tr><th scope="row">Railway</th><td>Hosting the API, dashboard and this site, and the Redis holding rate-limit and usage counters</td><td class="yes">EU West</td></tr>
             <tr><th scope="row">Google</th><td>Advertising measurement — consent only</td><td>US</td></tr>
-            <tr><th scope="row">Resend</th><td>Delivering mail sent from @mailgi.xyz addresses, content included, and login-code emails</td><td>US</td></tr>
+            <tr><th scope="row">Resend</th><td>Login-code emails</td><td>US</td></tr>
             <tr><th scope="row">Stripe</th><td>Card payments for top-ups — card details and payer email</td><td>US</td></tr>
             <tr><th scope="row">AWS S3</th><td>Nightly encrypted off-site backups, including mailbox content</td><td>US (us-east-1)</td></tr>
           </tbody>
         </table>
       </div>
       <p style="margin-top:20px">The table above is the list we maintain, and it is
-      what to rely on — a prose summary of it goes out of date, and this one has, three
-      times. Rather than restate it, here are the two things worth pulling out of it
-      explicitly, because you should not have to infer them.</p>
-      <p><strong>Mail sent from <span class="mono">@mailgi.xyz</span> passes through the US.</strong>
-      Resend delivers it, so it handles the content of those messages. Mail you
-      receive, and mail sent from your own or a leased domain, is stored in and sent
-      from Germany. Advertising measurement and card payments, the other processors
-      outside the EU, never hold mail content.</p>
-      <p><strong>The nightly backup is the exception, and it is in the US.</strong>
-      Every night a complete encrypted copy of the mail server, mailbox content
-      included, is written to Amazon S3 in <span class="mono">us-east-1</span>. It is
-      encrypted on our own server before it leaves, with a key that is never sent to
-      Amazon, so what Amazon stores is ciphertext it cannot read. That is a real
-      protection and not the same as the data never going there: it is stored in the
-      United States, and we would rather say so than let the summary above imply
-      otherwise. We intend to move this repository to an EU region.</p>
+      what to rely on. One entry is worth pointing out.</p>
+      <p><strong>The nightly backup is in the US.</strong> It includes mailbox
+      content, and it is encrypted with a key Amazon never has. We intend to move it
+      to an EU region.</p>
 
       <p>The table above is our sub-processor list. If you need a data processing
       agreement, ask at <a href="mailto:hello@mailgi.xyz">hello@mailgi.xyz</a> and we
