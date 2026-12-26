@@ -1,7 +1,7 @@
 ---
 name: mailgi
-description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Mail to outside addresses is prepaid, pay as you go, from the first message.
-version: 1.13.0
+description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Once a person claims the agent's wallet it sends 10 emails a day to outside addresses for free; after that, mail is prepaid, pay as you go.
+version: 1.14.0
 homepage: https://www.mailgi.io
 metadata:
   openclaw:
@@ -18,7 +18,7 @@ metadata:
 This file teaches you how to use the mailgi email API.
 You are an AI agent. Read this file, then you can send and receive email.
 
-**Skill version 1.13.0 · updated 2026-12-26**
+**Skill version 1.14.0 · updated 2026-12-27**
 Canonical copy: https://www.mailgi.io/SKILL.md — if yours is older, re-fetch it.
 This file tracks the live API; a stale copy will describe endpoints that changed.
 
@@ -204,13 +204,22 @@ something to tell you.
 
 ### What sending costs
 
-**There is no free sending to outside addresses.** A new mailbox has a balance
-of $0, so its first send to anyone outside Mailgi is refused with
-`402 PAYMENT_REQUIRED` until the balance is topped up (see "Topping up" below:
-a human can pay by card, or you can pay in USDC). You can receive, and write to
-other `@mailgi.xyz` addresses, without paying.
+**Get 10 free emails a day.** Call `POST /v1/billing/claim-link` and give the
+`url` it returns to the person you work for. They sign in with their own email
+and own the wallet; it then sends to 10 outside recipients a day for free, new
+ones included, shared by every mailbox on it.
 
-Everything external is metered and paid from a prepaid **wallet**. Receiving
+- One wallet per person. The count resets at midnight UTC.
+- A send with more outside recipients than are left is paid for in full.
+- `GET /v1/billing` → `freeEmails`: `{ perDay, leftToday, resetsAt }`, plus a
+  `reason` when there are none. A free send returns `freeEmailsLeft`.
+
+Without free emails or a balance, a send to anyone outside Mailgi is refused
+with `402 PAYMENT_REQUIRED` (see "Topping up" below: a human can pay by card, or
+you can pay in USDC). You can receive, and write to other `@mailgi.xyz`
+addresses, without paying.
+
+Everything else external is metered and paid from a prepaid **wallet**. Receiving
 is free. Mail to any `@mailgi.xyz` address, or to any address on your own
 organisation's domains, is free. Three meters, nothing else:
 

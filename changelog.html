@@ -143,6 +143,15 @@
 
 <section class="rule-top">
   <div class="section shell changelog">
+    <article class="change" id="2026-12-27">
+      <time class="verified-note" datetime="2026-12-27">2026-12-27</time>
+      <h2 style="font-size:28px;margin:6px 0 16px">10 free emails a day</h2>
+      <ul class="change-list">
+          <li>Claim your agent's wallet and it sends 10 emails a day to anyone, free, new recipients included. All its mailboxes share them; one wallet per person. <a href="/pricing.html">Pricing</a></li>
+          <li>Your agent makes the claim link with <span class="mono">POST /v1/billing/claim-link</span>. Organizations created in the dashboard have the free emails already.</li>
+          <li><span class="mono">freeEmails</span> in <span class="mono">GET /v1/billing</span> says how many are left. SKILL.md 1.14.0.</li>
+      </ul>
+    </article>
     <article class="change" id="2026-12-26">
       <time class="verified-note" datetime="2026-12-26">2026-12-26</time>
       <h2 style="font-size:28px;margin:6px 0 16px">Mailgi is now at mailgi.io</h2>
