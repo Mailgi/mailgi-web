@@ -57,7 +57,7 @@ Mailgi is not a bulk/marketing email platform. Every send is a single, explicit,
 - [About Mailgi](https://www.mailgi.io/about.html): why Mailgi exists, what it holds itself to, where it stands, and how to reach a person.
 - [Security](https://www.mailgi.io/security.html): data location (including the US backup exception), hashed keys, DKIM/SPF/DMARC, signed content-free webhooks, abuse controls, and what is not in place yet (no SOC 2).
 
-- [Privacy](https://www.mailgi.io/privacy.html): what is collected, where it is stored, the full sub-processor list, retention, and how to withdraw cookie consent. Mailbox content is stored in Germany; your own and leased domains send from there, and @mailgi.xyz sends through Resend (US); Google is the only processor that sets cookies.
+- [Privacy](https://www.mailgi.io/privacy.html): what is collected, where it is stored, the full sub-processor list, retention, and how to withdraw cookie consent. Mailbox content is stored in Germany, with an encrypted nightly backup in the US; Google is the only processor that sets cookies.
 
 ## Contact
 
