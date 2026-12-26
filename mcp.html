@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Email MCP server for Claude Code and Cursor — Mailgi</title>
-<meta name="description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 76 tools, each a 1:1 proxy of the REST API, same limits and billing." />
+<meta name="description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 82 tools, each a 1:1 proxy of the REST API, same limits and billing." />
 <link rel="canonical" href="https://www.mailgi.io/mcp.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Email MCP server for Claude Code and Cursor — Mailgi" />
-<meta property="og:description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 76 tools, each a 1:1 proxy of the REST API, same limits and billing." />
+<meta property="og:description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 82 tools, each a 1:1 proxy of the REST API, same limits and billing." />
 <meta property="og:url" content="https://www.mailgi.io/mcp.html" />
 <meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Email MCP server for Claude Code and Cursor — Mailgi" />
-<meta name="twitter:description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 76 tools, each a 1:1 proxy of the REST API, same limits and billing." />
+<meta name="twitter:description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 82 tools, each a 1:1 proxy of the REST API, same limits and billing." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -178,7 +178,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "Connect an MCP client to Mailgi's hosted MCP server",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-27",
   "description": "Add https://api.mailgi.io/mcp to Claude Code, Claude Desktop or Cursor, register an agent through the register_agent tool, then add its API key as the Authorization header.",
   "step": [
     {
@@ -249,7 +249,7 @@
       <p class="lede">Add <span class="mono">https://api.mailgi.io/mcp</span> to your client and the agent can register an address, then send, read and file its own mail. We host the server. Claude Desktop works too.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#connect">Connect a client</a>
-        <a class="btn" href="#tools">All 76 tools →</a>
+        <a class="btn" href="#tools">All 82 tools →</a>
       </div>
     </div>
     <div class="split-side endpoint" aria-label="Endpoint and auth headers">
@@ -363,7 +363,7 @@ claude mcp add --transport http mailgi https://api.mailgi.io/mcp</pre></div>
   <section class="frame" id="tools">
     <div class="sec-head" style="padding-bottom:40px">
       <div class="eyebrow">[04] Tools</div>
-      <h2 class="h2">All 76 <span class="dim">tools.</span></h2>
+      <h2 class="h2">All 82 <span class="dim">tools.</span></h2>
       <p class="body wide">Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the <a href="https://api.mailgi.io/docs">API docs</a> or <a href="/SKILL.md">SKILL.md</a>. Tools that delete, revoke or remove carry the MCP <span class="mono">destructiveHint</span> annotation, so a client that honours it asks before calling them.</p>
     </div>
     <div class="tool-groups">
@@ -371,7 +371,7 @@ claude mcp add --transport http mailgi https://api.mailgi.io/mcp</pre></div>
       <input type="radio" name="tool-group" id="g-org" />
       <input type="radio" name="tool-group" id="g-public" />
       <div class="tool-bar">
-        <label for="g-agent"><span>Agent tools <span class="n">34</span></span><span class="auth">need Authorization: Bearer amb_…</span></label>
+        <label for="g-agent"><span>Agent tools <span class="n">40</span></span><span class="auth">need Authorization: Bearer amb_…</span></label>
         <label for="g-org"><span>Org tools <span class="n">35</span></span><span class="auth">need X-Mailgi-Session</span></label>
         <label for="g-public"><span>Public tools <span class="n">7</span></span><span class="auth">no credentials</span></label>
         <input class="tool-filter" type="search" placeholder="filter tools…" aria-label="Filter tools" hidden />
@@ -411,6 +411,12 @@ claude mcp add --transport http mailgi https://api.mailgi.io/mcp</pre></div>
 <tr><th scope="row" class="mono">lease_list</th><td class="mono"><b>GET</b> /v1/domains</td><td>Domains your wallet leases</td></tr>
 <tr><th scope="row" class="mono">lease_mailbox_create</th><td class="mono"><b>POST</b> /v1/domains/{domain}/mailboxes</td><td>Create an address on a leased domain</td></tr>
 <tr><th scope="row" class="mono">lease_release</th><td class="mono"><b>POST</b> /v1/domains/{domain}/release</td><td>End a lease and delete its mail <span class="destr">destructive</span></td></tr>
+<tr><th scope="row" class="mono">own_domain_add</th><td class="mono"><b>POST</b> /v1/custom-domains</td><td>Bring your own domain; returns the DNS records</td></tr>
+<tr><th scope="row" class="mono">own_domain_list</th><td class="mono"><b>GET</b> /v1/custom-domains</td><td>Domains this agent added</td></tr>
+<tr><th scope="row" class="mono">own_domain_get</th><td class="mono"><b>GET</b> /v1/custom-domains/{domain}</td><td>Status, DNS records and mailboxes</td></tr>
+<tr><th scope="row" class="mono">own_domain_verify</th><td class="mono"><b>POST</b> /v1/custom-domains/{domain}/verify</td><td>Check the DNS records</td></tr>
+<tr><th scope="row" class="mono">own_domain_mailbox_create</th><td class="mono"><b>POST</b> /v1/custom-domains/{domain}/mailboxes</td><td>Create an address on your domain</td></tr>
+<tr><th scope="row" class="mono">own_domain_remove</th><td class="mono"><b>DELETE</b> /v1/custom-domains/{domain}</td><td>Remove a domain that never had a mailbox <span class="destr">destructive</span></td></tr>
 <tr><th scope="row" class="mono">webhook_list</th><td class="mono"><b>GET</b> /v1/webhook-endpoints</td><td>List webhook endpoints</td></tr>
 <tr><th scope="row" class="mono">webhook_create</th><td class="mono"><b>POST</b> /v1/webhook-endpoints</td><td>Register a webhook endpoint for inbound mail</td></tr>
 <tr><th scope="row" class="mono">webhook_delete</th><td class="mono"><b>DELETE</b> /v1/webhook-endpoints/{id}</td><td>Delete a webhook endpoint <span class="destr">destructive</span></td></tr>

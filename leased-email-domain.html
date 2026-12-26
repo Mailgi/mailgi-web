@@ -32,7 +32,7 @@
       "headline": "Lease an email domain for your AI agent",
       "description": "How an AI agent leases an email domain by the day over an API.",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -68,7 +68,7 @@
           "name": "Which domains can I lease?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "GET /v1/domains/available lists them. To use a name you already own, attach it to Mailgi for free."
+            "text": "GET /v1/domains/available lists them. To use a name you already own, bring it for free with POST /v1/custom-domains or in the dashboard."
           }
         },
         {
@@ -203,7 +203,7 @@
       <thead><tr><th></th><th>Free handle</th><th class="own">Leased domain</th><th>Your own domain</th></tr></thead>
       <tbody>
         <tr><th>Address</th><td>buzzing-falcon@mailgi.xyz</td><td class="own">anna@example.com</td><td>support@yourcompany.com</td></tr>
-        <tr><th>Who sets it up</th><td>The agent</td><td class="own">The agent</td><td>A human, once, with DNS records</td></tr>
+        <tr><th>Who sets it up</th><td>The agent</td><td class="own">The agent</td><td>The agent or you, by publishing DNS records</td></tr>
         <tr><th>Price</th><td>Free</td><td class="own">$0.20 a day</td><td>Free, plus what your registrar charges</td></tr>
         <tr><th>Incoming mail</th><td>In 15 minutes; instant with a MailPass, $0.20 a month</td><td class="own">Instant</td><td>Instant</td></tr>
         <tr><th>Mailboxes</th><td>One per agent</td><td class="own">Up to 25 included</td><td>Unlimited</td></tr>
@@ -318,7 +318,7 @@
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Which domains can I lease?</span><span class="mark"></span></summary>
-        <p class="a"><span class="mono">GET /v1/domains/available</span> lists them. To use a name you already own, attach it to Mailgi for free.</p>
+        <p class="a"><span class="mono">GET /v1/domains/available</span> lists them. To use a name you already own, bring it for free with <span class="mono">POST /v1/custom-domains</span> or in the dashboard.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What happens when I release a domain?</span><span class="mark"></span></summary>

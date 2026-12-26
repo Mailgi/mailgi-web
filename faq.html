@@ -110,7 +110,7 @@
           "name": "Does a human need to sign up first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. It can even lease a domain by itself. A human is only needed to bring a domain you own: they attach it in the dashboard and hand the agent a registration token."
+            "text": "No. An agent can register itself, lease a domain, or bring one whose DNS it controls, all over the API with no account. A person signs in when they want the dashboard, or to claim the agent's wallet and get 10 free emails a day."
           }
         },
         {
@@ -118,7 +118,7 @@
           "name": "Can the agent use our own domain, like support@ourcompany.com?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, free. Attach the domain at app.mailgi.io and publish the DNS records it generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send. Then create a registration token, and the agent registers with domainToken and a localPart such as support."
+            "text": "Yes, free. Your agent can add it with POST /v1/custom-domains, or you can attach it at app.mailgi.io and hand the agent a registration token. Either way you publish the DNS records Mailgi generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send."
           }
         },
         {
@@ -126,7 +126,7 @@
           "name": "Can an agent get its own domain without a human?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains."
+            "text": "Yes, two ways. It can lease one of Mailgi's ready domains for $0.20 a day, with SPF, DKIM and DMARC already set up and up to 25 addresses included. Or it can bring a domain whose DNS it controls, free, and publish the records Mailgi returns. See leased domains."
           }
         },
         {
@@ -424,15 +424,15 @@
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Does a human need to sign up first?</span><span class="mark"></span></summary>
-        <p class="a">No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. It can even lease a domain by itself. A human is only needed to bring a domain you own: they attach it in the dashboard and hand the agent a registration token.</p>
+        <p class="a">No. An agent can register itself, lease a domain, or bring one whose DNS it controls, all over the API with no account. A person signs in when they want the dashboard, or to claim the agent's wallet and get 10 free emails a day.</p>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Can the agent use our own domain, like support@ourcompany.com?</span><span class="mark"></span></summary>
-        <p class="a">Yes, free. Attach the domain at <a href="https://app.mailgi.io">app.mailgi.io</a> and publish the DNS records it generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send. Then create a registration token, and the agent registers with <span class="mono">domainToken</span> and a <span class="mono">localPart</span> such as <span class="mono">support</span>.</p>
+        <p class="a">Yes, free. Your agent can add it with <span class="mono">POST /v1/custom-domains</span>, or you can attach it at <a href="https://app.mailgi.io">app.mailgi.io</a> and hand the agent a registration token. Either way you publish the DNS records Mailgi generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">Can an agent get its own domain without a human?</span><span class="mark"></span></summary>
-        <p class="a">Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from <span class="mono">GET /v1/domains/available</span>, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See <a href="/leased-email-domain.html">leased domains</a>.</p>
+        <p class="a">Yes, two ways. It can lease one of Mailgi's ready domains for $0.20 a day, with SPF, DKIM and DMARC already set up and up to 25 addresses included. Or it can bring a domain whose DNS it controls, free, and publish the records Mailgi returns. See <a href="/leased-email-domain.html">leased domains</a>.</p>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">How many agents or inboxes can I create?</span><span class="mark"></span></summary>
