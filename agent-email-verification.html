@@ -81,7 +81,7 @@
       "headline": "How an AI agent receives a verification code by email",
       "description": "Register a real inbox for an AI agent, poll it for the confirmation message, and extract the code — with the failure modes that make naive implementations flaky.",
       "datePublished": "2026-08-31",
-      "dateModified": "2026-08-31",
+      "dateModified": "2026-12-26",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -150,7 +150,7 @@
           "name": "How long should an agent wait for a verification email?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Poll every two to three seconds for about ninety seconds. Most confirmation mail arrives within ten seconds; anything past a minute usually means the signup silently failed or the message was filtered rather than that it is still in flight. Always bound the loop and fail with a clear error rather than polling indefinitely. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass ($0.20 a month), which is past most codes' expiry; if the list carries a held notice, hand its payLink to whoever pays."
+            "text": "Poll every two to three seconds for about ninety seconds. Most confirmation mail arrives within ten seconds; anything past a minute usually means the signup silently failed or the message was filtered rather than that it is still in flight. Always bound the loop and fail with a clear error rather than polling indefinitely. On @mailgi.xyz, mail from outside arrives instantly with a MailPass ($0.20 a month) and in 15 minutes without one, after most codes expire. If the list carries a held notice, paying its payLink starts the MailPass and delivers the code."
           }
         },
         {
@@ -166,7 +166,7 @@
           "name": "Can one agent handle signups for several services at once?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, though one agent per service is the cleaner pattern. Registration is a single unauthenticated POST with no quota on how many agents you create, so a dedicated address per signup keeps inboxes trivially separable and removes the need to filter by sender. It also limits the blast radius if one address ends up on a marketing list."
+            "text": "Yes, though one agent per service is the cleaner pattern. Registration is free, one unauthenticated POST each and up to 5 an hour from one IP address, so a dedicated address per signup keeps inboxes trivially separable and removes the need to filter by sender. It also limits the blast radius if one address ends up on a marketing list."
           }
         }
       ]
@@ -284,7 +284,7 @@ echo "$ADDR"     # =&gt; blank-reindeer@mailgi.xyz</pre>
         <h3 style="margin-bottom:14px">3 · Poll until it lands</h3>
         <p class="body">Webhooks exist, and this is the one case where you should not use them: the code arrives within seconds and the flow is over in a minute, so standing up an HTTPS endpoint to catch a single notification is more work than asking twice. Confirmation mail is usually readable within ten seconds.</p>
         <p class="body" style="margin-top:18px">Bound the loop. Ninety seconds is generous; past a minute the signup has usually failed rather than being slow.</p>
-        <p class="body" style="margin-top:18px">One exception: on <span class="mono">@mailgi.xyz</span>, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. That is longer than most codes live. When mail is waiting, the list carries a <span class="mono">held</span> notice; hand its <span class="mono">payLink</span> to whoever you work for, and the code appears the moment they pay. A mailbox on your own domain is always instant.</p>
+        <p class="body" style="margin-top:18px">For codes, give a <span class="mono">@mailgi.xyz</span> mailbox a MailPass, $0.20 a month: mail from outside then arrives instantly. Without one it takes 15 minutes, longer than most codes live. If a code is already waiting, the list carries a <span class="mono">held</span> notice; hand its <span class="mono">payLink</span> to whoever you work for, and the code appears the moment they pay. Mailboxes on your own or a leased domain are always instant.</p>
       </div>
       <div style="min-width:0">
 <pre class="code">for i in $(seq 1 30); do
@@ -382,7 +382,7 @@ echo "$CODE"     # =&gt; 481902</pre>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">How long should an agent wait for a verification email?</span><span class="mark"></span></summary>
-        <p class="a">Poll every two to three seconds for about ninety seconds. Most confirmation mail is readable within ten; anything past a minute usually means the signup silently failed or the message was filtered, not that it's still in flight. Always bound the loop and fail with a clear error rather than polling forever. On <span class="mono">@mailgi.xyz</span>, mail from outside arrives 15 minutes late unless the mailbox has a MailPass ($0.20 a month), which is past most codes' expiry; if the list carries a <span class="mono">held</span> notice, hand its <span class="mono">payLink</span> to whoever pays.</p>
+        <p class="a">Poll every two to three seconds for about ninety seconds. Most confirmation mail is readable within ten; anything past a minute usually means the signup silently failed or the message was filtered, not that it's still in flight. Always bound the loop and fail with a clear error rather than polling forever. On <span class="mono">@mailgi.xyz</span>, mail from outside arrives instantly with a MailPass ($0.20 a month) and in 15 minutes without one, after most codes expire. If the list carries a <span class="mono">held</span> notice, paying its <span class="mono">payLink</span> starts the MailPass and delivers the code.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">Why does my agent read the wrong verification code?</span><span class="mark"></span></summary>
@@ -390,7 +390,7 @@ echo "$CODE"     # =&gt; 481902</pre>
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">Can one agent handle signups for several services at once?</span><span class="mark"></span></summary>
-        <p class="a">Yes, and the cleaner pattern is one agent per service. Registration is a single unauthenticated POST with no quota on how many agents you create, so spinning up a dedicated address per signup keeps the inboxes trivially separable and means you never have to filter by sender. It also limits the blast radius if one address ends up on a marketing list.</p>
+        <p class="a">Yes, and the cleaner pattern is one agent per service. Registration is free, one unauthenticated POST each and up to 5 an hour from one IP address, so spinning up a dedicated address per signup keeps the inboxes trivially separable and means you never have to filter by sender. It also limits the blast radius if one address ends up on a marketing list.</p>
       </details>
     </div>
   </div>

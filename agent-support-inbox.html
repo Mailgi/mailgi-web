@@ -81,7 +81,7 @@
       "headline": "Running a support inbox with an AI agent",
       "description": "Put an AI agent on support@yourdomain.com with a real mailbox it can read, triage, file and reply from over a REST API.",
       "datePublished": "2026-08-31",
-      "dateModified": "2026-08-31",
+      "dateModified": "2026-12-26",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -102,7 +102,7 @@
         {
           "@type": "HowToStep",
           "name": "Attach your domain",
-          "text": "In the dashboard at https://app.mailgi.io, attach the domain and publish the DNS records it generates: a TXT and MX pair for inbound, then DKIM, a MAIL FROM subdomain and a recommended DMARC record for outbound. Sending stays disabled until those verify."
+          "text": "In the dashboard at https://app.mailgi.io, attach the domain and publish the DNS records it generates: a TXT and MX pair for inbound, then DKIM, SPF and a recommended DMARC record for outbound. Sending switches on once DKIM and SPF verify."
         },
         {
           "@type": "HowToStep",
@@ -129,7 +129,7 @@
           "name": "Can an AI agent reply to customer emails in a thread?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It can reply, but Mailgi does not currently set threading headers. The send endpoint accepts to, cc, bcc, subject, textBody, htmlBody and replyTo, and nothing else — there is no inReplyTo or references field, and passing one is silently ignored rather than rejected. In practice you send a new message with Re: prefixed to the subject, which most mail clients group by subject and participants, so it looks correct to the customer. A strict client will show it as a separate message."
+            "text": "It can reply, but Mailgi does not currently set threading headers. The send endpoint accepts to, cc, bcc, subject, textBody, htmlBody and replyTo, and nothing else — there is no inReplyTo or references field, and passing one is silently ignored rather than rejected. Send a new message with Re: prefixed to the subject, which most mail clients group by subject and participants, so it looks correct to the customer. A strict client will show it as a separate message."
           }
         },
         {
@@ -219,14 +219,14 @@
     <p class="lede" style="max-width:520px">A real mailbox at <span class="mono">support@yourdomain.com</span> that an agent reads, triages, files and answers — over HTTP, with no IMAP client and no browser.</p>
     <div class="hero-actions">
       <a class="btn btn-solid btn-lg" href="https://app.mailgi.io">Attach a domain</a>
-      <a class="link-serif" href="#limits">what this can't do yet →</a>
+      <a class="link-serif" href="#limits">good to know before you build →</a>
     </div>
   </div>
 </section>
 
 <section class="dark" style="border-top:1px solid var(--rule)">
   <div class="shell" style="padding-top:64px;padding-bottom:64px">
-    <p class="body" style="font-size:18px;line-height:1.7;color:var(--on-dark-body);max-width:800px;margin:0">Support is the use case that justifies a mailbox rather than a webhook. A ticket is not one message — it is a conversation the agent has to be able to re-read, and often re-read days later. Read <a href="#limits" style="color:var(--accent-light);text-decoration:underline">what this API can't do yet</a> before you build: the honest constraints shape the design.</p>
+    <p class="body" style="font-size:18px;line-height:1.7;color:var(--on-dark-body);max-width:800px;margin:0">Support is the use case that justifies a mailbox rather than a webhook. A ticket is not one message — it is a conversation the agent has to be able to re-read, and often re-read days later. Four things are <a href="#limits" style="color:var(--accent-light);text-decoration:underline">good to know before you build</a>.</p>
   </div>
 </section>
 
@@ -237,8 +237,8 @@
     <div class="row">
       <div class="numeral">01</div>
       <h3>Attach the domain</h3>
-      <p class="body">In the dashboard, add the domain and publish the TXT and MX records it shows you. That turns on inbound. Once those verify, the outbound set appears — DKIM, a MAIL FROM subdomain for SPF alignment, and a recommended DMARC record.</p>
-      <p class="body">Sending stays disabled until the outbound records verify. That is deliberate: it stops an unauthenticated domain damaging its own reputation on the first send.</p>
+      <p class="body">In the dashboard, add the domain and publish the TXT and MX records it shows you. That turns on inbound. Once those verify, the outbound set appears — DKIM, SPF and a recommended DMARC record.</p>
+      <p class="body">Sending switches on as soon as DKIM and SPF verify, so your domain's first email is already authenticated.</p>
     </div>
     <div class="row">
       <div class="numeral">02</div>
@@ -341,29 +341,29 @@ done</pre>
 
 <section class="rule-top surface" id="limits">
   <div class="section shell">
-    <h2 style="margin-bottom:12px">What this <em class="accent">can't do yet</em></h2>
-    <p class="body" style="font-size:16px;margin-bottom:48px;max-width:680px">Four real constraints. None is fatal for a support queue, but all four change how you build, and you should know them before you start rather than after.</p>
+    <h2 style="margin-bottom:12px">Good to know <em class="accent">before you build</em></h2>
+    <p class="body" style="font-size:16px;margin-bottom:48px;max-width:680px">How replies, notifications, history and files work today, and how to design around each.</p>
     <div class="rows">
       <div class="row">
         <div class="numeral">01</div>
-        <h3>Replies don't thread properly</h3>
-        <p class="body">The send endpoint takes <span class="mono">to</span>, <span class="mono">cc</span>, <span class="mono">bcc</span>, <span class="mono">subject</span>, <span class="mono">textBody</span>, <span class="mono">htmlBody</span> and <span class="mono">replyTo</span> — and nothing else. There is no <span class="mono">inReplyTo</span>, and passing one is <strong>silently ignored</strong>: you get a normal <span class="mono">200</span> and a message id, so it looks like it worked.</p>
-        <p class="body">In practice you send a new message with <span class="mono">Re: </span> on the subject. Gmail and most clients group by subject and participants, so the customer usually sees a normal thread. A strict client will show it separately.</p>
+        <h3>Replies group by subject</h3>
+        <p class="body">The send endpoint takes <span class="mono">to</span>, <span class="mono">cc</span>, <span class="mono">bcc</span>, <span class="mono">subject</span>, <span class="mono">textBody</span>, <span class="mono">htmlBody</span> and <span class="mono">replyTo</span> — and nothing else. There is no <span class="mono">inReplyTo</span>, and passing one is <strong>silently ignored</strong>: the send succeeds as usual, without the header.</p>
+        <p class="body">Send a new message with <span class="mono">Re: </span> on the subject. Gmail and most clients group by subject and participants, so the customer usually sees a normal thread. A strict client will show it separately.</p>
       </div>
       <div class="row">
         <div class="numeral">02</div>
-        <h3>Webhooks now exist</h3>
-        <p class="body"><span class="mono">POST /v1/webhook-endpoints</span> registers an HTTPS URL and Mailgi POSTs a signed notification as mail arrives — for a support queue the better choice, since you already run a server. One thing to watch: the endpoint is <strong>disabled after six consecutive delivery failures</strong> and does not recover on its own, so a broken deploy can silence it quietly. There is still no WebSocket.</p>
+        <h3>Webhooks tell you when mail arrives</h3>
+        <p class="body"><span class="mono">POST /v1/webhook-endpoints</span> registers an HTTPS URL and Mailgi POSTs a signed notification as mail arrives — for a support queue the better choice, since you already run a server. One thing to watch: the endpoint is <strong>disabled after six consecutive delivery failures</strong> and does not recover on its own, so re-enable it after fixing a broken deploy.</p>
       </div>
       <div class="row">
         <div class="numeral">03</div>
-        <h3>No search</h3>
+        <h3>Keep your own index for search</h3>
         <p class="body">The only filter is <span class="mono">mailboxId</span> — which folder. There is no subject, sender or full-text search, and unknown query parameters are ignored rather than rejected, so a search attempt returns the whole inbox and looks like it worked. To find a customer's history, page through and match yourself, or keep your own index as you triage.</p>
       </div>
       <div class="row">
         <div class="numeral">04</div>
-        <h3>No attachments</h3>
-        <p class="body">Not supported in either direction today. A customer who sends a screenshot gets their message delivered, but the agent sees only the text. If your support flow depends on receiving files, this is the constraint that should stop you — it is the one with no workaround.</p>
+        <h3>Text only for now</h3>
+        <p class="body">Attachments aren't supported yet, in either direction. When a customer sends a screenshot, the agent gets the text of the message but not the file. If your support flow depends on files, Mailgi isn't the right fit yet.</p>
       </div>
     </div>
   </div>
@@ -385,8 +385,8 @@ done</pre>
       </div>
       <div>
         <div class="cap-label">headroom</div>
-        <h3>Watch the domain ramp</h3>
-        <p class="small">A newly verified domain is capped at 100 sends a day for the whole organisation, rising to 5,000 after thirty days. Launching a support queue on a fresh domain means the cap is lowest exactly when volume is highest.</p>
+        <h3>Verify the domain early</h3>
+        <p class="small">A domain sends 100 emails a day at first, 1,000 after 3 days and 5,000 after 30. Verify it a month before launch and you start with the full allowance.</p>
       </div>
     </div>
   </div>
@@ -398,7 +398,7 @@ done</pre>
     <div class="faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">Can an AI agent reply to customer emails in a thread?</span><span class="mark"></span></summary>
-        <p class="a">It can reply, but Mailgi doesn't set threading headers. The send endpoint accepts <span class="mono">to</span>, <span class="mono">cc</span>, <span class="mono">bcc</span>, <span class="mono">subject</span>, <span class="mono">textBody</span>, <span class="mono">htmlBody</span> and <span class="mono">replyTo</span> and nothing else — there's no <span class="mono">inReplyTo</span>, and passing one is silently ignored rather than rejected. In practice you send a new message with <span class="mono">Re: </span> prefixed, which most clients group by subject and participants, so it looks right to the customer. A strict client will show it as separate.</p>
+        <p class="a">It can reply, but Mailgi doesn't set threading headers. The send endpoint accepts <span class="mono">to</span>, <span class="mono">cc</span>, <span class="mono">bcc</span>, <span class="mono">subject</span>, <span class="mono">textBody</span>, <span class="mono">htmlBody</span> and <span class="mono">replyTo</span> and nothing else — there's no <span class="mono">inReplyTo</span>, and passing one is silently ignored rather than rejected. Send a new message with <span class="mono">Re: </span> prefixed, which most clients group by subject and participants, so it looks right to the customer. A strict client will show it as separate.</p>
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">How does an agent know a new support email has arrived?</span><span class="mark"></span></summary>

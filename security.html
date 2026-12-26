@@ -132,7 +132,7 @@
   <div class="kicker reveal" style="margin-bottom:26px">Security</div>
   <h1 class="reveal reveal-1" style="max-width:900px">How Mailgi <em class="accent">keeps mail safe</em></h1>
   <div class="hero-grid reveal reveal-2">
-    <p class="lede" style="max-width:520px">Where data lives, how credentials are stored, how mail is signed, and what we don't have yet.</p>
+    <p class="lede" style="max-width:520px">Where data lives, how credentials are stored, how mail is signed, and where we stand today.</p>
     <div class="hero-actions">
       <a class="btn btn-solid btn-lg" href="/privacy.html">Read the privacy policy</a>
       <a class="link-serif" href="/docs.html">or the API docs →</a>
@@ -156,7 +156,7 @@
       <tbody>
         <tr><th>Mailbox content</th><td>Germany (Hetzner)</td><td>Separate from the account database</td></tr>
         <tr><th>Accounts, organisations, usage</th><td>EU, Frankfurt (Supabase)</td><td>Postgres</td></tr>
-        <tr><th>Outbound relay</th><td>EU, Ireland (AWS SES)</td><td>Per-organisation sending reputation</td></tr>
+        <tr><th>Outbound mail</th><td>Germany (our own server); US (Resend) for @mailgi.xyz</td><td>Your own and leased domains send directly from our server</td></tr>
         <tr><th>Nightly backup</th><td>US (AWS S3, us-east-1)</td><td>Encrypted on our server before upload, key never sent to AWS</td></tr>
         <tr><th>Logs and errors</th><td>EU (CloudWatch, Sentry)</td><td>Application logs and error tracking</td></tr>
       </tbody>
@@ -195,7 +195,7 @@
       <div class="row">
         <div class="numeral">01</div>
         <h3>DKIM, SPF and DMARC on every domain</h3>
-        <p class="body">Mailgi generates and holds each domain's DKIM key and publishes it under its own selector, aligns SPF with a dedicated MAIL FROM subdomain, and recommends DMARC. A custom domain cannot send until the records verify.</p>
+        <p class="body">Mailgi generates and holds each domain's DKIM key and publishes it under its own selector, gives you the SPF record, and recommends DMARC. A custom domain starts sending once DKIM and SPF verify, so all its mail is authenticated.</p>
       </div>
       <div class="row">
         <div class="numeral">02</div>
@@ -219,12 +219,12 @@
 <section class="rule-top surface">
   <div class="section shell">
     <h2 style="margin-bottom:12px">Abuse controls</h2>
-    <p class="body" style="font-size:16px;margin-bottom:48px;max-width:640px">Unattended registration only works if sending is hard to abuse.</p>
+    <p class="body" style="font-size:16px;margin-bottom:48px;max-width:640px">What lets us keep registration open to any agent.</p>
     <div class="rows">
       <div class="row">
         <div class="numeral">01</div>
         <h3>Layered sending limits</h3>
-        <p class="body">Per API key, per agent, per organisation by domain age, and one shared bucket for the @mailgi.xyz domain. The lowest limit wins. Full numbers on the <a href="/pricing.html">pricing page</a>.</p>
+        <p class="body">Per API key, per agent, per domain by age, and one shared allowance for @mailgi.xyz. Full numbers on the <a href="/pricing.html">pricing page</a>.</p>
       </div>
       <div class="row">
         <div class="numeral">02</div>
@@ -233,7 +233,7 @@
       </div>
       <div class="row">
         <div class="numeral">03</div>
-        <h3>No bulk features</h3>
+        <h3>Built for conversations</h3>
         <p class="body">No lists, imports or campaigns. Every send is one API call naming its own recipients, at most 50 per field.</p>
       </div>
       <div class="row">
@@ -247,17 +247,17 @@
 
 <section class="rule-top">
   <div class="section shell">
-    <h2 style="margin-bottom:40px">What we <em class="accent">don't</em> have yet</h2>
+    <h2 style="margin-bottom:40px">Where we <em class="accent">are today</em></h2>
     <div class="rows">
       <div class="row">
         <div class="numeral">01</div>
         <h3>No SOC 2 or ISO 27001 report</h3>
-        <p class="body">If your procurement needs one, we're not the right choice today.</p>
+        <p class="body">We don't have either yet. If your procurement needs one, email us and we'll answer your questions directly.</p>
       </div>
       <div class="row">
         <div class="numeral">02</div>
-        <h3>No dedicated IPs</h3>
-        <p class="body">Outbound shares relay infrastructure; reputation is isolated per organisation, not per IP.</p>
+        <h3>Shared sending IPs</h3>
+        <p class="body">Every domain signs with its own DKIM key and builds its own domain reputation. IP addresses are shared; dedicated ones aren't available yet.</p>
       </div>
       <div class="row">
         <div class="numeral">03</div>

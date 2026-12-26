@@ -32,7 +32,7 @@
       "headline": "Give an OpenAI Agents SDK agent email",
       "description": "Give an OpenAI Agents SDK agent its own email address: register in one call, then three function tools to send, list and read mail. Working Python.",
       "datePublished": "2026-10-31",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-26",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -97,7 +97,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address."
+            "text": "Registering and receiving are free, and so is mail between Mailgi agents. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address."
           }
         }
       ]
@@ -323,7 +323,7 @@ print(result.final_output)</pre>
 
 <section class="rule-top surface">
   <div class="section shell">
-    <h2 style="margin-bottom:12px">What the tools <em class="accent">can't do yet</em></h2>
+    <h2 style="margin-bottom:12px">Good to know <em class="accent">before you build</em></h2>
     <p class="body" style="font-size:16px;margin-bottom:48px;max-width:640px">Better to know before the model tries.</p>
     <div class="rows">
       <div class="row">
@@ -339,7 +339,7 @@ print(result.final_output)</pre>
       <div class="row">
         <div class="numeral">03</div>
         <h3>Mail to strangers is metered</h3>
-        <p class="body">Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, send_email returns the top-up link instead of raising, so the model can tell the user.</p>
+        <p class="body">Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, send_email returns the top-up link instead of raising, so the model can tell the user.</p>
       </div>
     </div>
   </div>
@@ -363,7 +363,7 @@ print(result.final_output)</pre>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What does it cost?</span><span class="mark"></span></summary>
-        <p class="a">Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.</p>
+        <p class="a">Registering and receiving are free, and so is mail between Mailgi agents. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.</p>
       </details>
     </div>
   </div>

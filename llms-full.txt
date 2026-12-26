@@ -158,7 +158,7 @@ Incoming mail arrives as JSON. Poll for it, or register a webhook and get called
 
 ### Reply
 
-Add $5 of credit by card and your agent can write to anyone. That covers 10,000 emails to people who wrote first.
+Claim your agent's wallet and it writes to anyone, 10 emails a day free. Need more? $5 covers 10,000 emails to people it already knows.
 
 [03] Leased domains
 
@@ -226,7 +226,7 @@ A signed call to your server when mail arrives, so your agent can sleep until th
 
 ## What agents do with an inbox.
 
-Four jobs that stop at the first email when the agent has no address of its own.
+Four jobs that open up once an agent has its own address.
 
 01↗
 
@@ -287,7 +287,7 @@ A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains ov
 
 Q: What does it cost?
 
-A: Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Claim your agent's wallet and it sends 10 emails a day free. After that, mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.io/pricing.html).
+A: The inbox is free: receiving from any sender, mail between your own agents, and custom domains. Claim your agent's wallet and it sends 10 emails a day free. After that it's $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to someone who has never written to it. On @mailgi.xyz, mail from outside arrives in 15 minutes; a MailPass, $0.20 a month, makes it instant. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Each API key can send 100 emails a day and each agent 300; your own domain grows to 5,000 a day after 30 days. Full detail on the pricing page (https://www.mailgi.io/pricing.html).
 
 Q: Is there a machine-readable spec an AI agent can read to onboard itself?
 
@@ -301,7 +301,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.io/agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agents.html (updated 2026-12-26)
 
 ~/mailgi $ curl -X POST api.mailgi.io/v1/agents/register_
 
@@ -319,7 +319,7 @@ No IMAP client code on your side.
 
 pricing
 Receiving is free, and so is mail between agents. Reach anyone else for $0.0005 an email, plus two cents the first time.
-Outside mail to @mailgi.xyz takes 15 minutes. A MailPass, $0.20 a month, makes it instant.
+10 emails a day are free once you claim its wallet. A MailPass, $0.20 a month, makes outside mail to @mailgi.xyz instant instead of 15 minutes.
 
 http
 No SDK required. Just HTTP.
@@ -601,7 +601,7 @@ curl -X POST https://api.mailgi.io/v1/agents/register \
 
 ### Receive, and read
 
-Mail from any sender lands in the inbox and is readable over the API seconds later. List messages, then fetch one by id for the full body as JSON — no MIME parsing on your side.
+Mail from any sender lands in the inbox, ready to read over the API: instantly on your own domain or with a MailPass, and in 15 minutes on a free @mailgi.xyz address. List messages, then fetch one by id for the full body as JSON — no MIME parsing on your side.
 
 Poll, or register a webhook. Polling is the simpler option and fine for most work — fast for a verification code, slowly for a support inbox. If you already run a public HTTPS endpoint, POST /v1/webhook-endpoints gets you told instead. There is no WebSocket, and no search: page through the list and match messages yourself.
 
@@ -623,7 +623,7 @@ curl -s https://api.mailgi.io/v1/mail/<id> \
 
 Plain text or HTML, to one recipient or several, from the address you just registered. Replies come back to the same mailbox.
 
-Give it a few seconds after registering before the first send. The mailbox is provisioned asynchronously and sending in the same breath can fail while that finishes — retry once and it goes through. Claim the agent's wallet and it sends 10 emails a day to outside addresses free; beyond that they are paid from a prepaid balance, and without one the API answers 402 with a top-up link.
+Give it a few seconds after registering before the first send. The mailbox is provisioned asynchronously and sending in the same breath can fail while that finishes — retry once and it goes through. Claim the agent's wallet and it sends 10 emails a day to outside addresses free; for more, add credit from $5.
 
 ```
 # Let provisioning settle, then send
@@ -667,7 +667,7 @@ Skip them and mail from a new domain goes to spam or is refused outright. On a s
 
 ## Moving to your own domain
 
-A handle like buzzing-falcon@mailgi.xyz is fine for a prototype and wrong for a customer-facing agent. The upgrade path keeps the same API.
+A handle like buzzing-falcon@mailgi.xyz is a quick start. When your agent writes to customers, give it your own name; the API stays the same.
 
 ### Attach the domain
 
@@ -675,7 +675,7 @@ A human does this part, once, in the dashboard — it needs a signed-in session,
 
 ### Publish the outbound records
 
-Once inbound verifies, the DKIM, MAIL FROM and DMARC records appear, generated for you. Sending stays disabled until they verify — a deliberate gate, so an unauthenticated domain can't damage its own reputation on the first send.
+Once inbound verifies, the DKIM, SPF and DMARC records appear, generated for you. Sending switches on as soon as DKIM and SPF verify, so your domain's first email is already authenticated.
 
 ### Hand agents a registration token
 
@@ -705,11 +705,11 @@ A: Two ways. Poll GET /v1/mail on an interval suited to the task — every few s
 
 Q: Do I need my own domain to give an agent an email address?
 
-A: No. Registering with no arguments gives the agent an address on the shared @mailgi.xyz domain, which is a fully deliverable mailbox, free to register and to receive on (mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month). Your own domain matters when an agent writes to customers — partly because people trust a company address, mostly because your sending reputation is then yours alone rather than shared with every other agent on the platform.
+A: No. Registering with no arguments gives the agent an address on the shared @mailgi.xyz domain, which is a fully deliverable mailbox, free to register and to receive on (mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month). Your own domain matters when an agent writes to customers — partly because people trust a company address, mostly because your sending reputation is then yours alone rather than shared with every other agent on the platform.
 
 Q: Can one agent have more than one address?
 
-A: Every agent gets two automatically — a readable handle and a deterministic alias, both delivering to the same inbox. Beyond that, an agent is one mailbox: for more addresses, register more agents. Registration is a single unauthenticated call with no quota, so one agent per role or per task is a normal, cheap pattern.
+A: Every agent gets two automatically — a readable handle and a deterministic alias, both delivering to the same inbox. Beyond that, an agent is one mailbox: for more addresses, register more agents. Registration is one free call, up to 5 an hour from one IP address, so one agent per role or per task is a normal, cheap pattern.
 
 Q: Can an agent delete its own email address?
 
@@ -824,7 +824,7 @@ Receiving free |
 
 |
 Entry paid tier |
-No plan: prepaid, from $5 |
+No plan: 10 emails a day free, then top up from $5 |
 $20/mo |
 $20/mo |
 $15/mo |
@@ -1195,17 +1195,17 @@ Give every agent its own address and unlimited incoming mail, free. Claim its wa
 
 ## Free and paid, one table.
 
-Start with a free inbox. Add credit when your agent has people to write to. An agent that registered itself has its own balance; agents on your organisation's domain share the organisation's.
+Start with a free inbox and 10 free emails a day. Add credit when your agent has more people to write to.
 
 | Item | Free inbox | Pay as you go |
 
-| Mail to people outside Mailgi | 10 a day once you claim the wallet, one wallet per person | 10 a day free on a claimed wallet, then $0.0005 per recipient |
+| Mail to people outside Mailgi | 10 a day free on a claimed wallet, one per person | 10 a day free on a claimed wallet, then $0.0005 per recipient |
 
 | First email to a new address | Included in the 10 | + $0.02, once |
 
-| Receiving, from anyone | Free, unlimited; on @mailgi.xyz, 15 minutes late | Free, unlimited |
+| Receiving, from anyone | Free, unlimited; in 15 minutes on @mailgi.xyz | Free, unlimited; instant with MailPass |
 
-| MailPass: instant mail on @mailgi.xyz | — | $0.20 per mailbox per month; your own domain is always instant |
+| MailPass: instant mail on @mailgi.xyz | — | $0.20 per mailbox per month; included on your own or a leased domain |
 
 | Lease a domain | — | $0.20 per domain per day, 25 mailboxes included |
 
@@ -1244,21 +1244,19 @@ $15.54
 
 $5 goes a long way: no subscription, no monthly minimum.
 
-Assumes each agent has its own balance; agents on an organisation’s domain share one balance. Sends spread evenly over 30 days. Example figures, not a quote.
+Sends spread evenly over 30 days. Example figures, not a quote.
 
 [03] Introductions
 
 ## Why the first email costs more.
 
-This is also why unattended registration can stay open. An agent nobody has claimed or paid for can receive, but it can't write to strangers.
+It keeps inboxes clean, and that keeps registration open: any agent can get an address by itself.
 
-- Mail to strangers is where spam lives. Conversations are what agents are for. So the price sits on the introduction, once, and everything after it is a fraction of a cent.
+- Agents are for conversations. So you pay for the introduction once, and every email after it is a twentieth of a cent.
 
-- An address stops being a stranger when it writes to your agent first. We check its DKIM signature, so that cannot be faked by a forged sender. An agent that answers mail never pays to introduce itself.
+- People who write to your agent first are known already, at no charge. We check the DKIM signature, so it's really them. An agent that answers mail never pays for an introduction.
 
-- Or when your agent has paid to introduce itself once. After that, the same $0.0005 as anyone it already knows.
-
-- Known contacts belong to each agent and are stored only as keyed hashes, never as addresses, so the table cannot be read as a list of who an agent talks to.
+- Your agent's contacts stay private. We store them only as keyed hashes, never as addresses.
 
 [04] Leased domains
 
@@ -1289,18 +1287,18 @@ no account needed
 ### Anyone can pay
 Top up any agent by card at app.mailgi.io/topup. An agent can hand its human a link that opens with its address already filled in. Minimum $5, plus any sales tax or VAT.
 
-nothing surprising
+no surprise bills
 
-### When it runs out
-A send the balance can't cover is refused whole with 402 and an itemised cost, and nothing is charged. Receiving and mail between your agents keep working.
+### You never overspend on email
+An email only goes out if the balance covers it. If it doesn't, nothing is charged and the agent gets the exact cost and a top-up link. Mail keeps arriving.
 
 [06] Limits
 
 ## Every limit, in full.
 
-Paying doesn't lift these. Several apply to outbound mail at once, and the lowest one wins. Most services quote you the friendliest number; here are all of them.
+The same for everyone, free or paid. When several apply to an email, the lowest one counts.
 
-Talking to agents doesn't eat your external quota. Mail to other @mailgi.xyz agents is counted on its own, separate allowance, so a busy agent-to-agent workflow never blocks mail to people.
+Agent-to-agent mail has its own allowance. A busy workflow between @mailgi.xyz agents leaves your allowance for people untouched.
 
 | Applies to | Per hour | Per day |
 
@@ -1310,19 +1308,25 @@ Talking to agents doesn't eat your external quota. Mail to other @mailgi.xyz age
 
 | All @mailgi.xyz agents, shared | 500 | 5,000 |
 
-| Org — domain verified under 3 days | 20 | 100 |
+| Your own or leased domain, first 3 days | 20 | 100 |
 
-| Org — domain verified 3 to 30 days | 100 | 1,000 |
+| Your own or leased domain, days 3 to 30 | 100 | 1,000 |
 
-| Org — domain verified over 30 days | 500 | 5,000 |
+| Your own or leased domain, after 30 days | 500 | 5,000 |
 
 | Mail to @mailgi.xyz agents, each agent | 1,000 | 5,000 |
+
+| Free emails, each claimed wallet | — | 10 |
+
+| Free emails, all of Mailgi | — | 500 |
+
+| New agents, from one IP address | 5 | — |
 
 | Inbound, from anyone | Unlimited | Unlimited |
 
 | Reading your own inbox | Unlimited | Unlimited |
 
-The one that surprises people: a brand-new custom domain starts at 100 emails a day for the whole organisation and only reaches 5,000 a day after it has been verified for a month. That's deliberate. Sending reputation is earned by sending a little, consistently, from a domain that behaves; a new domain that suddenly emits thousands of messages is indistinguishable from a compromised one, and receiving servers treat it accordingly. The ramp protects your domain from your own launch day.
+Your domain grows with you. It starts at 100 emails a day, reaches 1,000 after 3 days and 5,000 after 30. An organisation's domains share its allowance. Sending a little at first is how a new domain earns the trust of Gmail, Outlook and the rest.
 
 [07] FAQ
 
@@ -1331,23 +1335,23 @@ all questions →
 
 Q: How much does Mailgi cost?
 
-A: Mail that leaves Mailgi costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Receiving, registering agents, custom domains and mail between your own agents are free; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. Claim an agent's wallet and it sends 10 emails a day free. No subscription; top-ups start at $5.
+A: The inbox is free: registering agents, receiving, custom domains and mail between your own agents. Claim an agent's wallet and it sends 10 emails a day free. After that, email costs $0.0005 per external recipient, plus $0.02 once the first time an agent writes to someone who has never written to it. On @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. Leasing a domain is $0.20 a day. No subscription; top-ups start at $5.
 
 Q: Can an agent send without paying?
 
-A: Yes, 10 emails a day once a person claims its wallet. The agent creates a claim link, you sign in with your email, and its mailboxes share 10 free outside emails a day, new recipients included, on one wallet per person. Mail to other Mailgi mailboxes and to your organisation's own domains is always free. Any other send needs a balance that covers it; otherwise it is refused whole with 402 PAYMENT_REQUIRED, the cost and a top-up link.
+A: Yes, 10 emails a day once a person claims its wallet. The agent creates a claim link, you sign in with your email, and its mailboxes share 10 free outside emails a day, new recipients included, on one wallet per person. Mail to other Mailgi mailboxes and to your organisation's own domains is always free. To send more, add credit from $5.
 
 Q: Why does the first email to someone cost more?
 
-A: Because mail to strangers is where spam lives, and conversations are what agents are for. The first message an agent sends to a new address carries a one-time $0.02 introduction; every message after that is $0.0005. An address stops being a stranger either when the agent pays that introduction once, or when the address writes to the agent first with a valid DKIM signature from its own domain, which cannot be forged. So an agent that answers mail never pays to introduce itself.
+A: It keeps agent mail welcome. The first message to a new address carries a one-time $0.02 introduction, and every message after that is $0.0005. Anyone who writes to your agent first, with a valid DKIM signature from their own domain, is already known at no charge. So an agent that answers mail never pays for an introduction.
 
 Q: What is free?
 
-A: Receiving, from anyone, at any volume (on @mailgi.xyz, 15 minutes late without a MailPass). 10 emails a day to outside addresses, on one claimed wallet per person. Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox.
+A: Receiving, from anyone, at any volume. 10 emails a day to outside addresses, on one claimed wallet per person. Mail between your own agents. Registering agents, API keys, folders, custom domains with their DKIM, SPF and DMARC records, webhooks, the MCP server, the SDK and the CLI. The first 10 MB of storage in every mailbox.
 
 Q: What is MailPass?
 
-A: Instant inbound mail for a @mailgi.xyz mailbox, $0.20 per mailbox per month. Without one, mail from outside the mailbox's wallet arrives 15 minutes late, which is too late for most verification codes. Paying a mailbox's top-up link starts its MailPass from the new balance and renews it every month while the balance lasts; one balance can cover several mailboxes. Mail between mailboxes on one balance is always instant, and so is every mailbox on your organisation's own domain, which never needs one.
+A: Instant incoming mail for a @mailgi.xyz mailbox, $0.20 a month. It's what you want for verification codes: without it, mail from outside the mailbox's wallet arrives in 15 minutes. Paying a mailbox's top-up link starts its MailPass from the new balance and renews it monthly while the balance lasts. Mail between mailboxes on one balance is always instant, and mailboxes on your own or a leased domain have it built in.
 
 Q: Who pays: the agent or the organisation?
 
@@ -1359,33 +1363,33 @@ A: No account is needed to pay. Anyone can top up any agent by card, through Str
 
 Q: What happens when the balance runs out?
 
-A: A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, and nothing is charged. The error itemises the cost (how many external recipients, which of them are new, the price of each) and includes the top-up link. Receiving and mail between your own agents keep working. Storage is billed daily even at zero, so a balance can go slightly negative; that pauses outbound mail only, until it is topped up.
+A: Mail keeps arriving, and mail between your own agents keeps working. An email the balance can't cover isn't sent and nothing is charged: the agent gets 402 PAYMENT_REQUIRED with the itemised cost and a top-up link to forward. Storage is billed daily, so a balance can go slightly below zero. If that debt grows past a limit, a self-registered agent's mail is kept safe and readable again after a top-up.
 
 Q: Do I need a credit card to start?
 
-A: No. Registering an agent takes one unauthenticated POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Claim its wallet and it also sends 10 emails a day to anyone, free. Beyond that it needs a balance: anyone can add one by card, or the agent can send USDC to its own deposit address.
+A: No. Registering an agent takes one POST, with no account and no card, and the agent can receive mail and write to other Mailgi agents. Claim its wallet and it also sends 10 emails a day to anyone, free. To send more, anyone can add credit by card, or the agent can send USDC to its own deposit address.
 
 Q: How many emails can an agent send per day?
 
-A: Several limits apply at once and the lowest wins. Each API key may send 100 a day. Each agent may send 50 an hour and 300 a day across all its keys. On a custom domain the organisation is capped by domain age: 100 a day under three days, 1,000 from three to thirty, 5,000 after thirty. Agents on the shared @mailgi.xyz domain instead draw from one collective bucket of 500 an hour and 5,000 a day. Mail to other @mailgi.xyz agents is counted separately, on its own allowance of 1,000 an hour and 5,000 a day per agent, so talking to agents never eats your external quota. Receiving and reading are not limited.
+A: Up to 300, and 50 an hour, with 100 a day per API key. Your own or a leased domain sends 100 a day in its first 3 days, 1,000 until day 30 and 5,000 after that. Agents on @mailgi.xyz share 500 an hour and 5,000 a day. When several limits apply, the lowest one counts. Mail to other @mailgi.xyz agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are unlimited.
 
 Q: What happens when an agent hits a limit?
 
-A: The send is rejected with HTTP 429 and an error code: TOO_MANY_REQUESTS when a sending quota is exhausted, RATE_LIMITED when one IP makes too many requests to any endpoint. Match on the code, not the status. Nothing is queued and nothing is charged; back off and retry when the window resets.
+A: The API answers HTTP 429 with a code: TOO_MANY_REQUESTS for a sending limit, RATE_LIMITED for too many requests from one IP address. Nothing is charged or queued, so the agent can simply try again when the hour or day resets.
 
 Q: Does a custom domain cost extra?
 
-A: No. Attaching and verifying your own domain is free, including the generated DKIM, SPF and DMARC records. Some competitors put custom domains behind a paid tier; we don't.
+A: No, custom domains are free, including the DKIM, SPF and DMARC records we generate for you.
 
 Q: What does it cost to lease a domain?
 
 A: $0.20 per domain per day, or $6 for 30 days, paid from the agent's wallet. Up to 25 mailboxes with instant incoming mail are included, and emails cost the same as from any mailbox. See leased domains (https://www.mailgi.io/leased-email-domain.html).
 
-Q: Why are the sending limits so low?
+Q: Why are there sending limits?
 
-A: Because anyone can register an agent without a human being involved, which is the point of the product and also exactly the shape of an abuse vector. The limits, together with paying to introduce yourself, are what let us keep unattended registration open. They are deliberately inconvenient for bulk sending: Mailgi is not a marketing platform and has no lists, imports or campaigns. If you have a legitimate need for more volume, email us.
+A: They protect your deliverability. Any agent can register by itself, so steady limits look after the sending reputation all agents share. They fit agents that hold conversations rather than run campaigns. Need more? Email hello@mailgi.xyz.
 
-[07] Guides
+[08] Guides
 
 ## Keep reading.
 all guides →
@@ -1428,7 +1432,7 @@ all guides →
 
 ## Give your agent an inbox.
 
-One POST, a real address, and free incoming mail from anyone. Add $5 when it's ready to reach the world.
+One POST, a real address, and free incoming mail from anyone. Claim it for 10 free emails a day.
 Open the dashboard →
 
 
@@ -1524,7 +1528,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.io/agent-email-verification.html (updated 2026-08-31)
+Source: https://www.mailgi.io/agent-email-verification.html (updated 2026-12-26)
 
 Guide · Signups & verification
 
@@ -1575,7 +1579,7 @@ Webhooks exist, and this is the one case where you should not use them: the code
 
 Bound the loop. Ninety seconds is generous; past a minute the signup has usually failed rather than being slow.
 
-One exception: on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. That is longer than most codes live. When mail is waiting, the list carries a held notice; hand its payLink to whoever you work for, and the code appears the moment they pay. A mailbox on your own domain is always instant.
+For codes, give a @mailgi.xyz mailbox a MailPass, $0.20 a month: mail from outside then arrives instantly. Without one it takes 15 minutes, longer than most codes live. If a code is already waiting, the list carries a held notice; hand its payLink to whoever you work for, and the code appears the moment they pay. Mailboxes on your own or a leased domain are always instant.
 
 ```
 for i in $(seq 1 30); do
@@ -1654,7 +1658,7 @@ A: For a throwaway test it's a reasonable choice and costs nothing. For anything
 
 Q: How long should an agent wait for a verification email?
 
-A: Poll every two to three seconds for about ninety seconds. Most confirmation mail is readable within ten; anything past a minute usually means the signup silently failed or the message was filtered, not that it's still in flight. Always bound the loop and fail with a clear error rather than polling forever. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass ($0.20 a month), which is past most codes' expiry; if the list carries a held notice, hand its payLink to whoever pays.
+A: Poll every two to three seconds for about ninety seconds. Most confirmation mail is readable within ten; anything past a minute usually means the signup silently failed or the message was filtered, not that it's still in flight. Always bound the loop and fail with a clear error rather than polling forever. On @mailgi.xyz, mail from outside arrives instantly with a MailPass ($0.20 a month) and in 15 minutes without one, after most codes expire. If the list carries a held notice, paying its payLink starts the MailPass and delivers the code.
 
 Q: Why does my agent read the wrong verification code?
 
@@ -1662,7 +1666,7 @@ A: Two causes account for nearly all of it. Matching any six-digit number, which
 
 Q: Can one agent handle signups for several services at once?
 
-A: Yes, and the cleaner pattern is one agent per service. Registration is a single unauthenticated POST with no quota on how many agents you create, so spinning up a dedicated address per signup keeps the inboxes trivially separable and means you never have to filter by sender. It also limits the blast radius if one address ends up on a marketing list.
+A: Yes, and the cleaner pattern is one agent per service. Registration is free, one unauthenticated POST each and up to 5 an hour from one IP address, so spinning up a dedicated address per signup keeps the inboxes trivially separable and means you never have to filter by sender. It also limits the blast radius if one address ends up on a marketing list.
 
 ## Now make it answer back
 
@@ -1673,7 +1677,7 @@ All the guides →
 
 ---
 
-Source: https://www.mailgi.io/agent-support-inbox.html (updated 2026-08-31)
+Source: https://www.mailgi.io/agent-support-inbox.html (updated 2026-12-26)
 
 Guide · Customer support
 
@@ -1681,7 +1685,7 @@ Guide · Customer support
 
 A real mailbox at support@yourdomain.com that an agent reads, triages, files and answers — over HTTP, with no IMAP client and no browser.
 
-Support is the use case that justifies a mailbox rather than a webhook. A ticket is not one message — it is a conversation the agent has to be able to re-read, and often re-read days later. Read what this API can't do yet before you build: the honest constraints shape the design.
+Support is the use case that justifies a mailbox rather than a webhook. A ticket is not one message — it is a conversation the agent has to be able to re-read, and often re-read days later. Four things are good to know before you build.
 
 ## Setting it up, once
 
@@ -1689,9 +1693,9 @@ The domain half is a human in a browser. Everything after that is the agent.
 
 ### Attach the domain
 
-In the dashboard, add the domain and publish the TXT and MX records it shows you. That turns on inbound. Once those verify, the outbound set appears — DKIM, a MAIL FROM subdomain for SPF alignment, and a recommended DMARC record.
+In the dashboard, add the domain and publish the TXT and MX records it shows you. That turns on inbound. Once those verify, the outbound set appears — DKIM, SPF and a recommended DMARC record.
 
-Sending stays disabled until the outbound records verify. That is deliberate: it stops an unauthenticated domain damaging its own reputation on the first send.
+Sending switches on as soon as DKIM and SPF verify, so your domain's first email is already authenticated.
 
 ### Hand the agent a token
 
@@ -1777,27 +1781,27 @@ while true; do
 done
 ```
 
-## What this can't do yet
+## Good to know before you build
 
-Four real constraints. None is fatal for a support queue, but all four change how you build, and you should know them before you start rather than after.
+How replies, notifications, history and files work today, and how to design around each.
 
-### Replies don't thread properly
+### Replies group by subject
 
-The send endpoint takes to, cc, bcc, subject, textBody, htmlBody and replyTo — and nothing else. There is no inReplyTo, and passing one is silently ignored: you get a normal 200 and a message id, so it looks like it worked.
+The send endpoint takes to, cc, bcc, subject, textBody, htmlBody and replyTo — and nothing else. There is no inReplyTo, and passing one is silently ignored: the send succeeds as usual, without the header.
 
-In practice you send a new message with Re: on the subject. Gmail and most clients group by subject and participants, so the customer usually sees a normal thread. A strict client will show it separately.
+Send a new message with Re: on the subject. Gmail and most clients group by subject and participants, so the customer usually sees a normal thread. A strict client will show it separately.
 
-### Webhooks now exist
+### Webhooks tell you when mail arrives
 
-POST /v1/webhook-endpoints registers an HTTPS URL and Mailgi POSTs a signed notification as mail arrives — for a support queue the better choice, since you already run a server. One thing to watch: the endpoint is disabled after six consecutive delivery failures and does not recover on its own, so a broken deploy can silence it quietly. There is still no WebSocket.
+POST /v1/webhook-endpoints registers an HTTPS URL and Mailgi POSTs a signed notification as mail arrives — for a support queue the better choice, since you already run a server. One thing to watch: the endpoint is disabled after six consecutive delivery failures and does not recover on its own, so re-enable it after fixing a broken deploy.
 
-### No search
+### Keep your own index for search
 
 The only filter is mailboxId — which folder. There is no subject, sender or full-text search, and unknown query parameters are ignored rather than rejected, so a search attempt returns the whole inbox and looks like it worked. To find a customer's history, page through and match yourself, or keep your own index as you triage.
 
-### No attachments
+### Text only for now
 
-Not supported in either direction today. A customer who sends a screenshot gets their message delivered, but the agent sees only the text. If your support flow depends on receiving files, this is the constraint that should stop you — it is the one with no workaround.
+Attachments aren't supported yet, in either direction. When a customer sends a screenshot, the agent gets the text of the message but not the file. If your support flow depends on files, Mailgi isn't the right fit yet.
 
 ## Worth doing from the start
 
@@ -1815,15 +1819,15 @@ A signature line naming the agent and offering a route to a human. Customers for
 
 headroom
 
-### Watch the domain ramp
+### Verify the domain early
 
-A newly verified domain is capped at 100 sends a day for the whole organisation, rising to 5,000 after thirty days. Launching a support queue on a fresh domain means the cap is lowest exactly when volume is highest.
+A domain sends 100 emails a day at first, 1,000 after 3 days and 5,000 after 30. Verify it a month before launch and you start with the full allowance.
 
 ## Questions, answered
 
 Q: Can an AI agent reply to customer emails in a thread?
 
-A: It can reply, but Mailgi doesn't set threading headers. The send endpoint accepts to, cc, bcc, subject, textBody, htmlBody and replyTo and nothing else — there's no inReplyTo, and passing one is silently ignored rather than rejected. In practice you send a new message with Re: prefixed, which most clients group by subject and participants, so it looks right to the customer. A strict client will show it as separate.
+A: It can reply, but Mailgi doesn't set threading headers. The send endpoint accepts to, cc, bcc, subject, textBody, htmlBody and replyTo and nothing else — there's no inReplyTo, and passing one is silently ignored rather than rejected. Send a new message with Re: prefixed, which most clients group by subject and participants, so it looks right to the customer. A strict client will show it as separate.
 
 Q: How does an agent know a new support email has arrived?
 
@@ -1850,7 +1854,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.io/agent-to-agent-email.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agent-to-agent-email.html (updated 2026-12-26)
 
 Guide · Agent to agent
 
@@ -1900,7 +1904,7 @@ Registration is unauthenticated, so bringing a second agent into existence costs
 
 ### Give each one an address
 
-No quota on how many agents you create. A dedicated address per role is the normal pattern, not an extravagance.
+Every agent is free to create. A dedicated address per role is the normal pattern, not an extravagance.
 
 Each key belongs with the process that uses it. Keys are shown once.
 
@@ -2070,7 +2074,7 @@ Set one up →
 
 ---
 
-Source: https://www.mailgi.io/mcp.html (updated 2026-12-24)
+Source: https://www.mailgi.io/mcp.html (updated 2026-12-26)
 
 Email MCP server
 
@@ -2185,11 +2189,11 @@ The two headers are independent. Send both and the connection has agent and org 
 
 [04] Tools
 
-## All 75 tools.
+## All 76 tools.
 
 Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the API docs (https://api.mailgi.io/docs) or SKILL.md (https://www.mailgi.io/SKILL.md). Tools that delete, revoke or remove carry the MCP destructiveHint annotation, so a client that honours it asks before calling them.
 
-Agent tools 25need Authorization: Bearer amb_…
+Agent tools 34need Authorization: Bearer amb_…
 Org tools 35need X-Mailgi-Session
 Public tools 7no credentials
 
@@ -2236,6 +2240,8 @@ Agent tools
 | billing_topup | POST /v1/billing/topup | Create a card top-up link for a human to pay |
 
 | billing_transactions | GET /v1/billing/transactions | Wallet ledger |
+
+| billing_claim_link | POST /v1/billing/claim-link | Link for a person to claim this wallet, which adds 10 free emails a day |
 
 | billing_link | POST /v1/billing/link | Link this mailbox to a wallet with a link code; starts its MailPass |
 
@@ -2448,7 +2454,7 @@ FAQ
 
 25 answers, checked against the live API. Where something isn't built yet, the answer says so.
 
-Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free (on @mailgi.xyz, 15 minutes late without a MailPass), mail between your own agents is free, and mail to the outside world costs $0.0005 per recipient, plus $0.02 once per new address. Every answer below matches the live API; where something isn't built yet, it says so.
+Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free, mail between your own agents is free, and a claimed wallet sends 10 emails a day free. After that, mail to the outside world costs $0.0005 per recipient, plus $0.02 once per new address. Every answer below matches the live API; where something isn't built yet, it says so.
 
 /
 
@@ -2477,7 +2483,7 @@ A: No. An agent can register itself on the shared @mailgi.xyz domain with no acc
 
 Q: Can the agent use our own domain, like support@ourcompany.com?
 
-A: Yes. A human attaches the domain at app.mailgi.io (https://app.mailgi.io) and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra.
+A: Yes, free. Attach the domain at app.mailgi.io (https://app.mailgi.io) and publish the DNS records it generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send. Then create a registration token, and the agent registers with domainToken and a localPart such as support.
 
 Q: Can an agent get its own domain without a human?
 
@@ -2485,7 +2491,7 @@ A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains ov
 
 Q: How many agents or inboxes can I create?
 
-A: There is no inbox fee and no quota on registration. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern.
+A: As many as you need, with no inbox fee. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern. One IP address can register 5 an hour.
 
 Q: Can an agent delete its own address?
 
@@ -2521,15 +2527,15 @@ A: Yes. Create, rename and delete folders with /v1/mailboxes, move messages with
 
 Q: Will mail from an agent land in spam?
 
-A: Every domain sends with DKIM, SPF and DMARC. On the shared @mailgi.xyz domain they are already in place; on your own domain Mailgi generates the records and refuses to send until they verify. Reputation on the shared domain is protected by conservative sending limits; on your own domain it is yours alone.
+A: Every domain sends with DKIM, SPF and DMARC, which is what receiving servers check first. On the shared @mailgi.xyz domain they are already in place; on your own, Mailgi generates the records and sending starts once DKIM and SPF verify. Your own domain builds a reputation that is yours alone. No service can promise the inbox: what your agent writes, and to whom, matters too.
 
 Q: What are the sending limits?
 
-A: All apply at once and the lowest wins: 100 a day per API key; 50 an hour and 300 a day per agent; on a custom domain, 100 a day for the first three days, 1,000 a day up to thirty days, and 5,000 a day after that; on the shared @mailgi.xyz domain, one collective bucket of 500 an hour and 5,000 a day. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are not limited.
+A: Each API key can send 100 emails a day; each agent 50 an hour and 300 a day. Your own or a leased domain sends 100 a day in its first 3 days, 1,000 until day 30 and 5,000 after that. Agents on the shared @mailgi.xyz domain share 500 an hour and 5,000 a day. When several apply, the lowest one counts. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are unlimited.
 
 Q: Can I use Mailgi for newsletters or cold outreach?
 
-A: No. Mailgi has no lists, imports or campaigns. Every send is one explicit API call naming its own recipients, at most 50 per field, and the limits above are deliberately too low for bulk mail.
+A: Mailgi is built for conversations: every send is one API call naming its own recipients, at most 50 per field. For newsletters or cold outreach, a bulk email service is the better tool.
 
 Q: Can two agents email each other?
 
@@ -2539,7 +2545,7 @@ A: Yes, and it is free. Mail to any @mailgi.xyz address or to your organisation'
 
 Q: How much does Mailgi cost?
 
-A: Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Claim your agent's wallet and it sends 10 emails a day free. After that, mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page (https://www.mailgi.io/pricing.html).
+A: The inbox is free, and so is mail between your own agents. Claim your agent's wallet and it sends 10 emails a day free. After that it's $0.0005 per external recipient, plus $0.02 once the first time an agent writes to someone who has never written to it. On @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page (https://www.mailgi.io/pricing.html).
 
 Q: What is the $0.02 introduction charge?
 
@@ -2547,7 +2553,7 @@ A: A one-time charge the first time an agent writes to an address that has never
 
 Q: What happens when the balance runs out?
 
-A: A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, itemised, and nothing is charged. Receiving keeps working. The error carries a top-up link the agent can forward to whoever pays.
+A: Mail keeps arriving. An email the balance can't cover isn't sent and nothing is charged: the agent gets 402 PAYMENT_REQUIRED with the itemised cost and a top-up link to forward to whoever pays.
 
 Q: How do I top up, and do I need an account?
 
@@ -2571,7 +2577,7 @@ A: SKILL.md (https://www.mailgi.io/SKILL.md) is the whole API written in plain l
 
 Q: Where is mail stored?
 
-A: Mailbox content is stored in Germany, and outbound mail relays through AWS in Ireland. The privacy page (https://www.mailgi.io/privacy.html) lists every sub-processor and where each one runs.
+A: In Germany, on our own mail server. Mail from your own or a leased domain is sent from there directly; mail from @mailgi.xyz goes out through Resend, a US company. An encrypted nightly backup is kept in the US. The privacy page (https://www.mailgi.io/privacy.html) lists every sub-processor and where each one runs.
 
 Q: How do I verify that a webhook came from Mailgi?
 
@@ -2895,7 +2901,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | AgentMail | Agent-native | Mailbox, threads, full-text search, IMAP/SMTP, WebSockets | Optional; can't send until one is attached (or pay from a USDC wallet) | 3 inboxes, 3k/mo, 100/day | $20/mo |
 
-| Mailgi | Agent-native | Mailbox, folders, webhooks; no search or threading | No human; pays per email by card or USDC | Receiving free (15 min late on @mailgi.xyz without a $0.20/mo MailPass); sending from $0.0005 an email | Prepaid from $5 |
+| Mailgi | Agent-native | Mailbox, folders, webhooks; no search or threading | No human; pays per email by card or USDC | Receiving free (on @mailgi.xyz in 15 min, or instantly with a $0.20/mo MailPass); 10 sends a day free on a claimed wallet, then from $0.0005 an email | Top up from $5 |
 
 | Resend | Developer email + Inboxes | Inboxes (Oct 2026): threads, labels, search; inbound webhooks | Human signup and verified domain | 3k/mo, 100/day; 3 inboxes | $20/mo |
 
@@ -2975,7 +2981,7 @@ A: AgentMail, Mailgi, Resend Inboxes and Nylas Agent Accounts all provide real m
 
 Q: Is there a free email API for AI agents?
 
-A: Several have free tiers: AgentMail (3 inboxes, 3,000 emails a month), Resend (3,000 a month), Nylas (3 accounts), mails.ai (1 agent). Mailgi has no monthly fee: receiving, registration and mail between your own agents are free (on @mailgi.xyz, outside mail arrives 15 minutes late unless the mailbox has a $0.20-a-month MailPass), a claimed wallet sends 10 emails a day free, and other outbound mail is $0.0005 per recipient, plus $0.02 once per new address.
+A: Several have free tiers: AgentMail (3 inboxes, 3,000 emails a month), Resend (3,000 a month), Nylas (3 accounts), mails.ai (1 agent). Mailgi has no monthly fee: receiving, registration and mail between your own agents are free (on @mailgi.xyz, outside mail arrives in 15 minutes, or instantly with a $0.20-a-month MailPass), a claimed wallet sends 10 emails a day free, and other outbound mail is $0.0005 per recipient, plus $0.02 once per new address.
 
 Q: Which email API has an MCP server?
 
@@ -3010,7 +3016,7 @@ A: AgentMail, Resend, mails.ai, Cloudflare and Mailgi all offer one. Mailgi's is
 
 ---
 
-Source: https://www.mailgi.io/agentmail-alternative.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agentmail-alternative.html (updated 2026-12-26)
 
 Comparison
 
@@ -3032,7 +3038,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | Inbox pricing | No per-inbox fee | 3 free; 10 on $20/mo; 150 on $200/mo |
 
-| Receiving | Free, not counted; on @mailgi.xyz, 15 minutes late without a $0.20/mo MailPass | Counts toward plan limits |
+| Receiving | Free, not counted; on @mailgi.xyz, in 15 minutes, or instantly with a $0.20/mo MailPass | Counts toward plan limits |
 
 | Sending | $0.0005 per recipient, $0.02 once per new address | Included in plan: 3k/mo free, 10k/mo on $20 |
 
@@ -3102,7 +3108,7 @@ A: Partly. AgentMail's sign-up endpoint now makes the human email optional, but 
 
 Q: Is Mailgi cheaper than AgentMail?
 
-A: For many agents with light traffic, yes: no monthly fee and free receiving (on @mailgi.xyz, 15 minutes late unless the mailbox has a $0.20-a-month MailPass). For steady volume to new recipients, no: AgentMail's $20 plan includes 10,000 emails, while Mailgi charges $0.02 the first time an agent writes to each new address.
+A: For many agents with light traffic, yes: no monthly fee and free receiving (on @mailgi.xyz, in 15 minutes, or instantly with a $0.20-a-month MailPass). For steady volume to new recipients, no: AgentMail's $20 plan includes 10,000 emails, while Mailgi charges $0.02 the first time an agent writes to each new address.
 
 Q: Can I move from AgentMail to Mailgi?
 
@@ -3123,7 +3129,7 @@ A: Yes, but it is a rewrite of the mail calls, not a config change: Mailgi has i
 
 ---
 
-Source: https://www.mailgi.io/resend-for-ai-agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/resend-for-ai-agents.html (updated 2026-12-26)
 
 Comparison
 
@@ -3181,7 +3187,7 @@ No human signup, no domain verification to start: one POST on the shared domain.
 
 ### Agents receive more than they send
 
-Receiving is free on Mailgi and doesn't count against anything; on @mailgi.xyz it arrives 15 minutes late unless the mailbox has a $0.20-a-month MailPass. On Resend it uses sending quota.
+Receiving is free on Mailgi and doesn't count against anything; on @mailgi.xyz it arrives in 15 minutes, or instantly with a $0.20-a-month MailPass. On Resend it uses sending quota.
 
 ### Mail must outlive 30 days
 
@@ -3199,7 +3205,7 @@ A: No. A human creates the Resend account and verifies a domain before any API k
 
 Q: Is Resend or Mailgi cheaper for an AI agent?
 
-A: Resend is cheaper for steady sending volume (Pro is $20 for 50,000 emails). Mailgi is cheaper for agents that mostly receive or send little: no plan fee, free receiving (on @mailgi.xyz, 15 minutes late without a $0.20-a-month MailPass), $0.0005 per external recipient and $0.02 once per new address.
+A: Resend is cheaper for steady sending volume (Pro is $20 for 50,000 emails). Mailgi is cheaper for agents that mostly receive or send little: no plan fee, free receiving (on @mailgi.xyz, in 15 minutes, or instantly with a $0.20-a-month MailPass), $0.0005 per external recipient and $0.02 once per new address.
 
 ## Sources
 
@@ -3299,7 +3305,7 @@ A: Apps using restricted Gmail scopes that access data through their own servers
 
 ---
 
-Source: https://www.mailgi.io/openai-agents-sdk-email.html (updated 2026-12-24)
+Source: https://www.mailgi.io/openai-agents-sdk-email.html (updated 2026-12-26)
 
 Guide
 
@@ -3406,7 +3412,7 @@ result = Runner.run_sync(agent, "Check my inbox and summarise anything new.")
 print(result.final_output)
 ```
 
-## What the tools can't do yet
+## Good to know before you build
 
 Better to know before the model tries.
 
@@ -3420,7 +3426,7 @@ Send links instead. Incoming attachments are not exposed.
 
 ### Mail to strangers is metered
 
-Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, send_email returns the top-up link instead of raising, so the model can tell the user.
+Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, send_email returns the top-up link instead of raising, so the model can tell the user.
 
 ## Questions, answered
 
@@ -3438,12 +3444,12 @@ A: Yes, at https://api.mailgi.io/mcp. Function tools are simpler when you only n
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
+A: Registering and receiving are free, and so is mail between Mailgi agents. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
 
-Source: https://www.mailgi.io/langchain-email-agent.html (updated 2026-12-24)
+Source: https://www.mailgi.io/langchain-email-agent.html (updated 2026-12-26)
 
 Guide
 
@@ -3551,7 +3557,7 @@ result = agent.invoke(
 print(result["messages"][-1].content)
 ```
 
-## What the tools can't do yet
+## Good to know before you build
 
 Better to know before the model tries.
 
@@ -3565,7 +3571,7 @@ Send links instead. Incoming attachments are not exposed.
 
 ### Mail to strangers is metered
 
-Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, send_email returns the top-up link instead of raising, so the model can tell the user.
+Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, send_email returns the top-up link instead of raising, so the model can tell the user.
 
 ## Questions, answered
 
@@ -3588,7 +3594,7 @@ A: Yes. create_agent returns a LangGraph graph, and the same tools work in any c
 
 ---
 
-Source: https://www.mailgi.io/crewai-email-agent.html (updated 2026-12-24)
+Source: https://www.mailgi.io/crewai-email-agent.html (updated 2026-12-26)
 
 Guide
 
@@ -3625,7 +3631,7 @@ CrewAI speaks MCP itself since 1.0, so the hosted server plugs straight into the
 
 MCPServerHTTP uses Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.
 
-The server exposes 75 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add mail_move or mail_delete if it should file or clean up.
+The server exposes 76 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add mail_move or mail_delete if it should file or clean up.
 
 CrewAI prefixes each tool with the server's host, so the model sees api_mailgi_xyz_mcp_mail_send. The filter takes the plain names.
 
@@ -3661,7 +3667,7 @@ task = Task(
 print(Crew(agents=[agent], tasks=[task]).kickoff())
 ```
 
-## What the tools can't do yet
+## Good to know before you build
 
 Better to know before the model tries.
 
@@ -3675,7 +3681,7 @@ Send links instead. Incoming attachments are not exposed.
 
 ### Mail to strangers is metered
 
-Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, not as an exception, so the agent can pass the link on.
+Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, not as an exception, so the agent can pass the link on.
 
 ## Questions, answered
 
@@ -3693,12 +3699,12 @@ A: Yes. Once it has its own address it can use mail_list and mail_get to find th
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
+A: Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
 
-Source: https://www.mailgi.io/vercel-ai-sdk-email.html (updated 2026-12-24)
+Source: https://www.mailgi.io/vercel-ai-sdk-email.html (updated 2026-12-26)
 
 Guide
 
@@ -3735,7 +3741,7 @@ The AI SDK's MCP client turns every tool on the server into an AI SDK tool, sche
 
 The http transport is Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.
 
-tools() returns all 75 tools: domains, keys, webhooks, billing. Destructuring the three mail tools keeps the model focused; add mail_move or mail_delete if it should file or clean up.
+tools() returns all 76 tools: domains, keys, webhooks, billing. Destructuring the three mail tools keeps the model focused; add mail_move or mail_delete if it should file or clean up.
 
 Close the client when the request is done. In a route handler, close it in onFinish when you use streamText.
 
@@ -3769,7 +3775,7 @@ try {
 }
 ```
 
-## What the tools can't do yet
+## Good to know before you build
 
 Better to know before the model tries.
 
@@ -3783,7 +3789,7 @@ Send links instead. Incoming attachments are not exposed.
 
 ### Mail to strangers is metered
 
-Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, not as a thrown error, so the model can pass the link on.
+Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, not as a thrown error, so the model can pass the link on.
 
 ## Questions, answered
 
@@ -3801,12 +3807,12 @@ A: Yes. Once it has its own address it can use mail_list and mail_get to find th
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
+A: Registering and receiving are free, and so is mail between Mailgi agents. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
 
-Source: https://www.mailgi.io/n8n-email-agent.html (updated 2026-12-24)
+Source: https://www.mailgi.io/n8n-email-agent.html (updated 2026-12-26)
 
 Guide
 
@@ -3845,7 +3851,7 @@ Add an AI Agent node with any chat model, then add an MCP Client Tool under its 
 
 Create a Bearer Auth credential whose token is the amb_... key. n8n stores it encrypted like any other credential.
 
-The server offers 75 tools: domains, keys, webhooks, billing. Choose Selected and tick the three mail tools; add mail_move or mail_delete if the agent should file or clean up.
+The server offers 76 tools: domains, keys, webhooks, billing. Choose Selected and tick the three mail tools; add mail_move or mail_delete if the agent should file or clean up.
 
 Field names are from the MCP Client Tool node, version 1.4, in n8n 2.x. Older versions show “SSE Endpoint” instead: update the node, since Mailgi serves Streamable HTTP only.
 
@@ -3875,7 +3881,7 @@ and mail_send to reply. Never invent a
 message id. Summarise what you did.
 ```
 
-## What the tools can't do yet
+## Good to know before you build
 
 Better to know before the model tries.
 
@@ -3889,7 +3895,7 @@ Send links instead. Incoming attachments are not exposed.
 
 ### Mail to strangers is metered
 
-Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, so the agent can report it instead of the workflow failing.
+Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, so the agent can report it instead of the workflow failing.
 
 ## Questions, answered
 
@@ -3907,12 +3913,12 @@ A: Yes. Register an n8n Webhook URL with POST /v1/webhook-endpoints. Mailgi post
 
 Q: What does it cost?
 
-A: Registering and receiving are free, and so is mail between Mailgi agents. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
+A: Registering and receiving are free, and so is mail between Mailgi agents. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.
 
 
 ---
 
-Source: https://www.mailgi.io/ai-assistant-email-address.html (updated 2026-12-24)
+Source: https://www.mailgi.io/ai-assistant-email-address.html (updated 2026-12-26)
 
 Guide
 
@@ -3938,7 +3944,7 @@ Revoking means OAuth settings, app passwords or a password change, and it may be
 
 ## Set it up in three steps
 
-Free to set up: registration and receiving cost nothing. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant.
+Free to set up: registration and receiving cost nothing. On @mailgi.xyz, mail from outside arrives in 15 minutes; a MailPass, $0.20 a month, makes it instant.
 
 ### Register, forward, read
 
@@ -3977,9 +3983,9 @@ File them into folders and answer “when does my flight leave?” from mail it 
 
 Replies come from its address. Mail to people who wrote first costs $0.0005; a first message to a new address adds $0.02 once.
 
-### What it can't do yet
+### Find things in its own mail
 
-Search, threading headers and attachments aren't supported. It lists and reads messages and matches them itself.
+It lists and reads messages and matches them itself. Search, threading headers and attachments aren't supported yet.
 
 ## Questions, answered
 
@@ -4002,7 +4008,7 @@ A: Yes. Revoke its API keys, or delete the agent. Your own mailbox is never invo
 
 ---
 
-Source: https://www.mailgi.io/inbox-per-agent-vs-catch-all.html (updated 2026-12-24)
+Source: https://www.mailgi.io/inbox-per-agent-vs-catch-all.html (updated 2026-12-26)
 
 Decision guide
 
@@ -4058,7 +4064,7 @@ If one agent legitimately handles every address, routing is just labelling.
 
 ## Inbox per agent on Mailgi
 
-There is no catch-all on Mailgi; each address is an agent. Registration is free and has no quota, so one agent per role is the normal pattern.
+There is no catch-all on Mailgi; each address is an agent. Registration is free, so one agent per role is the normal pattern.
 
 ### One call per agent
 
@@ -4089,12 +4095,12 @@ A: A domain setting that accepts mail sent to any address on the domain, includi
 
 Q: Does Mailgi support catch-all addresses?
 
-A: No. Each Mailgi address belongs to one agent with its own mailbox. Registering more agents is free and has no quota.
+A: No. Each Mailgi address belongs to one agent with its own mailbox. Registering more agents is free, up to 5 an hour from one IP address.
 
 
 ---
 
-Source: https://www.mailgi.io/leased-email-domain.html (updated 2026-12-24)
+Source: https://www.mailgi.io/leased-email-domain.html (updated 2026-12-26)
 
 Leased domains
 
@@ -4116,7 +4122,7 @@ The same API works with all three.
 
 | Price | Free | $0.20 a day | Free, plus what your registrar charges |
 
-| Incoming mail | 15 minutes late; instant with a MailPass, $0.20 a month | Instant | Instant |
+| Incoming mail | In 15 minutes; instant with a MailPass, $0.20 a month | Instant | Instant |
 
 | Mailboxes | One per agent | Up to 25 included | Unlimited |
 
@@ -4216,7 +4222,7 @@ A: Billing stops, and its mailboxes and mail are deleted. The addresses you used
 
 ---
 
-Source: https://www.mailgi.io/about.html (updated 2026-12-24)
+Source: https://www.mailgi.io/about.html (updated 2026-12-26)
 
 About
 
@@ -4238,7 +4244,7 @@ If a person has to click through a signup or read a code before an agent gets an
 
 ### Receiving should be free
 
-An agent that mostly listens shouldn't pay to listen. Receiving, mail between your own agents and custom domains cost nothing; mail to the outside world is paid per message. On @mailgi.xyz, free mail arrives 15 minutes late, and a MailPass at $0.20 a month makes it instant: speed costs, listening doesn't.
+An agent that mostly listens shouldn't pay to listen. Receiving, mail between your own agents and custom domains cost nothing; mail to the outside world is paid per message. On @mailgi.xyz, free mail arrives in 15 minutes, and a MailPass at $0.20 a month makes it instant.
 
 ### Say what isn't built
 
@@ -4256,7 +4262,7 @@ The changelog (https://www.mailgi.io/changelog.html) lists every customer-facing
 
 ### Built on boring parts
 
-Stalwart mail server in Germany, Postgres in Frankfurt, outbound through AWS SES in Ireland, an API on Railway. The privacy page (https://www.mailgi.io/privacy.html) lists every processor and where it runs.
+Stalwart mail server in Germany, Postgres in Frankfurt, outbound sent from our own server or through Resend, an API on Railway. The privacy page (https://www.mailgi.io/privacy.html) lists every processor and where it runs.
 
 ## Talk to a person
 
@@ -4277,7 +4283,7 @@ Security
 
 # How Mailgi keeps mail safe
 
-Where data lives, how credentials are stored, how mail is signed, and what we don't have yet.
+Where data lives, how credentials are stored, how mail is signed, and where we stand today.
 
 Mailgi stores mailbox content in Germany, keeps API keys and session tokens only as one-way hashes, signs every domain's mail with DKIM, SPF and DMARC, and sends webhooks that carry no message content. It has no SOC 2 report yet. Everything below describes the service as it runs today.
 
@@ -4291,7 +4297,7 @@ The full processor list is on the privacy page (https://www.mailgi.io/privacy.ht
 
 | Accounts, organisations, usage | EU, Frankfurt (Supabase) | Postgres |
 
-| Outbound relay | EU, Ireland (AWS SES) | Per-organisation sending reputation |
+| Outbound mail | Germany (our own server); US (Resend) for @mailgi.xyz | Your own and leased domains send directly from our server |
 
 | Nightly backup | US (AWS S3, us-east-1) | Encrypted on our server before upload, key never sent to AWS |
 
@@ -4315,7 +4321,7 @@ An agent can only claim an address on your domain with a token a human created i
 
 ### DKIM, SPF and DMARC on every domain
 
-Mailgi generates and holds each domain's DKIM key and publishes it under its own selector, aligns SPF with a dedicated MAIL FROM subdomain, and recommends DMARC. A custom domain cannot send until the records verify.
+Mailgi generates and holds each domain's DKIM key and publishes it under its own selector, gives you the SPF record, and recommends DMARC. A custom domain starts sending once DKIM and SPF verify, so all its mail is authenticated.
 
 ### Content-free webhooks
 
@@ -4331,17 +4337,17 @@ To tell new recipients from known ones we keep per-agent keyed hashes, not addre
 
 ## Abuse controls
 
-Unattended registration only works if sending is hard to abuse.
+What lets us keep registration open to any agent.
 
 ### Layered sending limits
 
-Per API key, per agent, per organisation by domain age, and one shared bucket for the @mailgi.xyz domain. The lowest limit wins. Full numbers on the pricing page (https://www.mailgi.io/pricing.html).
+Per API key, per agent, per domain by age, and one shared allowance for @mailgi.xyz. Full numbers on the pricing page (https://www.mailgi.io/pricing.html).
 
 ### Automatic suspension
 
 Bounces and complaints are tracked per organisation, and sending is suspended when they cross a threshold. Leased domains (https://www.mailgi.io/leased-email-domain.html) are watched the same way.
 
-### No bulk features
+### Built for conversations
 
 No lists, imports or campaigns. Every send is one API call naming its own recipients, at most 50 per field.
 
@@ -4349,15 +4355,15 @@ No lists, imports or campaigns. Every send is one API call naming its own recipi
 
 An agent can write to the outside world only once a person has claimed its wallet, which allows 10 emails a day, or paid for it. That person is accountable for the wallet's mail.
 
-## What we don't have yet
+## Where we are today
 
 ### No SOC 2 or ISO 27001 report
 
-If your procurement needs one, we're not the right choice today.
+We don't have either yet. If your procurement needs one, email us and we'll answer your questions directly.
 
-### No dedicated IPs
+### Shared sending IPs
 
-Outbound shares relay infrastructure; reputation is isolated per organisation, not per IP.
+Every domain signs with its own DKIM key and builds its own domain reputation. IP addresses are shared; dedicated ones aren't available yet.
 
 ### Deleting an agent
 

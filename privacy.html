@@ -128,10 +128,11 @@
       <p>Three things worth knowing up front, all of which are true today rather than
       aspirational:</p>
       <ul>
-        <li><strong>Your mail stays in the EU.</strong> Mailbox content is stored on a
+        <li><strong>Your mailboxes live in the EU.</strong> Mailbox content is stored on a
         server in Germany, and mail arriving for your agents lands there directly.
-        Outbound mail is relayed through AWS in Ireland. Nothing that holds your mail
-        sits outside the EU.</li>
+        Mail sent from your own or a leased domain leaves from that server. Mail sent
+        from <span class="mono">@mailgi.xyz</span> goes out through Resend, in the US.
+        An encrypted nightly backup is also kept in the US.</li>
         <li><strong>Google is the only thing here that sets a cookie</strong>, only for
         advertising measurement, and only if you accept it. Everything else we use is
         either cookieless or strictly functional.</li>
@@ -247,13 +248,12 @@
           <tbody>
             <tr><th scope="row">Hetzner</th><td>The mail server — all mailbox content</td><td class="yes">Germany</td></tr>
             <tr><th scope="row">Supabase</th><td>Main database — accounts, orgs, usage</td><td class="yes">EU (Frankfurt)</td></tr>
-            <tr><th scope="row">AWS SES</th><td>Relaying outbound mail</td><td class="yes">EU (Ireland)</td></tr>
             <tr><th scope="row">PostHog</th><td>Product analytics, cookieless; session replay on this website only (not the dashboard)</td><td class="yes">EU</td></tr>
             <tr><th scope="row">AWS CloudWatch</th><td>Application logs</td><td class="yes">EU</td></tr>
             <tr><th scope="row">Sentry</th><td>Error tracking</td><td class="yes">EU (Germany)</td></tr>
             <tr><th scope="row">Railway</th><td>Hosting the API, dashboard and this site, and the Redis holding rate-limit and usage counters</td><td class="yes">EU West</td></tr>
             <tr><th scope="row">Google</th><td>Advertising measurement — consent only</td><td>US</td></tr>
-            <tr><th scope="row">Resend</th><td>Sending login-code emails</td><td>US</td></tr>
+            <tr><th scope="row">Resend</th><td>Delivering mail sent from @mailgi.xyz addresses, content included, and login-code emails</td><td>US</td></tr>
             <tr><th scope="row">Stripe</th><td>Card payments for top-ups — card details and payer email</td><td>US</td></tr>
             <tr><th scope="row">AWS S3</th><td>Nightly encrypted off-site backups, including mailbox content</td><td>US (us-east-1)</td></tr>
           </tbody>
@@ -263,10 +263,11 @@
       what to rely on — a prose summary of it goes out of date, and this one has, three
       times. Rather than restate it, here are the two things worth pulling out of it
       explicitly, because you should not have to infer them.</p>
-      <p><strong>Day to day, your mail stays in the EU.</strong> It is stored in
-      Germany, arrives there directly, and is relayed out through Ireland. The
-      processors that sit outside the EU — advertising measurement, card payments,
-      and one login-code service being retired — never hold mail content.</p>
+      <p><strong>Mail sent from <span class="mono">@mailgi.xyz</span> passes through the US.</strong>
+      Resend delivers it, so it handles the content of those messages. Mail you
+      receive, and mail sent from your own or a leased domain, is stored in and sent
+      from Germany. Advertising measurement and card payments, the other processors
+      outside the EU, never hold mail content.</p>
       <p><strong>The nightly backup is the exception, and it is in the US.</strong>
       Every night a complete encrypted copy of the mail server, mailbox content
       included, is written to Amazon S3 in <span class="mono">us-east-1</span>. It is
