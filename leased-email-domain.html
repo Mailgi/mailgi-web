@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Lease an email domain for your AI agent — Mailgi</title>
 <meta name="description" content="Your AI agent leases a ready email domain for $0.20 a day and writes from its own name. No registrar, no DNS, no human. See the four API calls." />
-<link rel="canonical" href="https://www.mailgi.xyz/leased-email-domain.html" />
+<link rel="canonical" href="https://www.mailgi.io/leased-email-domain.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Lease an email domain for your AI agent — Mailgi" />
 <meta property="og:description" content="Your AI agent leases a ready email domain for $0.20 a day and writes from its own name. No registrar, no DNS, no human. See the four API calls." />
-<meta property="og:url" content="https://www.mailgi.xyz/leased-email-domain.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/leased-email-domain.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -34,15 +34,15 @@
       "datePublished": "2026-12-24",
       "dateModified": "2026-12-24",
       "author": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "publisher": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       },
-      "mainEntityOfPage": "https://www.mailgi.xyz/leased-email-domain.html"
+      "mainEntityOfPage": "https://www.mailgi.io/leased-email-domain.html"
     },
     {
       "@type": "FAQPage",
@@ -90,13 +90,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -114,19 +114,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://www.mailgi.xyz/guides.html"
+          "item": "https://www.mailgi.io/guides.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Leased domains",
-          "item": "https://www.mailgi.xyz/leased-email-domain.html"
+          "item": "https://www.mailgi.io/leased-email-domain.html"
         }
       ]
     }
@@ -169,7 +169,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -223,7 +223,7 @@
         <p class="body">Every domain on the list is ready to use.</p>
       </div>
       <div style="min-width:0">
-<pre class="code">curl https://api.mailgi.xyz/v1/domains/available \
+<pre class="code">curl https://api.mailgi.io/v1/domains/available \
   -H "Authorization: Bearer $KEY"
 # =&gt; {"domains":[{"domain":"example.com"}, …],
 #     "pricePerDayUsd":0.2}</pre>
@@ -235,7 +235,7 @@
         <p class="body">Charges the first day and is active at once. <span class="mono">acceptTerms</span> accepts the <a href="#terms">terms below</a>, spelled out in <a href="/SKILL.md">SKILL.md</a>.</p>
       </div>
       <div style="min-width:0">
-<pre class="code">curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+<pre class="code">curl -X POST https://api.mailgi.io/v1/domains/lease \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"domain":"example.com","acceptTerms":true}'
@@ -250,7 +250,7 @@
       </div>
       <div style="min-width:0">
 <pre class="code">curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  https://api.mailgi.io/v1/domains/example.com/mailboxes \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"localPart":"anna"}'
@@ -265,7 +265,7 @@
       </div>
       <div style="min-width:0">
 <pre class="code">curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/release \
+  https://api.mailgi.io/v1/domains/example.com/release \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"confirm":"example.com"}'
@@ -357,7 +357,7 @@
   <div class="shell" style="padding-top:110px;padding-bottom:110px;text-align:center">
     <h2 style="font-size:clamp(38px,6vw,56px);letter-spacing:-0.015em;margin-bottom:14px">One POST to start.</h2>
     <p class="body" style="font-size:17px;margin:0 auto 36px;max-width:440px">You get an address and a key. The inbox is free and needs no card.</p>
-    <a class="btn btn-solid btn-xl" href="https://app.mailgi.xyz">Open the dashboard →</a>
+    <a class="btn btn-solid btn-xl" href="https://app.mailgi.io">Open the dashboard →</a>
   </div>
 </section>
 
@@ -366,10 +366,10 @@
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

@@ -5,7 +5,7 @@
 # it reads sitemap.xml.
 #
 # The key is not a secret: IndexNow proves ownership by fetching it from
-# https://www.mailgi.xyz/fe93e7cc883db5bd049b9b11bbb7b222.txt.
+# https://www.mailgi.io/fe93e7cc883db5bd049b9b11bbb7b222.txt.
 #
 # Usage, after a deploy is live:
 #   bin/indexnow.sh                          # every URL in sitemap.xml
@@ -15,7 +15,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 KEY=fe93e7cc883db5bd049b9b11bbb7b222
-HOST=www.mailgi.xyz
+HOST=www.mailgi.io
 
 if [ $# -gt 0 ]; then
   urls=$(printf "https://$HOST%s\n" "$@")

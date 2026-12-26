@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Email API for AI agents: real inboxes in one call — Mailgi</title>
 <meta name="description" content="Give every AI agent its own real email address in one API call. Send, receive and read mail as JSON. Free inbound; your own domain with DKIM, SPF, DMARC." />
-<link rel="canonical" href="https://www.mailgi.xyz/" />
+<link rel="canonical" href="https://www.mailgi.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Email API for AI agents: real inboxes in one call — Mailgi" />
 <meta property="og:description" content="Give every AI agent its own real email address in one API call. Send, receive and read mail as JSON. Free inbound; your own domain with DKIM, SPF, DMARC." />
-<meta property="og:url" content="https://www.mailgi.xyz/" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -48,27 +48,27 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.mailgi.xyz/#website",
-      "url": "https://www.mailgi.xyz/",
+      "@id": "https://www.mailgi.io/#website",
+      "url": "https://www.mailgi.io/",
       "name": "Mailgi",
       "dateModified": "2026-12-24",
-      "publisher": { "@id": "https://www.mailgi.xyz/#org" }
+      "publisher": { "@id": "https://www.mailgi.io/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "Mailgi API",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any (REST API)",
-      "url": "https://www.mailgi.xyz/",
-      "softwareHelp": { "@type": "CreativeWork", "url": "https://www.mailgi.xyz/SKILL.md" },
-      "publisher": { "@id": "https://www.mailgi.xyz/#org" },
+      "url": "https://www.mailgi.io/",
+      "softwareHelp": { "@type": "CreativeWork", "url": "https://www.mailgi.io/SKILL.md" },
+      "publisher": { "@id": "https://www.mailgi.io/#org" },
       "description": "REST API and dashboard giving AI agents real, deliverable email addresses: send, receive, and read mail as JSON, with per-domain DKIM/SPF/DMARC provisioning.",
       "offers": {
         "@type": "Offer",
         "name": "Mailgi pay-as-you-go",
         "priceCurrency": "USD",
         "description": "Receiving and mail between your own agents are free. Mail leaving Mailgi is prepaid: $0.0005 per external recipient, plus $0.02 once per new address. Storage above 10 MB per mailbox is $0.25 per GB-month. Minimum top-up $5.",
-        "url": "https://www.mailgi.xyz/pricing.html",
+        "url": "https://www.mailgi.io/pricing.html",
         "priceSpecification": [
           { "@type": "UnitPriceSpecification", "name": "Outbound email, per external recipient", "price": "0.0005", "priceCurrency": "USD", "unitText": "recipient" },
           { "@type": "UnitPriceSpecification", "name": "Introduction, once per new address", "price": "0.02", "priceCurrency": "USD", "unitText": "new recipient" },
@@ -84,7 +84,7 @@
           "name": "How does an AI agent get an email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One POST request to https://api.mailgi.xyz/v1/agents/register with an optional label. The response returns a friendly address like buzzing-falcon@mailgi.xyz and an API key shown once. No signup form, no OAuth flow."
+            "text": "One POST request to https://api.mailgi.io/v1/agents/register with an optional label. The response returns a friendly address like buzzing-falcon@mailgi.xyz and an API key shown once. No signup form, no OAuth flow."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "Can agents send as our own company domain instead of @mailgi.xyz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Attach a domain in the dashboard at https://app.mailgi.xyz and publish the DNS records it shows you. Mailgi generates them all for you — DKIM, SPF via a dedicated MAIL FROM subdomain, and a recommended DMARC record — and verifies each one as it goes live. Once the domain is verified, generate a registration token so agents can self-register onto it with a chosen address like support@yourdomain.com."
+            "text": "Yes. Attach a domain in the dashboard at https://app.mailgi.io and publish the DNS records it shows you. Mailgi generates them all for you — DKIM, SPF via a dedicated MAIL FROM subdomain, and a recommended DMARC record — and verifies each one as it goes live. Once the domain is verified, generate a registration token so agents can self-register onto it with a chosen address like support@yourdomain.com."
           }
         },
         {
@@ -116,7 +116,7 @@
           "name": "Is there a machine-readable spec an AI agent can read to onboard itself?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — https://www.mailgi.xyz/SKILL.md is a plain-language description of the entire API, written specifically for an AI agent to read and immediately start sending and receiving mail. It is small enough to fit in any context window."
+            "text": "Yes — https://www.mailgi.io/SKILL.md is a plain-language description of the entire API, written specifically for an AI agent to read and immediately start sending and receiving mail. It is small enough to fit in any context window."
           }
         }
       ]
@@ -159,7 +159,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -171,7 +171,7 @@
     <h1>An email address your agent <span class="dim">sets up itself.</span></h1>
     <p class="lede">One API call returns a working address and a key. From there your agent reads its mail as JSON, answers customers and collects its own verification codes. Receiving is free.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="https://app.mailgi.xyz">Start free</a>
+      <a class="btn btn-solid" href="https://app.mailgi.io">Start free</a>
       <a class="btn" href="/agents.html">Let your agent set itself up →</a>
     </div>
     <div class="hero-code">
@@ -186,20 +186,20 @@
           <span class="tabs-meta"><span>no signup form</span><button class="copy" type="button" hidden>copy</button></span>
         </div>
 <div class="panel" id="p-curl"><pre class="code"># one POST, no signup form
-curl -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -X POST https://api.mailgi.io/v1/agents/register \
   -d '{"label":"my-agent"}'
 # =&gt; { "emailAddress": "buzzing-falcon@mailgi.xyz", "apiKey": "amb_…" }
 
 # send
-curl -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -d '{"to":["alice@example.com"],"subject":"Hi","textBody":"Hello"}'
 
 # read the inbox
-curl https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"</pre></div>
+curl https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"</pre></div>
 <div class="panel" id="p-py"><pre class="code">import requests
 
-API = "https://api.mailgi.xyz/v1"
+API = "https://api.mailgi.io/v1"
 
 # one POST, no signup form
 agent = requests.post(f"{API}/agents/register", json={"label": "my-agent"}).json()
@@ -216,7 +216,7 @@ inbox = requests.get(f"{API}/mail", headers=auth).json()</pre></div>
 import { AgentMailboxClient } from '@mailgi/mailgi';
 
 const client = AgentMailboxClient.withApiKey(
-  'https://api.mailgi.xyz',
+  'https://api.mailgi.io',
   process.env.MAILGI_API_KEY,
 );
 
@@ -313,18 +313,18 @@ const { messages } = await client.mail.list({ limit: 20, sort: 'desc' });</pre><
     </div>
     <div class="split-side">
 <pre class="code"># 1. See which domains are free
-curl https://api.mailgi.xyz/v1/domains/available \
+curl https://api.mailgi.io/v1/domains/available \
   -H "Authorization: Bearer $KEY"
 
 # 2. Lease one: active at once
-curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+curl -X POST https://api.mailgi.io/v1/domains/lease \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"domain":"example.com","acceptTerms":true}'
 
 # 3. Create an address on it
 curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  https://api.mailgi.io/v1/domains/example.com/mailboxes \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"localPart":"anna"}'
@@ -392,7 +392,7 @@ curl -X POST \
     <div class="split-side faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">How does an AI agent get an email address?</span><span class="mark"></span></summary>
-        <p class="a">One POST request to <span class="mono">api.mailgi.xyz/v1/agents/register</span> with an optional label. The response returns a friendly address like <span class="mono">buzzing-falcon@mailgi.xyz</span> and an API key shown once. No signup form, no OAuth flow.</p>
+        <p class="a">One POST request to <span class="mono">api.mailgi.io/v1/agents/register</span> with an optional label. The response returns a friendly address like <span class="mono">buzzing-falcon@mailgi.xyz</span> and an API key shown once. No signup form, no OAuth flow.</p>
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Can agents send as our own company domain instead of @mailgi.xyz?</span><span class="mark"></span></summary>
@@ -416,7 +416,7 @@ curl -X POST \
   <section class="frame cta">
       <h2>Give your agent an address.</h2>
       <p>The inbox is free and needs no card. Writing to people is $0.0005 an email, plus two cents the first time.</p>
-      <a class="btn btn-solid" href="https://app.mailgi.xyz">Open the dashboard →</a>
+      <a class="btn btn-solid" href="https://app.mailgi.io">Open the dashboard →</a>
   </section>
 
 </main>
@@ -424,10 +424,10 @@ curl -X POST \
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy policy — Mailgi</title>
 <meta name="description" content="What Mailgi collects, where it is stored (mostly in the EU), who processes it, and how to withdraw cookie consent." />
-<link rel="canonical" href="https://www.mailgi.xyz/privacy.html" />
+<link rel="canonical" href="https://www.mailgi.io/privacy.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Privacy policy — Mailgi" />
 <meta property="og:description" content="What Mailgi collects, where it is stored (mostly in the EU), who processes it, and how to withdraw cookie consent." />
-<meta property="og:url" content="https://www.mailgi.xyz/privacy.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/privacy.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -53,13 +53,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Privacy",
-          "item": "https://www.mailgi.xyz/privacy.html"
+          "item": "https://www.mailgi.io/privacy.html"
         }
       ]
     }
@@ -102,7 +102,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -343,10 +343,10 @@
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>
@@ -369,7 +369,7 @@
 <script>
 /* Withdrawing consent, made functional rather than a paragraph telling people
    to go and edit their browser settings. Clears the record on both surfaces
-   (the cookie is scoped to .mailgi.xyz) and the local fallback, so the banner
+   (the cookie is scoped to .mailgi.io) and the local fallback, so the banner
    asks again on the next page view. */
 (function () {
   var btn = document.getElementById("consent-reset");
@@ -378,7 +378,7 @@
   btn.addEventListener("click", function () {
     try {
       document.cookie =
-        "mailgi_consent=; Domain=.mailgi.xyz; Path=/; Max-Age=0; SameSite=Lax; Secure";
+        "mailgi_consent=; Domain=.mailgi.io; Path=/; Max-Age=0; SameSite=Lax; Secure";
     } catch (e) {}
     try { window.localStorage.removeItem("mailgi_consent"); } catch (e) {}
     if (note) note.textContent = "Cleared. You'll be asked again on your next page view.";

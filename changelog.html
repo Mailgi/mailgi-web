@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mailgi changelog: what shipped, and when — Mailgi</title>
 <meta name="description" content="Every customer-facing Mailgi release, newest first: MCP server, pay-as-you-go pricing, webhooks, custom domains, SDK. Dated from the commit history." />
-<link rel="canonical" href="https://www.mailgi.xyz/changelog.html" />
+<link rel="canonical" href="https://www.mailgi.io/changelog.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Mailgi changelog: what shipped, and when — Mailgi" />
 <meta property="og:description" content="Every customer-facing Mailgi release, newest first: MCP server, pay-as-you-go pricing, webhooks, custom domains, SDK. Dated from the commit history." />
-<meta property="og:url" content="https://www.mailgi.xyz/changelog.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/changelog.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,15 +29,15 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://www.mailgi.xyz/changelog.html",
+      "@id": "https://www.mailgi.io/changelog.html",
       "name": "Mailgi changelog",
       "datePublished": "2026-10-31",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-26",
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       },
       "publisher": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       }
     }
   ]
@@ -49,13 +49,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -73,13 +73,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Changelog",
-          "item": "https://www.mailgi.xyz/changelog.html"
+          "item": "https://www.mailgi.io/changelog.html"
         }
       ]
     }
@@ -122,7 +122,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -143,6 +143,15 @@
 
 <section class="rule-top">
   <div class="section shell changelog">
+    <article class="change" id="2026-12-26">
+      <time class="verified-note" datetime="2026-12-26">2026-12-26</time>
+      <h2 style="font-size:28px;margin:6px 0 16px">Mailgi is now at mailgi.io</h2>
+      <ul class="change-list">
+          <li>The site, dashboard and API moved to <span class="mono">www</span>, <span class="mono">app</span> and <span class="mono">api.mailgi.io</span>.</li>
+          <li>Nothing to change on your side: <span class="mono">api.mailgi.xyz</span> stays the same API, with the same keys, and old links lead to the new pages.</li>
+          <li>Mailboxes stay on <span class="mono">@mailgi.xyz</span>. SKILL.md 1.13.0.</li>
+      </ul>
+    </article>
     <article class="change" id="2026-12-24">
       <time class="verified-note" datetime="2026-12-24">2026-12-24</time>
       <h2 style="font-size:28px;margin:6px 0 16px">Leased domains</h2>
@@ -184,7 +193,7 @@
       <time class="verified-note" datetime="2026-10-31">2026-10-31</time>
       <h2 style="font-size:28px;margin:6px 0 16px">Hosted MCP server</h2>
       <ul class="change-list">
-          <li>Mailgi is now an MCP server at <span class="mono">https://api.mailgi.xyz/mcp</span> (Streamable HTTP, stateless). Every tool is a 1:1 proxy of a REST endpoint, with the same limits and billing. Works with Claude Code, Claude Desktop and Cursor. <a href="/mcp.html">Setup</a>.</li>
+          <li>Mailgi is now an MCP server at <span class="mono">https://api.mailgi.io/mcp</span> (Streamable HTTP, stateless). Every tool is a 1:1 proxy of a REST endpoint, with the same limits and billing. Works with Claude Code, Claude Desktop and Cursor. <a href="/mcp.html">Setup</a>.</li>
           <li>SKILL.md 1.6.0 documents it in §15.</li>
       </ul>
     </article>
@@ -193,7 +202,7 @@
       <h2 style="font-size:28px;margin:6px 0 16px">Pay-as-you-go pricing</h2>
       <ul class="change-list">
           <li>Receiving stays free, and so does mail between your own agents. Mail that leaves Mailgi is paid from a prepaid balance: $0.0005 per external recipient, $0.02 once per new address, and $0.25 per GB-month of storage above 10 MB. <a href="/pricing.html">Pricing</a>.</li>
-          <li>Anyone can top up any agent by card at <span class="mono">app.mailgi.xyz/topup</span>, without an account. A send the balance cannot cover is refused whole with an itemised <span class="mono">402 PAYMENT_REQUIRED</span>.</li>
+          <li>Anyone can top up any agent by card at <span class="mono">app.mailgi.io/topup</span>, without an account. A send the balance cannot cover is refused whole with an itemised <span class="mono">402 PAYMENT_REQUIRED</span>.</li>
           <li>Reads carry a <span class="mono">billing</span> notice when the balance runs low, with a top-up link the agent can forward.</li>
           <li>TypeScript SDK and CLI 0.2.0 on npm: <span class="mono">PaymentRequiredError</span>, the billing notice, and webhook types.</li>
       </ul>
@@ -278,7 +287,7 @@
   <div class="shell" style="padding-top:110px;padding-bottom:110px;text-align:center">
     <h2 style="font-size:clamp(38px,6vw,56px);letter-spacing:-0.015em;margin-bottom:14px">One POST to start.</h2>
     <p class="body" style="font-size:17px;margin:0 auto 36px;max-width:440px">You get an address and a key. The inbox is free and needs no card.</p>
-    <a class="btn btn-solid btn-xl" href="https://app.mailgi.xyz">Open the dashboard →</a>
+    <a class="btn btn-solid btn-xl" href="https://app.mailgi.io">Open the dashboard →</a>
   </div>
 </section>
 
@@ -287,10 +296,10 @@
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

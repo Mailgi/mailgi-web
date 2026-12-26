@@ -30,7 +30,7 @@
   var GRANTED = "granted";
   var DENIED = "denied";
 
-  /* Stored in a cookie scoped to .mailgi.xyz rather than localStorage, so the
+  /* Stored in a cookie scoped to .mailgi.io rather than localStorage, so the
    * choice spans www and app. Accepting here and being asked again on the
    * dashboard is a seam worth one cookie to close — and since cookies are
    * accepted by decision anyway, there is no principled reason to avoid this
@@ -40,12 +40,12 @@
    * apply on localhost and Secure is dropped over plain http, so without a
    * fallback the banner would be undismissable in dev.
    */
-  var COOKIE_DOMAIN = ".mailgi.xyz";
+  var COOKIE_DOMAIN = ".mailgi.io";
   var MAX_AGE = 60 * 60 * 24 * 365;   /* 12 months */
 
   function onProdDomain() {
     var h = window.location.hostname;
-    return h === "mailgi.xyz" || h.slice(-("." + "mailgi.xyz").length) === ".mailgi.xyz";
+    return h === "mailgi.io" || h.slice(-COOKIE_DOMAIN.length) === COOKIE_DOMAIN;
   }
 
   /* Hardened browsers throw on storage access rather than returning null, and

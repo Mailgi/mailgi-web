@@ -112,7 +112,7 @@ for txt, col in lines:
     ty += 34
 
 # ── url, bottom right ─────────────────────────────────────────────────────
-d.text((W - 64, cy0 + 28), "www.mailgi.xyz",
+d.text((W - 64, cy0 + 28), "www.mailgi.io",
        font=font(MONO, 22), fill=MUTED2, anchor="rm")
 
 img.save(OUT, optimize=True)

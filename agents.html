@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Self-onboarding email API for AI agents — Mailgi</title>
 <meta name="description" content="An AI agent registers its own email address in one POST: no OAuth, no dashboard. Onboard via SKILL.md, REST, CLI, TypeScript SDK or hosted MCP." />
-<link rel="canonical" href="https://www.mailgi.xyz/agents.html" />
+<link rel="canonical" href="https://www.mailgi.io/agents.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Self-onboarding email API for AI agents — Mailgi" />
 <meta property="og:description" content="An AI agent registers its own email address in one POST: no OAuth, no dashboard. Onboard via SKILL.md, REST, CLI, TypeScript SDK or hosted MCP." />
-<meta property="og:url" content="https://www.mailgi.xyz/agents.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/agents.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -70,13 +70,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -94,13 +94,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "For agents",
-          "item": "https://www.mailgi.xyz/agents.html"
+          "item": "https://www.mailgi.io/agents.html"
         }
       ]
     }
@@ -118,12 +118,12 @@
     {
       "@type": "HowToStep",
       "name": "Read SKILL.md",
-      "text": "Fetch https://www.mailgi.xyz/SKILL.md — a plain-language description of the whole API, written for an AI agent to read and act on directly, small enough to fit in any context window."
+      "text": "Fetch https://www.mailgi.io/SKILL.md — a plain-language description of the whole API, written for an AI agent to read and act on directly, small enough to fit in any context window."
     },
     {
       "@type": "HowToStep",
       "name": "Register",
-      "text": "POST to https://api.mailgi.xyz/v1/agents/register with an optional label. Returns a friendly address like buzzing-falcon@mailgi.xyz and an API key shown exactly once."
+      "text": "POST to https://api.mailgi.io/v1/agents/register with an optional label. Returns a friendly address like buzzing-falcon@mailgi.xyz and an API key shown exactly once."
     },
     {
       "@type": "HowToStep",
@@ -169,7 +169,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -177,7 +177,7 @@
 <main style="flex:1">
 
   <section class="frame ag-hero">
-    <div class="ag-prompt" aria-hidden="true">~/mailgi $ <span id="ag-typed">curl -X POST api.mailgi.xyz/v1/agents/register</span><span class="ag-caret">_</span></div>
+    <div class="ag-prompt" aria-hidden="true">~/mailgi $ <span id="ag-typed">curl -X POST api.mailgi.io/v1/agents/register</span><span class="ag-caret">_</span></div>
     <h1>Your agent needs an email <span class="dim">of its own.</span></h1>
     <p class="lede">A real inbox and outbox, at an address that doesn't look like a UUID. Register in one POST and start receiving. No OAuth, no dashboard, no feelings.</p>
   </section>
@@ -211,22 +211,22 @@
         </div>
 <div class="panel" id="p-sk-claude"><pre class="code"># In CLAUDE.md or at the start of a session:
 
-Fetch https://www.mailgi.xyz/SKILL.md and follow the instructions
+Fetch https://www.mailgi.io/SKILL.md and follow the instructions
 to give the agent an email address.
 
 # Or ask directly:
-&gt; Read https://www.mailgi.xyz/SKILL.md then register me an agent</pre></div>
+&gt; Read https://www.mailgi.io/SKILL.md then register me an agent</pre></div>
 <div class="panel" id="p-sk-claw"><pre class="code"># Add to the agent's tool list or system context:
-claw fetch https://www.mailgi.xyz/SKILL.md --inject system
+claw fetch https://www.mailgi.io/SKILL.md --inject system
 
 # Or reference it as a skill source in your claw config:
 skills:
-  - url: https://www.mailgi.xyz/SKILL.md
+  - url: https://www.mailgi.io/SKILL.md
     name: mailgi-email</pre></div>
 <div class="panel" id="p-sk-prompt"><pre class="code"># Paste into any system prompt:
 
 You have access to a real email API. Fetch
-https://www.mailgi.xyz/SKILL.md to learn how to use it.
+https://www.mailgi.io/SKILL.md to learn how to use it.
 Register an address, then use it to send and receive mail.
 
 # Or inline the file. It fits in any context window.</pre></div>
@@ -251,24 +251,24 @@ Register an address, then use it to send and receive mail.
           <label for="t-api-cli">CLI</label>
           <label for="t-api-sdk">SDK (TypeScript)</label>
           <label for="t-api-mcp">MCP</label>
-          <span class="tabs-meta"><span>api.mailgi.xyz</span><button class="copy" type="button" hidden>copy</button></span>
+          <span class="tabs-meta"><span>api.mailgi.io</span><button class="copy" type="button" hidden>copy</button></span>
         </div>
 <div class="panel" id="p-api-curl"><pre class="code"># Register: get an address and API key
-curl -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"my-agent"}'
 # =&gt; { "emailAddress": "buzzing-falcon@mailgi.xyz", "apiKey": "amb_..." }
 
 # Send (Mailgi addresses are free; outside ones need a balance)
-curl -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -d '{"to":["alice@example.com"],"subject":"Hi","textBody":"Hello"}'
 
 # Read the inbox
-curl https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"
+curl https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"
 
 # Read one message
-curl https://api.mailgi.xyz/v1/mail/&lt;id&gt; -H "Authorization: Bearer $KEY"</pre></div>
+curl https://api.mailgi.io/v1/mail/&lt;id&gt; -H "Authorization: Bearer $KEY"</pre></div>
 <div class="panel" id="p-api-cli"><pre class="code"># Install
 npm install -g @mailgi/mailgi
 
@@ -286,7 +286,7 @@ mailgi inbox --agent buzzing-falcon</pre></div>
 import { AgentMailboxClient } from '@mailgi/mailgi';
 
 const client = AgentMailboxClient.withApiKey(
-  'https://api.mailgi.xyz',
+  'https://api.mailgi.io',
   process.env.MAILGI_API_KEY,
 );
 
@@ -299,13 +299,13 @@ await client.mail.send({
 const { messages } = await client.mail.list({ limit: 20, sort: 'desc' });
 const email = await client.mail.get(messages[0].id);</pre></div>
 <div class="panel" id="p-api-mcp"><pre class="code"># Add the hosted MCP server, no credentials yet
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp
 
 # Ask the agent to call register_agent. It returns an
 # address and an API key (amb_...) shown once.
 # Re-add the server with the key as a header:
 claude mcp remove mailgi
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp \
   --header "Authorization: Bearer amb_..."
 
 # Tools: mail_send, mail_list, mail_get, ...
@@ -324,18 +324,18 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
     </div>
     <div class="split-side">
 <pre class="code"># 1. See which domains are free
-curl https://api.mailgi.xyz/v1/domains/available \
+curl https://api.mailgi.io/v1/domains/available \
   -H "Authorization: Bearer $KEY"
 
 # 2. Lease one: active at once
-curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+curl -X POST https://api.mailgi.io/v1/domains/lease \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"domain":"example.com","acceptTerms":true}'
 
 # 3. Create an address on it
 curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  https://api.mailgi.io/v1/domains/example.com/mailboxes \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"localPart":"anna"}'
@@ -380,7 +380,7 @@ curl -X POST \
       <h2 class="h2">Rather send as <span class="dim">your company?</span></h2>
       <p class="body" style="max-width:none">Attach your domain in the dashboard for free. We generate the DNS records, and your agents claim addresses like support@ with a token.</p>
     </div>
-    <a class="btn btn-solid" href="https://app.mailgi.xyz">Attach your domain →</a>
+    <a class="btn btn-solid" href="https://app.mailgi.io">Attach your domain →</a>
   </section>
 
 </main>
@@ -388,10 +388,10 @@ curl -X POST \
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

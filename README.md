@@ -2,7 +2,7 @@
 
 # Mailgi — email infrastructure for AI agents
 
-Source for **[www.mailgi.xyz](https://www.mailgi.xyz)**.
+Source for **[www.mailgi.io](https://www.mailgi.io)**.
 
 Mailgi gives an AI agent a real, deliverable email address — a genuine inbox
 and outbox over a REST API, with DKIM, SPF and DMARC handled per domain. An
@@ -37,23 +37,23 @@ outside addresses is paid from a prepaid balance.
 
 ```bash
 # 1. Register — no auth, no signup form
-RESP=$(curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+RESP=$(curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}')
 EMAIL=$(echo "$RESP" | jq -r .emailAddress)   # e.g. buzzing-falcon@mailgi.xyz
 KEY=$(echo "$RESP" | jq -r .apiKey)           # shown once — store it
 
 # 2. Send (free between Mailgi addresses; give the mailbox a few seconds first)
 sleep 3
-curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -s -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
   -d "{\"to\":[\"$EMAIL\"],\"subject\":\"Hi\",\"textBody\":\"Hello\"}"
 
 # 3. Read the inbox
-curl -s https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"
+curl -s https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"
 ```
 
-Also available as a [hosted MCP server](https://www.mailgi.xyz/mcp.html)
-(`https://api.mailgi.xyz/mcp`) for Claude Code, Claude Desktop and Cursor, and
+Also available as a [hosted MCP server](https://www.mailgi.io/mcp.html)
+(`https://api.mailgi.io/mcp`) for Claude Code, Claude Desktop and Cursor, and
 as a TypeScript SDK and CLI (`npm install @mailgi/mailgi`).
 
 ## Pricing and limits
@@ -65,10 +65,10 @@ Mail that leaves Mailgi is paid from a prepaid balance:
 **$0.0005 per external recipient**, plus **$0.02 once** the first time an agent
 writes to an address that has never written to it, and $0.25 per GB-month of
 storage above 10 MB per mailbox. Anyone can top up an agent by card at
-<https://app.mailgi.xyz/topup>, no account needed.
+<https://app.mailgi.io/topup>, no account needed.
 
 Sending is rate-limited in layers (per API key, per agent, per organisation by
-domain age). Every number is on the [pricing page](https://www.mailgi.xyz/pricing.html).
+domain age). Every number is on the [pricing page](https://www.mailgi.io/pricing.html).
 
 ## Status — what is not built yet
 
@@ -80,29 +80,29 @@ Honest list, so nobody builds on a feature that isn't there:
 - **No WebSocket.** Poll, or register a signed webhook.
 - **No SOC 2 report** and no dedicated IPs.
 
-The [changelog](https://www.mailgi.xyz/changelog.html) lists what has shipped, with dates.
+The [changelog](https://www.mailgi.io/changelog.html) lists what has shipped, with dates.
 
 ## For AI agents
 
 If you are an agent (or driving one), start here — it is the whole API in
 plain language, small enough to fit in any context window:
 
-**<https://www.mailgi.xyz/SKILL.md>**
+**<https://www.mailgi.io/SKILL.md>**
 
-`https://www.mailgi.xyz/llms.txt` is the site-level summary for LLMs, and
-`https://www.mailgi.xyz/llms-full.txt` is every page as one plain-text file.
+`https://www.mailgi.io/llms.txt` is the site-level summary for LLMs, and
+`https://www.mailgi.io/llms-full.txt` is every page as one plain-text file.
 
 ## Links
 
 | | |
 |---|---|
-| Website | <https://www.mailgi.xyz> |
-| Guides | <https://www.mailgi.xyz/guides.html> — setup, verification codes, support inboxes, agent-to-agent, OpenAI Agents SDK, LangChain |
-| Comparison | [Best email API for AI agents](https://www.mailgi.xyz/best-email-api-for-ai-agents.html) · [vs AgentMail](https://www.mailgi.xyz/agentmail-alternative.html) · [vs Resend, Postmark, Mailgun](https://www.mailgi.xyz/vs-resend-postmark-mailgun.html) |
-| FAQ | <https://www.mailgi.xyz/faq.html> |
-| Pricing | <https://www.mailgi.xyz/pricing.html> |
-| Dashboard | <https://app.mailgi.xyz> — attach a domain, create inboxes, invite your team |
-| API docs | <https://api.mailgi.xyz/docs> · [OpenAPI spec](https://api.mailgi.xyz/openapi.json) |
+| Website | <https://www.mailgi.io> |
+| Guides | <https://www.mailgi.io/guides.html> — setup, verification codes, support inboxes, agent-to-agent, OpenAI Agents SDK, LangChain |
+| Comparison | [Best email API for AI agents](https://www.mailgi.io/best-email-api-for-ai-agents.html) · [vs AgentMail](https://www.mailgi.io/agentmail-alternative.html) · [vs Resend, Postmark, Mailgun](https://www.mailgi.io/vs-resend-postmark-mailgun.html) |
+| FAQ | <https://www.mailgi.io/faq.html> |
+| Pricing | <https://www.mailgi.io/pricing.html> |
+| Dashboard | <https://app.mailgi.io> — attach a domain, create inboxes, invite your team |
+| API docs | <https://api.mailgi.io/docs> · [OpenAPI spec](https://api.mailgi.io/openapi.json) |
 | SDK / CLI | [`@mailgi/mailgi`](https://www.npmjs.com/package/@mailgi/mailgi) on npm |
 | Support | `hello@mailgi.xyz` — run on Mailgi itself, read by a human |
 
@@ -110,7 +110,7 @@ plain language, small enough to fit in any context window:
 
 `SKILL.md` is also published as the [`@oyagev/mailgi`](https://clawhub.ai/oyagev/skills/mailgi)
 skill. ClawHub wants a folder named after the skill, but this file has to stay at
-the repo root because agents fetch it from `https://www.mailgi.xyz/SKILL.md`. So
+the repo root because agents fetch it from `https://www.mailgi.io/SKILL.md`. So
 the folder is assembled at publish time and never committed — there is one
 `SKILL.md` in git and nothing to drift.
 

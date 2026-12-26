@@ -15,7 +15,7 @@
   if (!el) return;
   var label = el.querySelector(".status-text");
 
-  fetch("https://api.mailgi.xyz/health/ready", { mode: "cors", cache: "no-store" })
+  fetch("https://api.mailgi.io/health/ready", { mode: "cors", cache: "no-store" })
     .then(function (res) {
       return res.ok ? res.json() : null;
     })

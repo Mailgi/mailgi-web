@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://www.mailgi.xyz"
+SITE = "https://www.mailgi.io"
 SKIP = {"404.html", "privacy.html"}
 BLOCK = {"h1": "# ", "h2": "\n## ", "h3": "\n### "}
 
@@ -57,7 +57,7 @@ def render():
     order = [l[len(SITE) + 1:] or "index.html" for l in re.findall(r"<loc>(.*?)</loc>", sitemap)]
     parts = [
         "# Mailgi — full site text\n",
-        "> Email infrastructure for AI agents. Every page of www.mailgi.xyz as plain text, generated from the HTML.",
+        "> Email infrastructure for AI agents. Every page of www.mailgi.io as plain text, generated from the HTML.",
         f"> Index: {SITE}/llms.txt · API reference for agents: {SITE}/SKILL.md\n",
     ]
     for name in order:

@@ -83,7 +83,7 @@
     var link = event.target && event.target.closest && event.target.closest("a[href]");
     if (!link) return;
     var href = link.getAttribute("href") || "";
-    if (href.indexOf("app.mailgi.xyz") !== -1) {
+    if (href.indexOf("app.mailgi.io") !== -1) {
       posthog.capture("clicked_dashboard", { source_page: window.location.pathname });
     } else if (href.indexOf("SKILL.md") !== -1) {
       posthog.capture("clicked_skill_md", { source_page: window.location.pathname });

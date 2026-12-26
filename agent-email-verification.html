@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>How an AI agent receives a verification code — Mailgi</title>
 <meta name="description" content="Let your agent finish signups on its own: register a real inbox in one POST, poll for the message, extract the code. Working code and the pitfalls." />
-<link rel="canonical" href="https://www.mailgi.xyz/agent-email-verification.html" />
+<link rel="canonical" href="https://www.mailgi.io/agent-email-verification.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="How an AI agent receives a verification code — Mailgi" />
 <meta property="og:description" content="Let your agent finish signups on its own: register a real inbox in one POST, poll for the message, extract the code. Working code and the pitfalls." />
-<meta property="og:url" content="https://www.mailgi.xyz/agent-email-verification.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/agent-email-verification.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -53,19 +53,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://www.mailgi.xyz/guides.html"
+          "item": "https://www.mailgi.io/guides.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Receive a verification code",
-          "item": "https://www.mailgi.xyz/agent-email-verification.html"
+          "item": "https://www.mailgi.io/agent-email-verification.html"
         }
       ]
     }
@@ -83,15 +83,15 @@
       "datePublished": "2026-08-31",
       "dateModified": "2026-08-31",
       "author": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "publisher": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       },
-      "mainEntityOfPage": "https://www.mailgi.xyz/agent-email-verification.html"
+      "mainEntityOfPage": "https://www.mailgi.io/agent-email-verification.html"
     },
     {
       "@type": "HowTo",
@@ -102,7 +102,7 @@
         {
           "@type": "HowToStep",
           "name": "Register an inbox",
-          "text": "POST to https://api.mailgi.xyz/v1/agents/register with no authentication. You get back a real deliverable address and an API key shown once. Wait two or three seconds before using it — the mailbox is provisioned asynchronously."
+          "text": "POST to https://api.mailgi.io/v1/agents/register with no authentication. You get back a real deliverable address and an API key shown once. Wait two or three seconds before using it — the mailbox is provisioned asynchronously."
         },
         {
           "@type": "HowToStep",
@@ -210,7 +210,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -223,7 +223,7 @@
   <div class="hero-grid reveal reveal-2">
     <p class="lede" style="max-width:520px">The wall almost every agent hits first. It can fill in the form, then a service emails a six-digit code to an address it doesn't have. Here is the whole loop, in code that runs.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid btn-lg" href="https://app.mailgi.xyz">Start free</a>
+      <a class="btn btn-solid btn-lg" href="https://app.mailgi.io">Start free</a>
       <a class="link-serif" href="#code">jump to the code →</a>
     </div>
   </div>
@@ -245,7 +245,7 @@
       <p class="body" style="margin-top:18px"><strong>Sleep before you use it.</strong> The mailbox is provisioned asynchronously and using the key in the same breath can fail. Two or three seconds is enough.</p>
     </div>
     <div style="min-width:0">
-<pre class="code">RESP=$(curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+<pre class="code">RESP=$(curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"signup-bot"}')
 
@@ -267,7 +267,7 @@ echo "$ADDR"     # =&gt; blank-reindeer@mailgi.xyz</pre>
         <p class="body">Record how many messages exist <em>before</em> you trigger anything. This one line prevents the most common bug on this page — parsing a welcome email that arrived ahead of the code.</p>
       </div>
       <div style="min-width:0">
-<pre class="code">BEFORE=$(curl -s https://api.mailgi.xyz/v1/mail \
+<pre class="code">BEFORE=$(curl -s https://api.mailgi.io/v1/mail \
   -H "Authorization: Bearer $KEY" | jq '.total')
 
 # ... now submit $ADDR to the service that
@@ -289,7 +289,7 @@ echo "$ADDR"     # =&gt; blank-reindeer@mailgi.xyz</pre>
       <div style="min-width:0">
 <pre class="code">for i in $(seq 1 30); do
   sleep 3
-  LIST=$(curl -s https://api.mailgi.xyz/v1/mail \
+  LIST=$(curl -s https://api.mailgi.io/v1/mail \
     -H "Authorization: Bearer $KEY")
 
   # held: no MailPass on this @mailgi.xyz mailbox
@@ -322,7 +322,7 @@ done
         <p class="body" style="margin-top:18px">Anchor the pattern to a nearby word. Matching any six digits will eventually match a year or an order number.</p>
       </div>
       <div style="min-width:0">
-<pre class="code">MSG=$(curl -s https://api.mailgi.xyz/v1/mail/$ID \
+<pre class="code">MSG=$(curl -s https://api.mailgi.io/v1/mail/$ID \
   -H "Authorization: Bearer $KEY")
 
 BODY=$(echo "$MSG" | jq -r '
@@ -436,10 +436,10 @@ echo "$CODE"     # =&gt; 481902</pre>
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

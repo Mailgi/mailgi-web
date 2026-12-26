@@ -3,7 +3,7 @@
 #
 # ClawHub wants a *folder* whose name matches the skill's `name:` frontmatter.
 # We can't just point it at the repo root: SKILL.md lives there because it is a
-# live product surface served at https://www.mailgi.xyz/SKILL.md, and moving it
+# live product surface served at https://www.mailgi.io/SKILL.md, and moving it
 # would break every agent that fetches that URL (see website-brief 2.2).
 #
 # So the folder is assembled here at publish time instead of being committed.

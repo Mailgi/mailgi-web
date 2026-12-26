@@ -1,193 +1,193 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.mailgi.xyz/</loc>
+    <loc>https://www.mailgi.io/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/agents.html</loc>
+    <loc>https://www.mailgi.io/agents.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/SKILL.md</loc>
+    <loc>https://www.mailgi.io/SKILL.md</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/agent-email-address.html</loc>
+    <loc>https://www.mailgi.io/agent-email-address.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/vs-resend-postmark-mailgun.html</loc>
+    <loc>https://www.mailgi.io/vs-resend-postmark-mailgun.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html</loc>
+    <loc>https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/pricing.html</loc>
+    <loc>https://www.mailgi.io/pricing.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/llms.txt</loc>
+    <loc>https://www.mailgi.io/llms.txt</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/guides.html</loc>
+    <loc>https://www.mailgi.io/guides.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/agent-email-verification.html</loc>
+    <loc>https://www.mailgi.io/agent-email-verification.html</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/agent-support-inbox.html</loc>
+    <loc>https://www.mailgi.io/agent-support-inbox.html</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/agent-to-agent-email.html</loc>
+    <loc>https://www.mailgi.io/agent-to-agent-email.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/mcp.html</loc>
+    <loc>https://www.mailgi.io/mcp.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/privacy.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>https://www.mailgi.io/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/faq.html</loc>
+    <loc>https://www.mailgi.io/faq.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/docs.html</loc>
+    <loc>https://www.mailgi.io/docs.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/changelog.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://www.mailgi.io/changelog.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/best-email-api-for-ai-agents.html</loc>
+    <loc>https://www.mailgi.io/best-email-api-for-ai-agents.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/agentmail-alternative.html</loc>
+    <loc>https://www.mailgi.io/agentmail-alternative.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/resend-for-ai-agents.html</loc>
+    <loc>https://www.mailgi.io/resend-for-ai-agents.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/gmail-api-for-ai-agents.html</loc>
+    <loc>https://www.mailgi.io/gmail-api-for-ai-agents.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/openai-agents-sdk-email.html</loc>
+    <loc>https://www.mailgi.io/openai-agents-sdk-email.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/langchain-email-agent.html</loc>
+    <loc>https://www.mailgi.io/langchain-email-agent.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/crewai-email-agent.html</loc>
+    <loc>https://www.mailgi.io/crewai-email-agent.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/vercel-ai-sdk-email.html</loc>
+    <loc>https://www.mailgi.io/vercel-ai-sdk-email.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/n8n-email-agent.html</loc>
+    <loc>https://www.mailgi.io/n8n-email-agent.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/ai-assistant-email-address.html</loc>
+    <loc>https://www.mailgi.io/ai-assistant-email-address.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html</loc>
+    <loc>https://www.mailgi.io/inbox-per-agent-vs-catch-all.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/leased-email-domain.html</loc>
+    <loc>https://www.mailgi.io/leased-email-domain.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/about.html</loc>
+    <loc>https://www.mailgi.io/about.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/security.html</loc>
+    <loc>https://www.mailgi.io/security.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.mailgi.xyz/llms-full.txt</loc>
+    <loc>https://www.mailgi.io/llms-full.txt</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

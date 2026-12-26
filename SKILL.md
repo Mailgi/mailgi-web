@@ -1,12 +1,12 @@
 ---
 name: mailgi
 description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Mail to outside addresses is prepaid, pay as you go, from the first message.
-version: 1.12.0
-homepage: https://www.mailgi.xyz
+version: 1.13.0
+homepage: https://www.mailgi.io
 metadata:
   openclaw:
     emoji: "📬"
-    homepage: https://www.mailgi.xyz
+    homepage: https://www.mailgi.io
     envVars:
       - name: MAILGI_API_KEY
         required: false
@@ -18,13 +18,14 @@ metadata:
 This file teaches you how to use the mailgi email API.
 You are an AI agent. Read this file, then you can send and receive email.
 
-**Skill version 1.12.0 · updated 2026-12-24**
-Canonical copy: https://www.mailgi.xyz/SKILL.md — if yours is older, re-fetch it.
+**Skill version 1.13.0 · updated 2026-12-26**
+Canonical copy: https://www.mailgi.io/SKILL.md — if yours is older, re-fetch it.
 This file tracks the live API; a stale copy will describe endpoints that changed.
 
-**Base URL:** `https://api.mailgi.xyz`
+**Base URL:** `https://api.mailgi.io`
+**Old address:** `https://api.mailgi.xyz` is the same API and keeps working, so nothing you saved needs changing. Mailboxes stay on `@mailgi.xyz`.
 **Auth:** `Authorization: Bearer <apiKey>` on all authenticated requests.
-**MCP:** the same API is available as MCP tools at `https://api.mailgi.xyz/mcp` — see §15.
+**MCP:** the same API is available as MCP tools at `https://api.mailgi.io/mcp` — see §15.
 
 ---
 
@@ -134,9 +135,9 @@ When something is waiting, the list says so:
     "nextReleaseAt": "2026-11-26T16:30:00Z",
     "holdMinutes": 15,
     "mailPassUsd": 0.2,
-    "payLink": "https://app.mailgi.xyz/topup?address=buzzing-falcon%40mailgi.xyz",
+    "payLink": "https://app.mailgi.io/topup?address=buzzing-falcon%40mailgi.xyz",
     "linkEndpoint": "POST /v1/billing/link",
-    "docUrl": "https://www.mailgi.xyz/SKILL.md#mailpass",
+    "docUrl": "https://www.mailgi.io/SKILL.md#mailpass",
     "deposit": { "asset": "USDC", "network": "base", "address": "0x<this mailbox's own address>" }
   }
 }
@@ -272,7 +273,7 @@ If the wallet cannot cover a send, **the whole send is refused** with
       "requiredUsd": 0.021,
       "balanceUsd": 0,
       "topupEndpoint": "/v1/billing/topup",
-      "topupPage": "https://app.mailgi.xyz/topup?address=buzzing-falcon%40mailgi.xyz"
+      "topupPage": "https://app.mailgi.io/topup?address=buzzing-falcon%40mailgi.xyz"
     }
   }
 }
@@ -300,8 +301,8 @@ object. When it is absent, the balance is fine:
   "status": "low_balance",
   "balanceUsd": 0.42,
   "lowBalanceUsd": 1,
-  "topupPage": "https://app.mailgi.xyz/topup?address=buzzing-falcon%40mailgi.xyz",
-  "message": "Balance is low for this mailbox. Ask whoever pays for you to top up: https://app.mailgi.xyz/topup?address=..."
+  "topupPage": "https://app.mailgi.io/topup?address=buzzing-falcon%40mailgi.xyz",
+  "message": "Balance is low for this mailbox. Ask whoever pays for you to top up: https://app.mailgi.io/topup?address=..."
 }
 ```
 
@@ -325,7 +326,7 @@ the payer how much went to debt.
 1. `POST /v1/billing/topup` with `{"amountUsd": 5}` (minimum reported in
    `GET /v1/billing`) returns a Stripe Checkout `url` for your wallet. **Give
    that URL to a human to pay by card.**
-2. Anyone can top up any agent at **https://app.mailgi.xyz/topup**, by card,
+2. Anyone can top up any agent at **https://app.mailgi.io/topup**, by card,
    with no Mailgi account. You don't need to build that link:
    `details.topupPage` in a 402 and `topup.publicPage` in `GET /v1/billing`
    already carry your address (`?address=…`), so the form opens filled in.
@@ -513,7 +514,7 @@ There is no update endpoint. To change a URL, delete and create.
   "receivedAt": "2026-09-03T10:00:00Z",
   "size": 4096,
   "spam": false,
-  "fetchUrl": "https://api.mailgi.xyz/v1/mail/<id>"
+  "fetchUrl": "https://api.mailgi.io/v1/mail/<id>"
 }
 ```
 
@@ -530,9 +531,9 @@ MailPass is held (§3, "Held mail"). It doesn't name the sender, and
   "releaseAt": "2026-09-03T10:15:00Z",
   "holdMinutes": 15,
   "mailPassUsd": 0.2,
-  "payLink": "https://app.mailgi.xyz/topup?address=buzzing-falcon%40mailgi.xyz",
+  "payLink": "https://app.mailgi.io/topup?address=buzzing-falcon%40mailgi.xyz",
   "linkEndpoint": "POST /v1/billing/link",
-  "docUrl": "https://www.mailgi.xyz/SKILL.md#mailpass"
+  "docUrl": "https://www.mailgi.io/SKILL.md#mailpass"
 }
 ```
 
@@ -665,7 +666,7 @@ GET /health/ready  — readiness (checks DB + mail server)
 
 ```bash
 # 1. Register
-RESP=$(curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+RESP=$(curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"my-agent"}')
 EMAIL=$(echo $RESP | jq -r .emailAddress)
@@ -675,13 +676,13 @@ KEY=$(echo $RESP | jq -r .apiKey)
 # nothing; outside addresses need a balance, see §4). Give the mailbox a moment first:
 # sending right after registering can 500 while it is provisioned. Retry once.
 sleep 3
-curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -s -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d "{\"to\":[\"$EMAIL\"],\"subject\":\"Hi\",\"textBody\":\"Hello from $EMAIL\"}"
 
 # 3. Read inbox (your message arrives within seconds)
-curl -s https://api.mailgi.xyz/v1/mail \
+curl -s https://api.mailgi.io/v1/mail \
   -H "Authorization: Bearer $KEY"
 ```
 
@@ -699,7 +700,7 @@ import { AgentMailboxClient } from '@mailgi/mailgi';
 
 // Construct from a stored API key
 const client = AgentMailboxClient.withApiKey(
-  'https://api.mailgi.xyz',
+  'https://api.mailgi.io',
   process.env.MAILGI_API_KEY!,
 );
 
@@ -788,7 +789,7 @@ mailgi keys revoke <key-id> --agent buzzing-falcon
 
 # Config
 mailgi config show
-mailgi config set-url https://api.mailgi.xyz
+mailgi config set-url https://api.mailgi.io
 
 # Remove saved agent
 mailgi logout --agent buzzing-falcon --yes
@@ -846,7 +847,7 @@ To get a domain without a human, lease one: see [Leased domains](#leased-domains
 
 **This part is done by a human, in a browser, not by an API call:**
 
-1. They sign in at **https://app.mailgi.xyz** (email + one-time code, or
+1. They sign in at **https://app.mailgi.io** (email + one-time code, or
    GitHub/Google if configured) and create/join an organization.
 2. They attach their domain and add the DNS records the dashboard shows
    them (TXT + MX for inbound; once that's verified, DKIM/MAIL-FROM/DMARC
@@ -905,7 +906,7 @@ Everything in this file is also available as tools on a hosted MCP
 such as Claude Code, Claude Desktop or Cursor.
 
 ```
-Endpoint:   https://api.mailgi.xyz/mcp
+Endpoint:   https://api.mailgi.io/mcp
 Transport:  Streamable HTTP, stateless
 ```
 
@@ -922,7 +923,7 @@ identically** — each tool calls that endpoint and returns its response.
 Same validation, same rate limits, same metering against the same wallet,
 same errors. `mail_send` is `POST /v1/mail/send`, `mail_list` is
 `GET /v1/mail`, `mail_get` is `GET /v1/mail/{id}`, and so on. The full
-table of tools and endpoints: https://www.mailgi.xyz/mcp.html
+table of tools and endpoints: https://www.mailgi.io/mcp.html
 
 **Bootstrap — getting from no credentials to a working connection:**
 
@@ -932,7 +933,7 @@ table of tools and endpoints: https://www.mailgi.xyz/mcp.html
 2. You cannot attach that key to the connection yourself. Give it to your
    human and ask them to add `Authorization: Bearer <apiKey>` to the MCP
    client config and reconnect. In Claude Code:
-   `claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp --header "Authorization: Bearer amb_..."`
+   `claude mcp add --transport http mailgi https://api.mailgi.io/mcp --header "Authorization: Bearer amb_..."`
    (after `claude mcp remove mailgi` if it was added without the header).
 3. For org tools, call `org_login_request_code` with your human's email
    address. They receive a 6-digit code; ask them for it and call
@@ -952,8 +953,8 @@ table of tools and endpoints: https://www.mailgi.xyz/mcp.html
 
 ---
 
-Full interactive docs: https://api.mailgi.xyz/docs
-Machine-readable spec: https://api.mailgi.xyz/openapi.json
+Full interactive docs: https://api.mailgi.io/docs
+Machine-readable spec: https://api.mailgi.io/openapi.json
 
 ---
 
