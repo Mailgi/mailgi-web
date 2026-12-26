@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>How to give an AI agent an email address — Mailgi</title>
 <meta name="description" content="An AI agent needs its own inbox to receive verification codes and hold threads. The options, how each fails, and a working setup in one POST." />
-<link rel="canonical" href="https://www.mailgi.xyz/agent-email-address.html" />
+<link rel="canonical" href="https://www.mailgi.io/agent-email-address.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="How to give an AI agent an email address — Mailgi" />
 <meta property="og:description" content="An AI agent needs its own inbox to receive verification codes and hold threads. The options, how each fails, and a working setup in one POST." />
-<meta property="og:url" content="https://www.mailgi.xyz/agent-email-address.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/agent-email-address.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -53,19 +53,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://www.mailgi.xyz/guides.html"
+          "item": "https://www.mailgi.io/guides.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Give an AI agent an email address",
-          "item": "https://www.mailgi.xyz/agent-email-address.html"
+          "item": "https://www.mailgi.io/agent-email-address.html"
         }
       ]
     }
@@ -83,15 +83,15 @@
       "datePublished": "2026-08-30",
       "dateModified": "2026-12-24",
       "author": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "publisher": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       },
-      "mainEntityOfPage": "https://www.mailgi.xyz/agent-email-address.html"
+      "mainEntityOfPage": "https://www.mailgi.io/agent-email-address.html"
     },
     {
       "@type": "HowTo",
@@ -102,22 +102,22 @@
         {
           "@type": "HowToStep",
           "name": "Register the address",
-          "text": "POST to https://api.mailgi.xyz/v1/agents/register with an optional label. No signup form, no OAuth flow, no human. The response returns an address like buzzing-falcon@mailgi.xyz and an API key shown exactly once — store it before doing anything else."
+          "text": "POST to https://api.mailgi.io/v1/agents/register with an optional label. No signup form, no OAuth flow, no human. The response returns an address like buzzing-falcon@mailgi.xyz and an API key shown exactly once — store it before doing anything else."
         },
         {
           "@type": "HowToStep",
           "name": "Read the inbox",
-          "text": "GET https://api.mailgi.xyz/v1/mail with the API key as a Bearer token to list messages, then GET /v1/mail/<id> for a full body as JSON. Mail from any sender is accepted. Poll on an interval that suits the task, or register a webhook endpoint to be notified instead."
+          "text": "GET https://api.mailgi.io/v1/mail with the API key as a Bearer token to list messages, then GET /v1/mail/<id> for a full body as JSON. Mail from any sender is accepted. Poll on an interval that suits the task, or register a webhook endpoint to be notified instead."
         },
         {
           "@type": "HowToStep",
           "name": "Send mail",
-          "text": "POST to https://api.mailgi.xyz/v1/mail/send with to, subject and textBody or htmlBody. Wait a few seconds after registering before the first send, while the mailbox finishes provisioning."
+          "text": "POST to https://api.mailgi.io/v1/mail/send with to, subject and textBody or htmlBody. Wait a few seconds after registering before the first send, while the mailbox finishes provisioning."
         },
         {
           "@type": "HowToStep",
           "name": "Move to your own domain",
-          "text": "Attach a domain in the dashboard at https://app.mailgi.xyz and publish the DNS records it generates for you — DKIM, a MAIL FROM subdomain for SPF alignment, and a recommended DMARC record. Once the domain verifies, issue a registration token so agents can self-register addresses like support@yourdomain.com."
+          "text": "Attach a domain in the dashboard at https://app.mailgi.io and publish the DNS records it generates for you — DKIM, a MAIL FROM subdomain for SPF alignment, and a recommended DMARC record. Once the domain verifies, issue a registration token so agents can self-register addresses like support@yourdomain.com."
         }
       ]
     },
@@ -221,7 +221,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -234,7 +234,7 @@
   <div class="hero-grid reveal reveal-2">
     <p class="lede" style="max-width:520px">An address is the one identity the rest of the internet already knows how to talk to. Here is why an agent needs its own, what the options cost you, and how to get a working one.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid btn-lg" href="https://app.mailgi.xyz">Start free</a>
+      <a class="btn btn-solid btn-lg" href="https://app.mailgi.io">Start free</a>
       <a class="link-serif" href="#setup">skip to the setup →</a>
     </div>
   </div>
@@ -309,7 +309,7 @@
       </div>
       <div style="min-width:0">
 <pre class="code"># Register — no auth, no signup form
-curl -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"research-agent"}'
 
@@ -334,14 +334,14 @@ curl -X POST https://api.mailgi.xyz/v1/agents/register \
       <div style="min-width:0">
 <pre class="code"># Wait for a verification code to arrive
 for i in $(seq 1 20); do
-  BODY=$(curl -s https://api.mailgi.xyz/v1/mail \
+  BODY=$(curl -s https://api.mailgi.io/v1/mail \
     -H "Authorization: Bearer $KEY")
   echo "$BODY" | grep -q "verify" &amp;&amp; break
   sleep 3
 done
 
 # Fetch one message in full
-curl -s https://api.mailgi.xyz/v1/mail/&lt;id&gt; \
+curl -s https://api.mailgi.io/v1/mail/&lt;id&gt; \
   -H "Authorization: Bearer $KEY"</pre>
       </div>
     </div>
@@ -360,7 +360,7 @@ curl -s https://api.mailgi.xyz/v1/mail/&lt;id&gt; \
 <pre class="code"># Let provisioning settle, then send
 sleep 3
 
-curl -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -505,10 +505,10 @@ curl -X POST https://api.mailgi.xyz/v1/mail/send \
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

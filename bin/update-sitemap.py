@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://www.mailgi.xyz"
+SITE = "https://www.mailgi.io"
 
 
 def lastmod(name):

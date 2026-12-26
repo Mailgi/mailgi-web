@@ -19,7 +19,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://www.mailgi.xyz"
+SITE = "https://www.mailgi.io"
 SKIP = {"404.html"}            # served on errors, never indexed
 NOT_IN_LLMS = set()            # pages deliberately left out of llms.txt
 TITLE_MAX, DESC_MAX = 60, 160

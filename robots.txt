@@ -56,8 +56,8 @@ User-agent: MistralAI-User
 Allow: /
 
 # Site summary written for LLMs, alongside the sitemap.
-# https://www.mailgi.xyz/llms.txt
+# https://www.mailgi.io/llms.txt
 # Every page as one plain-text file:
-# https://www.mailgi.xyz/llms-full.txt
+# https://www.mailgi.io/llms-full.txt
 
-Sitemap: https://www.mailgi.xyz/sitemap.xml
+Sitemap: https://www.mailgi.io/sitemap.xml

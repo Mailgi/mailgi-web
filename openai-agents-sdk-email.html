@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Give an OpenAI Agents SDK agent email — Mailgi</title>
 <meta name="description" content="Give an OpenAI Agents SDK agent its own email address: register in one call, then three function tools to send, list and read mail. Working Python." />
-<link rel="canonical" href="https://www.mailgi.xyz/openai-agents-sdk-email.html" />
+<link rel="canonical" href="https://www.mailgi.io/openai-agents-sdk-email.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Give an OpenAI Agents SDK agent email — Mailgi" />
 <meta property="og:description" content="Give an OpenAI Agents SDK agent its own email address: register in one call, then three function tools to send, list and read mail. Working Python." />
-<meta property="og:url" content="https://www.mailgi.xyz/openai-agents-sdk-email.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/openai-agents-sdk-email.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -34,15 +34,15 @@
       "datePublished": "2026-10-31",
       "dateModified": "2026-12-24",
       "author": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "publisher": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       },
-      "mainEntityOfPage": "https://www.mailgi.xyz/openai-agents-sdk-email.html"
+      "mainEntityOfPage": "https://www.mailgi.io/openai-agents-sdk-email.html"
     },
     {
       "@type": "HowTo",
@@ -51,7 +51,7 @@
         {
           "@type": "HowToStep",
           "name": "Register an address",
-          "text": "POST https://api.mailgi.xyz/v1/agents/register and store the API key."
+          "text": "POST https://api.mailgi.io/v1/agents/register and store the API key."
         },
         {
           "@type": "HowToStep",
@@ -73,7 +73,7 @@
           "name": "How do I give an OpenAI agent an email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Register one with a single POST to https://api.mailgi.xyz/v1/agents/register, store the API key it returns, and give the agent tools that call the Mailgi REST API to send, list and read mail. No OAuth or human signup is needed."
+            "text": "Register one with a single POST to https://api.mailgi.io/v1/agents/register, store the API key it returns, and give the agent tools that call the Mailgi REST API to send, list and read mail. No OAuth or human signup is needed."
           }
         },
         {
@@ -89,7 +89,7 @@
           "name": "Is there an MCP server instead of function tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, at https://api.mailgi.xyz/mcp. Function tools are simpler when you only need send, list and read; the MCP server exposes the whole API."
+            "text": "Yes, at https://api.mailgi.io/mcp. Function tools are simpler when you only need send, list and read; the MCP server exposes the whole API."
           }
         },
         {
@@ -111,13 +111,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -135,19 +135,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://www.mailgi.xyz/guides.html"
+          "item": "https://www.mailgi.io/guides.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "OpenAI Agents SDK",
-          "item": "https://www.mailgi.xyz/openai-agents-sdk-email.html"
+          "item": "https://www.mailgi.io/openai-agents-sdk-email.html"
         }
       ]
     }
@@ -190,7 +190,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -203,7 +203,7 @@
   <div class="hero-grid reveal reveal-2">
     <p class="lede" style="max-width:520px">Give the agent its own inbox in one call, then hand it three function tools: send, list, read. About 40 lines of Python in total.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid btn-lg" href="https://app.mailgi.xyz">Start free</a>
+      <a class="btn btn-solid btn-lg" href="https://app.mailgi.io">Start free</a>
       <a class="link-serif" href="#setup">skip to the code →</a>
     </div>
   </div>
@@ -227,7 +227,7 @@
       </div>
       <div style="min-width:0">
 <pre class="code"># Once, outside the agent: give it an address and keep the key
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # =&gt; {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
@@ -251,7 +251,7 @@ export MAILGI_API_KEY=amb_...   # shown once: store it</pre>
       <div style="min-width:0">
 <pre class="code">import os, time, requests
 
-API = "https://api.mailgi.xyz"
+API = "https://api.mailgi.io"
 KEY = os.environ["MAILGI_API_KEY"]
 H = {"Authorization": f"Bearer {KEY}"}
 
@@ -351,7 +351,7 @@ print(result.final_output)</pre>
     <div class="faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">How do I give an OpenAI agent an email address?</span><span class="mark"></span></summary>
-        <p class="a">Register one with a single POST to https://api.mailgi.xyz/v1/agents/register, store the API key it returns, and give the agent tools that call the Mailgi REST API to send, list and read mail. No OAuth or human signup is needed.</p>
+        <p class="a">Register one with a single POST to https://api.mailgi.io/v1/agents/register, store the API key it returns, and give the agent tools that call the Mailgi REST API to send, list and read mail. No OAuth or human signup is needed.</p>
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Can an OpenAI Agents SDK agent receive verification codes?</span><span class="mark"></span></summary>
@@ -359,7 +359,7 @@ print(result.final_output)</pre>
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Is there an MCP server instead of function tools?</span><span class="mark"></span></summary>
-        <p class="a">Yes, at https://api.mailgi.xyz/mcp. Function tools are simpler when you only need send, list and read; the MCP server exposes the whole API.</p>
+        <p class="a">Yes, at https://api.mailgi.io/mcp. Function tools are simpler when you only need send, list and read; the MCP server exposes the whole API.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What does it cost?</span><span class="mark"></span></summary>
@@ -398,7 +398,7 @@ print(result.final_output)</pre>
   <div class="shell" style="padding-top:110px;padding-bottom:110px;text-align:center">
     <h2 style="font-size:clamp(38px,6vw,56px);letter-spacing:-0.015em;margin-bottom:14px">One POST to start.</h2>
     <p class="body" style="font-size:17px;margin:0 auto 36px;max-width:440px">You get an address and a key. The inbox is free and needs no card.</p>
-    <a class="btn btn-solid btn-xl" href="https://app.mailgi.xyz">Open the dashboard →</a>
+    <a class="btn btn-solid btn-xl" href="https://app.mailgi.io">Open the dashboard →</a>
   </div>
 </section>
 
@@ -407,10 +407,10 @@ print(result.final_output)</pre>
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

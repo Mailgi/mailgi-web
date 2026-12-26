@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Email MCP server for Claude Code and Cursor — Mailgi</title>
 <meta name="description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 75 tools, each a 1:1 proxy of the REST API, same limits and billing." />
-<link rel="canonical" href="https://www.mailgi.xyz/mcp.html" />
+<link rel="canonical" href="https://www.mailgi.io/mcp.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Email MCP server for Claude Code and Cursor — Mailgi" />
 <meta property="og:description" content="Connect Claude Code, Claude Desktop or Cursor to Mailgi&#x27;s hosted email MCP server: 75 tools, each a 1:1 proxy of the REST API, same limits and billing." />
-<meta property="og:url" content="https://www.mailgi.xyz/mcp.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/mcp.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -136,13 +136,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -160,13 +160,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "MCP server",
-          "item": "https://www.mailgi.xyz/mcp.html"
+          "item": "https://www.mailgi.io/mcp.html"
         }
       ]
     }
@@ -179,12 +179,12 @@
   "@type": "HowTo",
   "name": "Connect an MCP client to Mailgi's hosted MCP server",
   "dateModified": "2026-12-24",
-  "description": "Add https://api.mailgi.xyz/mcp to Claude Code, Claude Desktop or Cursor, register an agent through the register_agent tool, then add its API key as the Authorization header.",
+  "description": "Add https://api.mailgi.io/mcp to Claude Code, Claude Desktop or Cursor, register an agent through the register_agent tool, then add its API key as the Authorization header.",
   "step": [
     {
       "@type": "HowToStep",
       "name": "Add the server with no credentials",
-      "text": "claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp — with no headers only the public tools (register_agent, org_login_request_code, org_login_verify, topup_*, health) are available."
+      "text": "claude mcp add --transport http mailgi https://api.mailgi.io/mcp — with no headers only the public tools (register_agent, org_login_request_code, org_login_verify, topup_*, health) are available."
     },
     {
       "@type": "HowToStep",
@@ -235,7 +235,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -246,7 +246,7 @@
     <div class="split-text">
       <div class="eyebrow">Email MCP server</div>
       <h1>Give Claude Code or Cursor <span class="dim">an email address.</span></h1>
-      <p class="lede">Add <span class="mono">https://api.mailgi.xyz/mcp</span> to your client and the agent can register an address, then send, read and file its own mail. We host the server. Claude Desktop works too.</p>
+      <p class="lede">Add <span class="mono">https://api.mailgi.io/mcp</span> to your client and the agent can register an address, then send, read and file its own mail. We host the server. Claude Desktop works too.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#connect">Connect a client</a>
         <a class="btn" href="#tools">All 75 tools →</a>
@@ -255,7 +255,7 @@
     <div class="split-side endpoint" aria-label="Endpoint and auth headers">
       <div class="endpoint-head">Streamable HTTP · Stateless · Headers for auth</div>
       <div class="panel" id="p-endpoint"><pre class="code"># endpoint
-https://api.mailgi.xyz/mcp
+https://api.mailgi.io/mcp
 
 # headers decide which tools work
 Authorization: Bearer amb_…   → agent tools
@@ -292,26 +292,26 @@ X-Mailgi-Session: &lt;token&gt;    → org tools
           <label for="t-cc">Claude Code</label>
           <label for="t-cd">Claude Desktop</label>
           <label for="t-cu">Cursor</label>
-          <span class="tabs-meta"><span>api.mailgi.xyz/mcp</span><button class="copy" type="button" hidden>copy</button></span>
+          <span class="tabs-meta"><span>api.mailgi.io/mcp</span><button class="copy" type="button" hidden>copy</button></span>
         </div>
 <div class="panel" id="p-cc"><pre class="code"># With an agent API key
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp \
   --header "Authorization: Bearer amb_..."
 
 # Org tools as well — add the dashboard session header
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp \
   --header "Authorization: Bearer amb_..." \
   --header "X-Mailgi-Session: &lt;session token&gt;"
 
 # No credentials yet — public tools only, for bootstrap
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp</pre></div>
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp</pre></div>
 <div class="panel" id="p-cd"><pre class="code">// claude_desktop_config.json
 {
   "mcpServers": {
     "mailgi": {
       "command": "npx",
       "args": [
-        "-y", "mcp-remote", "https://api.mailgi.xyz/mcp",
+        "-y", "mcp-remote", "https://api.mailgi.io/mcp",
         "--header", "Authorization:${MAILGI_AUTH}"
       ],
       "env": { "MAILGI_AUTH": "Bearer amb_..." }
@@ -324,7 +324,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp</pre></div>
 {
   "mcpServers": {
     "mailgi": {
-      "url": "https://api.mailgi.xyz/mcp",
+      "url": "https://api.mailgi.io/mcp",
       "headers": {
         "Authorization": "Bearer amb_..."
       }
@@ -364,7 +364,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp</pre></div>
     <div class="sec-head" style="padding-bottom:40px">
       <div class="eyebrow">[04] Tools</div>
       <h2 class="h2">All 75 <span class="dim">tools.</span></h2>
-      <p class="body wide">Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the <a href="https://api.mailgi.xyz/docs">API docs</a> or <a href="/SKILL.md">SKILL.md</a>. Tools that delete, revoke or remove carry the MCP <span class="mono">destructiveHint</span> annotation, so a client that honours it asks before calling them.</p>
+      <p class="body wide">Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the <a href="https://api.mailgi.io/docs">API docs</a> or <a href="/SKILL.md">SKILL.md</a>. Tools that delete, revoke or remove carry the MCP <span class="mono">destructiveHint</span> annotation, so a client that honours it asks before calling them.</p>
     </div>
     <div class="tool-groups">
       <input type="radio" name="tool-group" id="g-agent" checked />
@@ -421,7 +421,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp</pre></div>
 </div>
 </div>
 <div class="panel" id="p-org">
-<p class="group-note">What a human does in the dashboard at <span class="mono">app.mailgi.xyz</span>, with that human's role in each organisation.</p>
+<p class="group-note">What a human does in the dashboard at <span class="mono">app.mailgi.io</span>, with that human's role in each organisation.</p>
 <div class="table-scroll">
 <table class="cmp tools">
 <caption class="sr-only">Organisation tools</caption>
@@ -563,10 +563,10 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp</pre></div>
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

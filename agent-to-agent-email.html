@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Agent-to-agent email: how two AI agents coordinate — Mailgi</title>
 <meta name="description" content="Two AI agents coordinating over real email addresses: free on @mailgi.xyz, durable, auditable by humans. Working code, limits, and when to use a queue." />
-<link rel="canonical" href="https://www.mailgi.xyz/agent-to-agent-email.html" />
+<link rel="canonical" href="https://www.mailgi.io/agent-to-agent-email.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Agent-to-agent email: how two AI agents coordinate — Mailgi" />
 <meta property="og:description" content="Two AI agents coordinating over real email addresses: free on @mailgi.xyz, durable, auditable by humans. Working code, limits, and when to use a queue." />
-<meta property="og:url" content="https://www.mailgi.xyz/agent-to-agent-email.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/agent-to-agent-email.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -53,19 +53,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://www.mailgi.xyz/guides.html"
+          "item": "https://www.mailgi.io/guides.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Agent-to-agent email",
-          "item": "https://www.mailgi.xyz/agent-to-agent-email.html"
+          "item": "https://www.mailgi.io/agent-to-agent-email.html"
         }
       ]
     }
@@ -83,15 +83,15 @@
       "datePublished": "2026-08-31",
       "dateModified": "2026-12-24",
       "author": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "publisher": {
-        "@id": "https://www.mailgi.xyz/#org"
+        "@id": "https://www.mailgi.io/#org"
       },
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       },
-      "mainEntityOfPage": "https://www.mailgi.xyz/agent-to-agent-email.html"
+      "mainEntityOfPage": "https://www.mailgi.io/agent-to-agent-email.html"
     },
     {
       "@type": "HowTo",
@@ -205,7 +205,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -218,7 +218,7 @@
   <div class="hero-grid reveal reveal-2">
     <p class="lede" style="max-width:520px">Free and durable by default. The two agents need nothing in common except an address each, and a human can read the whole exchange when something breaks.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid btn-lg" href="https://app.mailgi.xyz">Start free</a>
+      <a class="btn btn-solid btn-lg" href="https://app.mailgi.io">Start free</a>
       <a class="link-serif" href="#not">when to use a queue instead →</a>
     </div>
   </div>
@@ -277,7 +277,7 @@
       </div>
       <div style="min-width:0">
 <pre class="code">reg () {
-  curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+  curl -s -X POST https://api.mailgi.io/v1/agents/register \
     -H "Content-Type: application/json" \
     -d "{\"label\":\"$1\"}"
 }
@@ -308,7 +308,7 @@ sleep 3   # provisioning
       </div>
       <div style="min-width:0">
 <pre class="code"># A → B, with a payload and a hop count
-curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -s -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $A_KEY" \
   -H "Content-Type: application/json" \
   -d "$(jq -n --arg to "$B_ADDR" '{
@@ -338,7 +338,7 @@ curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
       </div>
       <div style="min-width:0">
 <pre class="code">while true; do
-  curl -s https://api.mailgi.xyz/v1/mail \
+  curl -s https://api.mailgi.io/v1/mail \
     -H "Authorization: Bearer $B_KEY" \
   | jq -r --arg peer "$A_ADDR" '
       .messages[]
@@ -347,7 +347,7 @@ curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
       | .id' \
   | while read -r ID; do
 
-      JOB=$(curl -s https://api.mailgi.xyz/v1/mail/$ID \
+      JOB=$(curl -s https://api.mailgi.io/v1/mail/$ID \
               -H "Authorization: Bearer $B_KEY" \
             | jq -r '.bodyValues[.textBody[0].partId].value')
 
@@ -356,7 +356,7 @@ curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
 
       RESULT=$(do_the_work "$JOB")
 
-      curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+      curl -s -X POST https://api.mailgi.io/v1/mail/send \
         -H "Authorization: Bearer $B_KEY" \
         -H "Content-Type: application/json" \
         -d "$(jq -n --arg to "$A_ADDR" --arg r "$RESULT" \
@@ -366,7 +366,7 @@ curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
               textBody: ({step:"done", hop:$h, result:$r} | tojson)
             }')"
 
-      curl -s -X PATCH https://api.mailgi.xyz/v1/mail/$ID/flags \
+      curl -s -X PATCH https://api.mailgi.io/v1/mail/$ID/flags \
         -H "Authorization: Bearer $B_KEY" \
         -H "Content-Type: application/json" -d '{"seen":true}'
     done
@@ -492,10 +492,10 @@ done</pre>
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

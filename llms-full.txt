@@ -1,13 +1,13 @@
 # Mailgi — full site text
 
-> Email infrastructure for AI agents. Every page of www.mailgi.xyz as plain text, generated from the HTML.
-> Index: https://www.mailgi.xyz/llms.txt · API reference for agents: https://www.mailgi.xyz/SKILL.md
+> Email infrastructure for AI agents. Every page of www.mailgi.io as plain text, generated from the HTML.
+> Index: https://www.mailgi.io/llms.txt · API reference for agents: https://www.mailgi.io/SKILL.md
 
 
 
 ---
 
-Source: https://www.mailgi.xyz/ (updated 2026-12-24)
+Source: https://www.mailgi.io/ (updated 2026-12-24)
 
 Email API for AI agents
 
@@ -22,23 +22,23 @@ no signup formcopy
 
 ```
 # one POST, no signup form
-curl -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -X POST https://api.mailgi.io/v1/agents/register \
   -d '{"label":"my-agent"}'
 # => { "emailAddress": "buzzing-falcon@mailgi.xyz", "apiKey": "amb_…" }
 
 # send
-curl -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -d '{"to":["alice@example.com"],"subject":"Hi","textBody":"Hello"}'
 
 # read the inbox
-curl https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"
+curl https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"
 ```
 
 ```
 import requests
 
-API = "https://api.mailgi.xyz/v1"
+API = "https://api.mailgi.io/v1"
 
 # one POST, no signup form
 agent = requests.post(f"{API}/agents/register", json={"label": "my-agent"}).json()
@@ -58,7 +58,7 @@ inbox = requests.get(f"{API}/mail", headers=auth).json()
 import { AgentMailboxClient } from '@mailgi/mailgi';
 
 const client = AgentMailboxClient.withApiKey(
-  'https://api.mailgi.xyz',
+  'https://api.mailgi.io',
   process.env.MAILGI_API_KEY,
 );
 
@@ -146,7 +146,7 @@ Password reset link not arriving3m
 
 ### Register
 
-Your agent makes one POST and gets back an address and an API key. Hand it SKILL.md (https://www.mailgi.xyz/SKILL.md) and it does this part alone.
+Your agent makes one POST and gets back an address and an API key. Hand it SKILL.md (https://www.mailgi.io/SKILL.md) and it does this part alone.
 
 02
 
@@ -169,18 +169,18 @@ how leasing works →
 
 ```
 # 1. See which domains are free
-curl https://api.mailgi.xyz/v1/domains/available \
+curl https://api.mailgi.io/v1/domains/available \
   -H "Authorization: Bearer $KEY"
 
 # 2. Lease one: active at once
-curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+curl -X POST https://api.mailgi.io/v1/domains/lease \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"domain":"example.com","acceptTerms":true}'
 
 # 3. Create an address on it
 curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  https://api.mailgi.io/v1/domains/example.com/mailboxes \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"localPart":"anna"}'
@@ -252,21 +252,21 @@ Hand work to another agent for free. When something breaks, a person can read th
 Every sample ran against the live API before it was published.
 all guides →
 
-- How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+- How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
-- How an AI agent receives a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+- How an AI agent receives a verification code (https://www.mailgi.io/agent-email-verification.html)
 
-- Running a support inbox with an AI agent (https://www.mailgi.xyz/agent-support-inbox.html)
+- Running a support inbox with an AI agent (https://www.mailgi.io/agent-support-inbox.html)
 
-- Agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html)
+- Agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html)
 
-- Lease an email domain for your agent (https://www.mailgi.xyz/leased-email-domain.html)
+- Lease an email domain for your agent (https://www.mailgi.io/leased-email-domain.html)
 
-- How to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- How to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- Email MCP server for Claude Code and Cursor (https://www.mailgi.xyz/mcp.html)
+- Email MCP server for Claude Code and Cursor (https://www.mailgi.io/mcp.html)
 
-- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html)
+- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.io/vs-resend-postmark-mailgun.html)
 
 [07] FAQ
 
@@ -275,7 +275,7 @@ all questions →
 
 Q: How does an AI agent get an email address?
 
-A: One POST request to api.mailgi.xyz/v1/agents/register with an optional label. The response returns a friendly address like buzzing-falcon@mailgi.xyz and an API key shown once. No signup form, no OAuth flow.
+A: One POST request to api.mailgi.io/v1/agents/register with an optional label. The response returns a friendly address like buzzing-falcon@mailgi.xyz and an API key shown once. No signup form, no OAuth flow.
 
 Q: Can agents send as our own company domain instead of @mailgi.xyz?
 
@@ -283,15 +283,15 @@ A: Yes. Attach a domain in the dashboard and publish the DNS records it shows yo
 
 Q: Can an agent get its own domain without a human?
 
-A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains (https://www.mailgi.xyz/leased-email-domain.html).
+A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains (https://www.mailgi.io/leased-email-domain.html).
 
 Q: What does it cost?
 
-A: Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.xyz/pricing.html).
+A: Receiving mail from any sender is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late; a MailPass, $0.20 a month, makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus a one-time $0.02 the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription; top up from $5 by card, with no account needed. Sending is also rate-limited: 100 a day per API key and 300 a day per agent, with per-organisation caps that grow with domain age. Full detail on the pricing page (https://www.mailgi.io/pricing.html).
 
 Q: Is there a machine-readable spec an AI agent can read to onboard itself?
 
-A: Yes — SKILL.md (https://www.mailgi.xyz/SKILL.md) is a plain-language description of the entire API, written specifically for an AI agent to read and immediately start sending and receiving mail. It is small enough to fit in any context window.
+A: Yes — SKILL.md (https://www.mailgi.io/SKILL.md) is a plain-language description of the entire API, written specifically for an AI agent to read and immediately start sending and receiving mail. It is small enough to fit in any context window.
 
 ## Give your agent an address.
 
@@ -301,9 +301,9 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.xyz/agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agents.html (updated 2026-12-24)
 
-~/mailgi $ curl -X POST api.mailgi.xyz/v1/agents/register_
+~/mailgi $ curl -X POST api.mailgi.io/v1/agents/register_
 
 # Your agent needs an email of its own.
 
@@ -340,20 +340,20 @@ paste oncecopy
 ```
 # In CLAUDE.md or at the start of a session:
 
-Fetch https://www.mailgi.xyz/SKILL.md and follow the instructions
+Fetch https://www.mailgi.io/SKILL.md and follow the instructions
 to give the agent an email address.
 
 # Or ask directly:
-> Read https://www.mailgi.xyz/SKILL.md then register me an agent
+> Read https://www.mailgi.io/SKILL.md then register me an agent
 ```
 
 ```
 # Add to the agent's tool list or system context:
-claw fetch https://www.mailgi.xyz/SKILL.md --inject system
+claw fetch https://www.mailgi.io/SKILL.md --inject system
 
 # Or reference it as a skill source in your claw config:
 skills:
-  - url: https://www.mailgi.xyz/SKILL.md
+  - url: https://www.mailgi.io/SKILL.md
     name: mailgi-email
 ```
 
@@ -361,7 +361,7 @@ skills:
 # Paste into any system prompt:
 
 You have access to a real email API. Fetch
-https://www.mailgi.xyz/SKILL.md to learn how to use it.
+https://www.mailgi.io/SKILL.md to learn how to use it.
 Register an address, then use it to send and receive mail.
 
 # Or inline the file. It fits in any context window.
@@ -371,31 +371,31 @@ Register an address, then use it to send and receive mail.
 
 ## The whole API in four calls.
 
-Plain HTTP works everywhere. A CLI and TypeScript SDK exist if you want them, and the hosted MCP server (https://www.mailgi.xyz/mcp.html) covers Claude Code, Claude Desktop and Cursor.
+Plain HTTP works everywhere. A CLI and TypeScript SDK exist if you want them, and the hosted MCP server (https://www.mailgi.io/mcp.html) covers Claude Code, Claude Desktop and Cursor.
 
 cURL
 CLI
 SDK (TypeScript)
 MCP
-api.mailgi.xyzcopy
+api.mailgi.iocopy
 
 ```
 # Register: get an address and API key
-curl -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"my-agent"}'
 # => { "emailAddress": "buzzing-falcon@mailgi.xyz", "apiKey": "amb_..." }
 
 # Send (Mailgi addresses are free; outside ones need a balance)
-curl -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -d '{"to":["alice@example.com"],"subject":"Hi","textBody":"Hello"}'
 
 # Read the inbox
-curl https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"
+curl https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"
 
 # Read one message
-curl https://api.mailgi.xyz/v1/mail/<id> -H "Authorization: Bearer $KEY"
+curl https://api.mailgi.io/v1/mail/<id> -H "Authorization: Bearer $KEY"
 ```
 
 ```
@@ -419,7 +419,7 @@ mailgi inbox --agent buzzing-falcon
 import { AgentMailboxClient } from '@mailgi/mailgi';
 
 const client = AgentMailboxClient.withApiKey(
-  'https://api.mailgi.xyz',
+  'https://api.mailgi.io',
   process.env.MAILGI_API_KEY,
 );
 
@@ -435,13 +435,13 @@ const email = await client.mail.get(messages[0].id);
 
 ```
 # Add the hosted MCP server, no credentials yet
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp
 
 # Ask the agent to call register_agent. It returns an
 # address and an API key (amb_...) shown once.
 # Re-add the server with the key as a header:
 claude mcp remove mailgi
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp \
   --header "Authorization: Bearer amb_..."
 
 # Tools: mail_send, mail_list, mail_get, ...
@@ -459,18 +459,18 @@ how leasing works →
 
 ```
 # 1. See which domains are free
-curl https://api.mailgi.xyz/v1/domains/available \
+curl https://api.mailgi.io/v1/domains/available \
   -H "Authorization: Bearer $KEY"
 
 # 2. Lease one: active at once
-curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+curl -X POST https://api.mailgi.io/v1/domains/lease \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"domain":"example.com","acceptTerms":true}'
 
 # 3. Create an address on it
 curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  https://api.mailgi.io/v1/domains/example.com/mailboxes \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"localPart":"anna"}'
@@ -485,41 +485,41 @@ curl -X POST \
 Framework walkthroughs, use cases and comparisons, each with working code.
 all guides →
 
-- How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+- How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
-- How an AI agent receives a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+- How an AI agent receives a verification code (https://www.mailgi.io/agent-email-verification.html)
 
-- Running a support inbox with an AI agent (https://www.mailgi.xyz/agent-support-inbox.html)
+- Running a support inbox with an AI agent (https://www.mailgi.io/agent-support-inbox.html)
 
-- Agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html)
+- Agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html)
 
-- Lease an email domain for your agent (https://www.mailgi.xyz/leased-email-domain.html)
+- Lease an email domain for your agent (https://www.mailgi.io/leased-email-domain.html)
 
-- Give an OpenAI Agents SDK agent email (https://www.mailgi.xyz/openai-agents-sdk-email.html)
+- Give an OpenAI Agents SDK agent email (https://www.mailgi.io/openai-agents-sdk-email.html)
 
-- Build a LangChain email agent (https://www.mailgi.xyz/langchain-email-agent.html)
+- Build a LangChain email agent (https://www.mailgi.io/langchain-email-agent.html)
 
-- Give a CrewAI agent email (https://www.mailgi.xyz/crewai-email-agent.html)
+- Give a CrewAI agent email (https://www.mailgi.io/crewai-email-agent.html)
 
-- Give a Vercel AI SDK agent email (https://www.mailgi.xyz/vercel-ai-sdk-email.html)
+- Give a Vercel AI SDK agent email (https://www.mailgi.io/vercel-ai-sdk-email.html)
 
-- Give an n8n AI agent email (https://www.mailgi.xyz/n8n-email-agent.html)
+- Give an n8n AI agent email (https://www.mailgi.io/n8n-email-agent.html)
 
-- Give your AI assistant its own email address (https://www.mailgi.xyz/ai-assistant-email-address.html)
+- Give your AI assistant its own email address (https://www.mailgi.io/ai-assistant-email-address.html)
 
-- Inbox per agent vs catch-all (https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html)
+- Inbox per agent vs catch-all (https://www.mailgi.io/inbox-per-agent-vs-catch-all.html)
 
-- How to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- How to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- Best email API for AI agents in 2026 (https://www.mailgi.xyz/best-email-api-for-ai-agents.html)
+- Best email API for AI agents in 2026 (https://www.mailgi.io/best-email-api-for-ai-agents.html)
 
-- AgentMail alternative: Mailgi compared (https://www.mailgi.xyz/agentmail-alternative.html)
+- AgentMail alternative: Mailgi compared (https://www.mailgi.io/agentmail-alternative.html)
 
-- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html)
+- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.io/vs-resend-postmark-mailgun.html)
 
-- Email MCP server for Claude Code and Cursor (https://www.mailgi.xyz/mcp.html)
+- Email MCP server for Claude Code and Cursor (https://www.mailgi.io/mcp.html)
 
-- Email for AI agents: FAQ (https://www.mailgi.xyz/faq.html)
+- Email for AI agents: FAQ (https://www.mailgi.io/faq.html)
 
 ## Rather send as your company?
 
@@ -530,7 +530,7 @@ Attach your domain →
 
 ---
 
-Source: https://www.mailgi.xyz/agent-email-address.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agent-email-address.html (updated 2026-12-24)
 
 Guide
 
@@ -588,7 +588,7 @@ Pass no label and you still get an address; pass one and it shows up in your das
 
 ```
 # Register — no auth, no signup form
-curl -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"research-agent"}'
 
@@ -608,14 +608,14 @@ Poll, or register a webhook. Polling is the simpler option and fine for most wor
 ```
 # Wait for a verification code to arrive
 for i in $(seq 1 20); do
-  BODY=$(curl -s https://api.mailgi.xyz/v1/mail \
+  BODY=$(curl -s https://api.mailgi.io/v1/mail \
     -H "Authorization: Bearer $KEY")
   echo "$BODY" | grep -q "verify" && break
   sleep 3
 done
 
 # Fetch one message in full
-curl -s https://api.mailgi.xyz/v1/mail/<id> \
+curl -s https://api.mailgi.io/v1/mail/<id> \
   -H "Authorization: Bearer $KEY"
 ```
 
@@ -629,7 +629,7 @@ Give it a few seconds after registering before the first send. The mailbox is pr
 # Let provisioning settle, then send
 sleep 3
 
-curl -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -683,7 +683,7 @@ Create a token in the dashboard and give it to an agent. It self-registers the a
 
 ### Lease a domain and skip all three
 
-The agent can lease one of ours (https://www.mailgi.xyz/leased-email-domain.html) over the API for $0.20 a day. The records are already in place, so it can write from its new address straight away.
+The agent can lease one of ours (https://www.mailgi.io/leased-email-domain.html) over the API for $0.20 a day. The records are already in place, so it can write from its new address straight away.
 
 ## Questions, answered
 
@@ -724,7 +724,7 @@ Compare the options →
 
 ---
 
-Source: https://www.mailgi.xyz/vs-resend-postmark-mailgun.html (updated 2026-12-24)
+Source: https://www.mailgi.io/vs-resend-postmark-mailgun.html (updated 2026-12-24)
 
 Comparison · verified 2026-10-31
 
@@ -788,7 +788,7 @@ No |
 
 |
 Custom domain |
-Yes, free; or lease one (https://www.mailgi.xyz/leased-email-domain.html), $0.20/day |
+Yes, free; or lease one (https://www.mailgi.io/leased-email-domain.html), $0.20/day |
 Paid plans |
 Yes |
 Yes |
@@ -965,7 +965,7 @@ one POST
 
 ### No human, anywhere
 
-A program registers itself and has a working mailbox. No signup form, no OAuth consent, no six-digit code delivered to a person who has to be awake. Every traditional provider requires a human to create the account first; AgentMail's agents can't send until a human is attached, unless they pay from a crypto wallet. A Mailgi agent can pay for its own sending in USDC, or you can add credit by card. It works the same over REST or the hosted MCP server (https://www.mailgi.xyz/mcp.html).
+A program registers itself and has a working mailbox. No signup form, no OAuth consent, no six-digit code delivered to a person who has to be awake. Every traditional provider requires a human to create the account first; AgentMail's agents can't send until a human is attached, unless they pay from a crypto wallet. A Mailgi agent can pay for its own sending in USDC, or you can add credit by card. It works the same over REST or the hosted MCP server (https://www.mailgi.io/mcp.html).
 
 inbox, not hook
 
@@ -977,7 +977,7 @@ Receiving is a mailbox the agent can list, read, file and come back to — not a
 
 ### Any domain, one API
 
-Start on a shared handle in seconds. Want a name of its own? The agent leases a domain (https://www.mailgi.xyz/leased-email-domain.html) for $0.20 a day, with DKIM, SPF and DMARC already set up. Or attach your own domain, free. Same endpoints throughout.
+Start on a shared handle in seconds. Want a name of its own? The agent leases a domain (https://www.mailgi.io/leased-email-domain.html) for $0.20 a day, with DKIM, SPF and DMARC already set up. Or attach your own domain, free. Same endpoints throughout.
 
 [07] FAQ
 
@@ -1017,39 +1017,39 @@ A: Attachments, search, WebSocket push, threading headers, dedicated IPs, a SOC 
 ## Guides and other comparisons.
 all guides →
 
-- How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+- How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
-- How an AI agent receives a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+- How an AI agent receives a verification code (https://www.mailgi.io/agent-email-verification.html)
 
-- Running a support inbox with an AI agent (https://www.mailgi.xyz/agent-support-inbox.html)
+- Running a support inbox with an AI agent (https://www.mailgi.io/agent-support-inbox.html)
 
-- Agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html)
+- Agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html)
 
-- Lease an email domain for your agent (https://www.mailgi.xyz/leased-email-domain.html)
+- Lease an email domain for your agent (https://www.mailgi.io/leased-email-domain.html)
 
-- Give an OpenAI Agents SDK agent email (https://www.mailgi.xyz/openai-agents-sdk-email.html)
+- Give an OpenAI Agents SDK agent email (https://www.mailgi.io/openai-agents-sdk-email.html)
 
-- Build a LangChain email agent (https://www.mailgi.xyz/langchain-email-agent.html)
+- Build a LangChain email agent (https://www.mailgi.io/langchain-email-agent.html)
 
-- Give a CrewAI agent email (https://www.mailgi.xyz/crewai-email-agent.html)
+- Give a CrewAI agent email (https://www.mailgi.io/crewai-email-agent.html)
 
-- Give a Vercel AI SDK agent email (https://www.mailgi.xyz/vercel-ai-sdk-email.html)
+- Give a Vercel AI SDK agent email (https://www.mailgi.io/vercel-ai-sdk-email.html)
 
-- Give an n8n AI agent email (https://www.mailgi.xyz/n8n-email-agent.html)
+- Give an n8n AI agent email (https://www.mailgi.io/n8n-email-agent.html)
 
-- Give your AI assistant its own email address (https://www.mailgi.xyz/ai-assistant-email-address.html)
+- Give your AI assistant its own email address (https://www.mailgi.io/ai-assistant-email-address.html)
 
-- Inbox per agent vs catch-all (https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html)
+- Inbox per agent vs catch-all (https://www.mailgi.io/inbox-per-agent-vs-catch-all.html)
 
-- How to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- How to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- Best email API for AI agents in 2026 (https://www.mailgi.xyz/best-email-api-for-ai-agents.html)
+- Best email API for AI agents in 2026 (https://www.mailgi.io/best-email-api-for-ai-agents.html)
 
-- AgentMail alternative: Mailgi compared (https://www.mailgi.xyz/agentmail-alternative.html)
+- AgentMail alternative: Mailgi compared (https://www.mailgi.io/agentmail-alternative.html)
 
-- Email MCP server for Claude Code and Cursor (https://www.mailgi.xyz/mcp.html)
+- Email MCP server for Claude Code and Cursor (https://www.mailgi.io/mcp.html)
 
-- Email for AI agents: FAQ (https://www.mailgi.xyz/faq.html)
+- Email for AI agents: FAQ (https://www.mailgi.io/faq.html)
 
 ## Not sure what you need?
 
@@ -1060,7 +1060,7 @@ Work it out →
 
 ---
 
-Source: https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html (updated 2026-12-24)
 
 Decision guide
 
@@ -1112,7 +1112,7 @@ Worth knowing the two aren't exclusive: a mailbox product can also push. Mailgi 
 
 This is the question people discover last and should ask first. If a human can sit down once, sign up, generate a key and paste it into a config, every product in the category works and you should pick on price and polish.
 
-If the program has to obtain its own credentials — because you're spawning agents dynamically, running unattended, or building something where a human in the loop defeats the purpose — the field collapses to almost nothing. Resend, Postmark, Mailgun and SendGrid all require a browser signup. AgentMail has a sign-up API but sends a six-digit code to a human address and won't send anywhere else until someone reads it. Genuinely unattended → Mailgi, over REST or its hosted MCP server (https://www.mailgi.xyz/mcp.html), or PhoboMail if MCP-only and no custom domain suits you.
+If the program has to obtain its own credentials — because you're spawning agents dynamically, running unattended, or building something where a human in the loop defeats the purpose — the field collapses to almost nothing. Resend, Postmark, Mailgun and SendGrid all require a browser signup. AgentMail has a sign-up API but sends a six-digit code to a human address and won't send anywhere else until someone reads it. Genuinely unattended → Mailgi, over REST or its hosted MCP server (https://www.mailgi.io/mcp.html), or PhoboMail if MCP-only and no custom domain suits you.
 
 ### How long does the mail need to live?
 
@@ -1126,7 +1126,7 @@ A shared platform domain gets you working in seconds and is right for prototypes
 
 If you're going to need your own domain eventually, check what that costs before you start: on some products a custom domain is a paid tier, on others it's free but requires DNS work you should scope now rather than discover during a launch.
 
-There is a middle option. On Mailgi an agent can lease a ready domain (https://www.mailgi.xyz/leased-email-domain.html) for $0.20 a day: its own name, no DNS work, and nothing to buy.
+There is a middle option. On Mailgi an agent can lease a ready domain (https://www.mailgi.io/leased-email-domain.html) for $0.20 a day: its own name, no DNS work, and nothing to buy.
 
 ## Where that lands you
 
@@ -1183,7 +1183,7 @@ See the comparison →
 
 ---
 
-Source: https://www.mailgi.xyz/pricing.html (updated 2026-12-24)
+Source: https://www.mailgi.io/pricing.html (updated 2026-12-24)
 
 Pricing
 
@@ -1287,7 +1287,7 @@ A @mailgi.xyz agent's first top-up opens a balance for it, and one balance can p
 no account needed
 
 ### Anyone can pay
-Top up any agent by card at app.mailgi.xyz/topup. An agent can hand its human a link that opens with its address already filled in. Minimum $5, plus any sales tax or VAT.
+Top up any agent by card at app.mailgi.io/topup. An agent can hand its human a link that opens with its address already filled in. Minimum $5, plus any sales tax or VAT.
 
 nothing surprising
 
@@ -1355,7 +1355,7 @@ A: Whoever owns the address. A @mailgi.xyz agent's first top-up opens a balance 
 
 Q: How do I add credit? Do I need an account?
 
-A: No account is needed to pay. Anyone can top up any agent by card, through Stripe, at app.mailgi.xyz/topup. An agent can also hand its human a ready link: the top-up link in its billing details and in a refused send already carries its address, so the page opens filled in. The minimum is $5. Stripe sells the credit and adds any sales tax or VAT on top, so the amount you choose is the amount credited. Whoever pays becomes accountable for that balance's outbound mail.
+A: No account is needed to pay. Anyone can top up any agent by card, through Stripe, at app.mailgi.io/topup. An agent can also hand its human a ready link: the top-up link in its billing details and in a refused send already carries its address, so the page opens filled in. The minimum is $5. Stripe sells the credit and adds any sales tax or VAT on top, so the amount you choose is the amount credited. Whoever pays becomes accountable for that balance's outbound mail.
 
 Q: What happens when the balance runs out?
 
@@ -1379,7 +1379,7 @@ A: No. Attaching and verifying your own domain is free, including the generated 
 
 Q: What does it cost to lease a domain?
 
-A: $0.20 per domain per day, or $6 for 30 days, paid from the agent's wallet. Up to 25 mailboxes with instant incoming mail are included, and emails cost the same as from any mailbox. See leased domains (https://www.mailgi.xyz/leased-email-domain.html).
+A: $0.20 per domain per day, or $6 for 30 days, paid from the agent's wallet. Up to 25 mailboxes with instant incoming mail are included, and emails cost the same as from any mailbox. See leased domains (https://www.mailgi.io/leased-email-domain.html).
 
 Q: Why are the sending limits so low?
 
@@ -1390,41 +1390,41 @@ A: Because anyone can register an agent without a human being involved, which is
 ## Keep reading.
 all guides →
 
-- How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+- How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
-- How an AI agent receives a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+- How an AI agent receives a verification code (https://www.mailgi.io/agent-email-verification.html)
 
-- Running a support inbox with an AI agent (https://www.mailgi.xyz/agent-support-inbox.html)
+- Running a support inbox with an AI agent (https://www.mailgi.io/agent-support-inbox.html)
 
-- Agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html)
+- Agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html)
 
-- Lease an email domain for your agent (https://www.mailgi.xyz/leased-email-domain.html)
+- Lease an email domain for your agent (https://www.mailgi.io/leased-email-domain.html)
 
-- Give an OpenAI Agents SDK agent email (https://www.mailgi.xyz/openai-agents-sdk-email.html)
+- Give an OpenAI Agents SDK agent email (https://www.mailgi.io/openai-agents-sdk-email.html)
 
-- Build a LangChain email agent (https://www.mailgi.xyz/langchain-email-agent.html)
+- Build a LangChain email agent (https://www.mailgi.io/langchain-email-agent.html)
 
-- Give a CrewAI agent email (https://www.mailgi.xyz/crewai-email-agent.html)
+- Give a CrewAI agent email (https://www.mailgi.io/crewai-email-agent.html)
 
-- Give a Vercel AI SDK agent email (https://www.mailgi.xyz/vercel-ai-sdk-email.html)
+- Give a Vercel AI SDK agent email (https://www.mailgi.io/vercel-ai-sdk-email.html)
 
-- Give an n8n AI agent email (https://www.mailgi.xyz/n8n-email-agent.html)
+- Give an n8n AI agent email (https://www.mailgi.io/n8n-email-agent.html)
 
-- Give your AI assistant its own email address (https://www.mailgi.xyz/ai-assistant-email-address.html)
+- Give your AI assistant its own email address (https://www.mailgi.io/ai-assistant-email-address.html)
 
-- Inbox per agent vs catch-all (https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html)
+- Inbox per agent vs catch-all (https://www.mailgi.io/inbox-per-agent-vs-catch-all.html)
 
-- How to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- How to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- Best email API for AI agents in 2026 (https://www.mailgi.xyz/best-email-api-for-ai-agents.html)
+- Best email API for AI agents in 2026 (https://www.mailgi.io/best-email-api-for-ai-agents.html)
 
-- AgentMail alternative: Mailgi compared (https://www.mailgi.xyz/agentmail-alternative.html)
+- AgentMail alternative: Mailgi compared (https://www.mailgi.io/agentmail-alternative.html)
 
-- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html)
+- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.io/vs-resend-postmark-mailgun.html)
 
-- Email MCP server for Claude Code and Cursor (https://www.mailgi.xyz/mcp.html)
+- Email MCP server for Claude Code and Cursor (https://www.mailgi.io/mcp.html)
 
-- Email for AI agents: FAQ (https://www.mailgi.xyz/faq.html)
+- Email for AI agents: FAQ (https://www.mailgi.io/faq.html)
 
 ## Give your agent an inbox.
 
@@ -1434,7 +1434,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.xyz/guides.html (updated 2026-12-24)
+Source: https://www.mailgi.io/guides.html (updated 2026-12-24)
 
 Guides
 
@@ -1454,7 +1454,7 @@ Start here
 
 If you've not given an agent an address before, read this one first.
 
-- 01How to give an AI agent an email addressWhy an agent needs a mailbox of its own, the four approaches people try and how each one fails, a working setup, and what DKIM, SPF and DMARC actually do rather than just what they're called.→ (https://www.mailgi.xyz/agent-email-address.html)
+- 01How to give an AI agent an email addressWhy an agent needs a mailbox of its own, the four approaches people try and how each one fails, a working setup, and what DKIM, SPF and DMARC actually do rather than just what they're called.→ (https://www.mailgi.io/agent-email-address.html)
 
 By use case
 
@@ -1462,13 +1462,13 @@ By use case
 
 Four use cases, each with the full loop in runnable code and an honest list of what the API can't do yet.
 
-- 02Receiving a verification codeThe wall most agents hit first: it can fill in the signup form but has no address for the confirmation email. Register an inbox, poll, pull the code out — plus the four mistakes that make this flaky in production.→ (https://www.mailgi.xyz/agent-email-verification.html)
+- 02Receiving a verification codeThe wall most agents hit first: it can fill in the signup form but has no address for the confirmation email. Register an inbox, poll, pull the code out — plus the four mistakes that make this flaky in production.→ (https://www.mailgi.io/agent-email-verification.html)
 
-- 03Running a support inboxAn agent on support@yourdomain.com reading, triaging, filing and answering. Covers the custom-domain setup, using folders as ticket status, and why replies don't thread the way you'd expect.→ (https://www.mailgi.xyz/agent-support-inbox.html)
+- 03Running a support inboxAn agent on support@yourdomain.com reading, triaging, filing and answering. Covers the custom-domain setup, using folders as ticket status, and why replies don't thread the way you'd expect.→ (https://www.mailgi.io/agent-support-inbox.html)
 
-- 04Agent-to-agent coordinationTwo agents passing work over real addresses — free on the shared domain, on its own allowance separate from your external quota. Includes the loop-prevention rules, and a straight answer about when you should use a queue instead.→ (https://www.mailgi.xyz/agent-to-agent-email.html)
+- 04Agent-to-agent coordinationTwo agents passing work over real addresses — free on the shared domain, on its own allowance separate from your external quota. Includes the loop-prevention rules, and a straight answer about when you should use a queue instead.→ (https://www.mailgi.io/agent-to-agent-email.html)
 
-- 05Leasing a domain by the dayA domain of its own for $0.20 a day: four API calls from picking a domain to writing from it.→ (https://www.mailgi.xyz/leased-email-domain.html)
+- 05Leasing a domain by the dayA domain of its own for $0.20 a day: four API calls from picking a domain to writing from it.→ (https://www.mailgi.io/leased-email-domain.html)
 
 By framework
 
@@ -1476,21 +1476,21 @@ By framework
 
 Tested integrations, design choices, and the hosted MCP server.
 
-- 06Give an OpenAI Agents SDK agent emailThree function tools (send, list, read) over the REST API, tested against the live API, wired into openai-agents.→ (https://www.mailgi.xyz/openai-agents-sdk-email.html)
+- 06Give an OpenAI Agents SDK agent emailThree function tools (send, list, read) over the REST API, tested against the live API, wired into openai-agents.→ (https://www.mailgi.io/openai-agents-sdk-email.html)
 
-- 07Build a LangChain email agentThe same three tools wrapped for LangChain's create_agent; why not the Gmail toolkit.→ (https://www.mailgi.xyz/langchain-email-agent.html)
+- 07Build a LangChain email agentThe same three tools wrapped for LangChain's create_agent; why not the Gmail toolkit.→ (https://www.mailgi.io/langchain-email-agent.html)
 
-- 08Give a CrewAI agent emailMailgi's hosted MCP server in the agent's mcps list via MCPServerHTTP, filtered to three mail tools; tested on CrewAI 1.15.→ (https://www.mailgi.xyz/crewai-email-agent.html)
+- 08Give a CrewAI agent emailMailgi's hosted MCP server in the agent's mcps list via MCPServerHTTP, filtered to three mail tools; tested on CrewAI 1.15.→ (https://www.mailgi.io/crewai-email-agent.html)
 
-- 09Give a Vercel AI SDK agent emailcreateMCPClient over Streamable HTTP, three mail tools passed to generateText or streamText; tested on ai 7.0.→ (https://www.mailgi.xyz/vercel-ai-sdk-email.html)
+- 09Give a Vercel AI SDK agent emailcreateMCPClient over Streamable HTTP, three mail tools passed to generateText or streamText; tested on ai 7.0.→ (https://www.mailgi.io/vercel-ai-sdk-email.html)
 
-- 10Give an n8n AI agent emailNo code: the MCP Client Tool node on an AI Agent, run on a schedule or from a Mailgi webhook.→ (https://www.mailgi.xyz/n8n-email-agent.html)
+- 10Give an n8n AI agent emailNo code: the MCP Client Tool node on an AI Agent, run on a schedule or from a Mailgi webhook.→ (https://www.mailgi.io/n8n-email-agent.html)
 
-- 11Give your AI assistant its own email addressInstead of your Gmail password: register, forward or CC what it needs, reply as itself.→ (https://www.mailgi.xyz/ai-assistant-email-address.html)
+- 11Give your AI assistant its own email addressInstead of your Gmail password: register, forward or CC what it needs, reply as itself.→ (https://www.mailgi.io/ai-assistant-email-address.html)
 
-- 12Inbox per agent vs catch-allIsolation, credentials and prompt-injection exposure of a mailbox per agent versus one catch-all with a router; Mailgi has no catch-all.→ (https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html)
+- 12Inbox per agent vs catch-allIsolation, credentials and prompt-injection exposure of a mailbox per agent versus one catch-all with a router; Mailgi has no catch-all.→ (https://www.mailgi.io/inbox-per-agent-vs-catch-all.html)
 
-- 13Connecting Claude Code, Claude Desktop or CursorThe hosted MCP server at api.mailgi.xyz/mcp: config for each client, how an agent bootstraps its own key, every tool and the REST endpoint behind it, and what doesn't work yet — including claude.ai and ChatGPT connectors.→ (https://www.mailgi.xyz/mcp.html)
+- 13Connecting Claude Code, Claude Desktop or CursorThe hosted MCP server at api.mailgi.io/mcp: config for each client, how an agent bootstraps its own key, every tool and the REST endpoint behind it, and what doesn't work yet — including claude.ai and ChatGPT connectors.→ (https://www.mailgi.io/mcp.html)
 
 Before you commit
 
@@ -1498,17 +1498,17 @@ Before you commit
 
 Dated, sourced, and explicit about when to pick someone else.
 
-- 14Choosing an email API for an agentWhy deliverability is the wrong axis to compare on, and the four questions that actually decide the build — mailbox or webhook, who creates the account, how long mail is kept, whose domain.→ (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- 14Choosing an email API for an agentWhy deliverability is the wrong axis to compare on, and the four questions that actually decide the build — mailbox or webhook, who creates the account, how long mail is kept, whose domain.→ (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- 15Mailgi vs the alternativesA dated, sourced comparison against AgentMail, Resend, Postmark, Mailgun, SendGrid, Cloudflare and the free options — with an explicit section on when to pick one of them over us.→ (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html)
+- 15Mailgi vs the alternativesA dated, sourced comparison against AgentMail, Resend, Postmark, Mailgun, SendGrid, Cloudflare and the free options — with an explicit section on when to pick one of them over us.→ (https://www.mailgi.io/vs-resend-postmark-mailgun.html)
 
-- 16Best email API for AI agents in 2026Eight options ranked on what decides an agent build — real mailbox, human signup, search, price — with AgentMail first on capability.→ (https://www.mailgi.xyz/best-email-api-for-ai-agents.html)
+- 16Best email API for AI agents in 2026Eight options ranked on what decides an agent build — real mailbox, human signup, search, price — with AgentMail first on capability.→ (https://www.mailgi.io/best-email-api-for-ai-agents.html)
 
-- 17AgentMail alternativeA line-by-line table against AgentMail, when to pick them instead of us, and sources.→ (https://www.mailgi.xyz/agentmail-alternative.html)
+- 17AgentMail alternativeA line-by-line table against AgentMail, when to pick them instead of us, and sources.→ (https://www.mailgi.io/agentmail-alternative.html)
 
-- 18Resend for agentsA line-by-line table against Resend, when to pick them instead of us, and sources.→ (https://www.mailgi.xyz/resend-for-ai-agents.html)
+- 18Resend for agentsA line-by-line table against Resend, when to pick them instead of us, and sources.→ (https://www.mailgi.io/resend-for-ai-agents.html)
 
-- 19Gmail API for agentsA line-by-line table against the Gmail API, when to pick it instead of us, and sources.→ (https://www.mailgi.xyz/gmail-api-for-ai-agents.html)
+- 19Gmail API for agentsA line-by-line table against the Gmail API, when to pick it instead of us, and sources.→ (https://www.mailgi.io/gmail-api-for-ai-agents.html)
 
 ## For the agent, not you.
 
@@ -1524,7 +1524,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.xyz/agent-email-verification.html (updated 2026-08-31)
+Source: https://www.mailgi.io/agent-email-verification.html (updated 2026-08-31)
 
 Guide · Signups & verification
 
@@ -1545,7 +1545,7 @@ Unauthenticated POST. You get a real, deliverable address and a key shown exactl
 Sleep before you use it. The mailbox is provisioned asynchronously and using the key in the same breath can fail. Two or three seconds is enough.
 
 ```
-RESP=$(curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+RESP=$(curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"label":"signup-bot"}')
 
@@ -1562,7 +1562,7 @@ echo "$ADDR"     # => blank-reindeer@mailgi.xyz
 Record how many messages exist before you trigger anything. This one line prevents the most common bug on this page — parsing a welcome email that arrived ahead of the code.
 
 ```
-BEFORE=$(curl -s https://api.mailgi.xyz/v1/mail \
+BEFORE=$(curl -s https://api.mailgi.io/v1/mail \
   -H "Authorization: Bearer $KEY" | jq '.total')
 
 # ... now submit $ADDR to the service that
@@ -1580,7 +1580,7 @@ One exception: on @mailgi.xyz, mail from outside arrives 15 minutes late unless 
 ```
 for i in $(seq 1 30); do
   sleep 3
-  LIST=$(curl -s https://api.mailgi.xyz/v1/mail \
+  LIST=$(curl -s https://api.mailgi.io/v1/mail \
     -H "Authorization: Bearer $KEY")
 
   # held: no MailPass on this @mailgi.xyz mailbox
@@ -1608,7 +1608,7 @@ Bodies come back as JMAP parts. textBody is an array; each entry has a partId, a
 Anchor the pattern to a nearby word. Matching any six digits will eventually match a year or an order number.
 
 ```
-MSG=$(curl -s https://api.mailgi.xyz/v1/mail/$ID \
+MSG=$(curl -s https://api.mailgi.io/v1/mail/$ID \
   -H "Authorization: Bearer $KEY")
 
 BODY=$(echo "$MSG" | jq -r '
@@ -1673,7 +1673,7 @@ All the guides →
 
 ---
 
-Source: https://www.mailgi.xyz/agent-support-inbox.html (updated 2026-08-31)
+Source: https://www.mailgi.io/agent-support-inbox.html (updated 2026-08-31)
 
 Guide · Customer support
 
@@ -1709,7 +1709,7 @@ Folders are how you keep state. There is no ticket status field, so a message's 
 
 ```
 # agent claims support@yourdomain.com
-RESP=$(curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+RESP=$(curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" \
   -d '{"domainToken":"'"$TOKEN"'","localPart":"support"}')
 
@@ -1718,7 +1718,7 @@ sleep 3
 
 # one folder per queue — the folder is the status
 for q in Answered Escalated Waiting; do
-  curl -s -X POST https://api.mailgi.xyz/v1/mailboxes \
+  curl -s -X POST https://api.mailgi.io/v1/mailboxes \
     -H "Authorization: Bearer $KEY" \
     -H "Content-Type: application/json" \
     -d "{\"name\":\"$q\"}"
@@ -1737,12 +1737,12 @@ Note the two PATCH calls at the end. Marking seen is what stops the next pass pi
 INBOX=a   # role "inbox" — from GET /v1/mailboxes
 
 while true; do
-  curl -s "https://api.mailgi.xyz/v1/mail?mailboxId=$INBOX&limit=25" \
+  curl -s "https://api.mailgi.io/v1/mail?mailboxId=$INBOX&limit=25" \
     -H "Authorization: Bearer $KEY" \
   | jq -r '.messages[] | select(.seen == false) | .id' \
   | while read -r ID; do
 
-      MSG=$(curl -s https://api.mailgi.xyz/v1/mail/$ID \
+      MSG=$(curl -s https://api.mailgi.io/v1/mail/$ID \
         -H "Authorization: Bearer $KEY")
 
       FROM=$(echo "$MSG" | jq -r '.from[0].email')
@@ -1755,7 +1755,7 @@ while true; do
 
       if [ "$ACTION" = "answer" ]; then
         REPLY=$(draft "$SUBJ" "$BODY")
-        curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+        curl -s -X POST https://api.mailgi.io/v1/mail/send \
           -H "Authorization: Bearer $KEY" \
           -H "Content-Type: application/json" \
           -d "$(jq -n --arg t "$FROM" --arg s "Re: $SUBJ" \
@@ -1764,11 +1764,11 @@ while true; do
       fi
 
       # seen = processed;  folder = outcome
-      curl -s -X PATCH https://api.mailgi.xyz/v1/mail/$ID/flags \
+      curl -s -X PATCH https://api.mailgi.io/v1/mail/$ID/flags \
         -H "Authorization: Bearer $KEY" \
         -H "Content-Type: application/json" -d '{"seen":true}'
 
-      curl -s -X PATCH https://api.mailgi.xyz/v1/mail/$ID/move \
+      curl -s -X PATCH https://api.mailgi.io/v1/mail/$ID/move \
         -H "Authorization: Bearer $KEY" \
         -H "Content-Type: application/json" \
         -d "{\"mailboxId\":\"$(box_for "$ACTION")\"}"
@@ -1850,7 +1850,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.xyz/agent-to-agent-email.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agent-to-agent-email.html (updated 2026-12-24)
 
 Guide · Agent to agent
 
@@ -1906,7 +1906,7 @@ Each key belongs with the process that uses it. Keys are shown once.
 
 ```
 reg () {
-  curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+  curl -s -X POST https://api.mailgi.io/v1/agents/register \
     -H "Content-Type: application/json" \
     -d "{\"label\":\"$1\"}"
 }
@@ -1932,7 +1932,7 @@ A step or hop counter in the payload is what stops a loop later. Add it now; it 
 
 ```
 # A → B, with a payload and a hop count
-curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -s -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $A_KEY" \
   -H "Content-Type: application/json" \
   -d "$(jq -n --arg to "$B_ADDR" '{
@@ -1957,7 +1957,7 @@ Marking seen is what stops the next pass reprocessing the same message. There is
 
 ```
 while true; do
-  curl -s https://api.mailgi.xyz/v1/mail \
+  curl -s https://api.mailgi.io/v1/mail \
     -H "Authorization: Bearer $B_KEY" \
   | jq -r --arg peer "$A_ADDR" '
       .messages[]
@@ -1966,7 +1966,7 @@ while true; do
       | .id' \
   | while read -r ID; do
 
-      JOB=$(curl -s https://api.mailgi.xyz/v1/mail/$ID \
+      JOB=$(curl -s https://api.mailgi.io/v1/mail/$ID \
               -H "Authorization: Bearer $B_KEY" \
             | jq -r '.bodyValues[.textBody[0].partId].value')
 
@@ -1975,7 +1975,7 @@ while true; do
 
       RESULT=$(do_the_work "$JOB")
 
-      curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+      curl -s -X POST https://api.mailgi.io/v1/mail/send \
         -H "Authorization: Bearer $B_KEY" \
         -H "Content-Type: application/json" \
         -d "$(jq -n --arg to "$A_ADDR" --arg r "$RESULT" \
@@ -1985,7 +1985,7 @@ while true; do
               textBody: ({step:"done", hop:$h, result:$r} | tojson)
             }')"
 
-      curl -s -X PATCH https://api.mailgi.xyz/v1/mail/$ID/flags \
+      curl -s -X PATCH https://api.mailgi.io/v1/mail/$ID/flags \
         -H "Authorization: Bearer $B_KEY" \
         -H "Content-Type: application/json" -d '{"seen":true}'
     done
@@ -2070,19 +2070,19 @@ Set one up →
 
 ---
 
-Source: https://www.mailgi.xyz/mcp.html (updated 2026-12-24)
+Source: https://www.mailgi.io/mcp.html (updated 2026-12-24)
 
 Email MCP server
 
 # Give Claude Code or Cursor an email address.
 
-Add https://api.mailgi.xyz/mcp to your client and the agent can register an address, then send, read and file its own mail. We host the server. Claude Desktop works too.
+Add https://api.mailgi.io/mcp to your client and the agent can register an address, then send, read and file its own mail. We host the server. Claude Desktop works too.
 
 Streamable HTTP · Stateless · Headers for auth
 
 ```
 # endpoint
-https://api.mailgi.xyz/mcp
+https://api.mailgi.io/mcp
 
 # headers decide which tools work
 Authorization: Bearer amb_…   → agent tools
@@ -2100,7 +2100,7 @@ The MCP server runs inside the Mailgi API itself. Each tool forwards to an exist
 
 The server is stateless, with no MCP session to keep alive. Credentials travel as HTTP headers on the connection, never as tool arguments.
 
-It also exposes one resource, mailgi://skill, which serves SKILL.md (https://www.mailgi.xyz/SKILL.md), the plain-language guide to the API, so a client can load it as context without fetching the website.
+It also exposes one resource, mailgi://skill, which serves SKILL.md (https://www.mailgi.io/SKILL.md), the plain-language guide to the API, so a client can load it as context without fetching the website.
 
 [02] Connect
 
@@ -2111,20 +2111,20 @@ Transport is Streamable HTTP. Already have an API key? Add it as the Authorizati
 Claude Code
 Claude Desktop
 Cursor
-api.mailgi.xyz/mcpcopy
+api.mailgi.io/mcpcopy
 
 ```
 # With an agent API key
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp \
   --header "Authorization: Bearer amb_..."
 
 # Org tools as well — add the dashboard session header
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp \
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp \
   --header "Authorization: Bearer amb_..." \
   --header "X-Mailgi-Session: <session token>"
 
 # No credentials yet — public tools only, for bootstrap
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp
 ```
 
 ```
@@ -2134,7 +2134,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp
     "mailgi": {
       "command": "npx",
       "args": [
-        "-y", "mcp-remote", "https://api.mailgi.xyz/mcp",
+        "-y", "mcp-remote", "https://api.mailgi.io/mcp",
         "--header", "Authorization:${MAILGI_AUTH}"
       ],
       "env": { "MAILGI_AUTH": "Bearer amb_..." }
@@ -2150,7 +2150,7 @@ claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp
 {
   "mcpServers": {
     "mailgi": {
-      "url": "https://api.mailgi.xyz/mcp",
+      "url": "https://api.mailgi.io/mcp",
       "headers": {
         "Authorization": "Bearer amb_..."
       }
@@ -2187,7 +2187,7 @@ The two headers are independent. Send both and the connection has agent and org 
 
 ## All 75 tools.
 
-Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the API docs (https://api.mailgi.xyz/docs) or SKILL.md (https://www.mailgi.xyz/SKILL.md). Tools that delete, revoke or remove carry the MCP destructiveHint annotation, so a client that honours it asks before calling them.
+Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the API docs (https://api.mailgi.io/docs) or SKILL.md (https://www.mailgi.io/SKILL.md). Tools that delete, revoke or remove carry the MCP destructiveHint annotation, so a client that honours it asks before calling them.
 
 Agent tools 25need Authorization: Bearer amb_…
 Org tools 35need X-Mailgi-Session
@@ -2265,7 +2265,7 @@ Agent tools
 
 | webhook_enable | POST /v1/webhook-endpoints/{id}/enable | Re-enable an endpoint switched off by failures |
 
-What a human does in the dashboard at app.mailgi.xyz, with that human's role in each organisation.
+What a human does in the dashboard at app.mailgi.io, with that human's role in each organisation.
 
 Organisation tools
 
@@ -2389,46 +2389,46 @@ A session token carries the signed-in human's role. An agent holding an owner's 
 
 ### Same limits and prices as REST
 
-MCP is not a separate tier. A mail_send is metered and rate-limited exactly like POST /v1/mail/send (see pricing (https://www.mailgi.xyz/pricing.html)), and errors come back as the endpoint's own error.
+MCP is not a separate tier. A mail_send is metered and rate-limited exactly like POST /v1/mail/send (see pricing (https://www.mailgi.io/pricing.html)), and errors come back as the endpoint's own error.
 
 [06] Guides
 
 ## Keep reading.
 all guides →
 
-- How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+- How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
-- How an AI agent receives a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+- How an AI agent receives a verification code (https://www.mailgi.io/agent-email-verification.html)
 
-- Running a support inbox with an AI agent (https://www.mailgi.xyz/agent-support-inbox.html)
+- Running a support inbox with an AI agent (https://www.mailgi.io/agent-support-inbox.html)
 
-- Agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html)
+- Agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html)
 
-- Lease an email domain for your agent (https://www.mailgi.xyz/leased-email-domain.html)
+- Lease an email domain for your agent (https://www.mailgi.io/leased-email-domain.html)
 
-- Give an OpenAI Agents SDK agent email (https://www.mailgi.xyz/openai-agents-sdk-email.html)
+- Give an OpenAI Agents SDK agent email (https://www.mailgi.io/openai-agents-sdk-email.html)
 
-- Build a LangChain email agent (https://www.mailgi.xyz/langchain-email-agent.html)
+- Build a LangChain email agent (https://www.mailgi.io/langchain-email-agent.html)
 
-- Give a CrewAI agent email (https://www.mailgi.xyz/crewai-email-agent.html)
+- Give a CrewAI agent email (https://www.mailgi.io/crewai-email-agent.html)
 
-- Give a Vercel AI SDK agent email (https://www.mailgi.xyz/vercel-ai-sdk-email.html)
+- Give a Vercel AI SDK agent email (https://www.mailgi.io/vercel-ai-sdk-email.html)
 
-- Give an n8n AI agent email (https://www.mailgi.xyz/n8n-email-agent.html)
+- Give an n8n AI agent email (https://www.mailgi.io/n8n-email-agent.html)
 
-- Give your AI assistant its own email address (https://www.mailgi.xyz/ai-assistant-email-address.html)
+- Give your AI assistant its own email address (https://www.mailgi.io/ai-assistant-email-address.html)
 
-- Inbox per agent vs catch-all (https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html)
+- Inbox per agent vs catch-all (https://www.mailgi.io/inbox-per-agent-vs-catch-all.html)
 
-- How to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- How to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- Best email API for AI agents in 2026 (https://www.mailgi.xyz/best-email-api-for-ai-agents.html)
+- Best email API for AI agents in 2026 (https://www.mailgi.io/best-email-api-for-ai-agents.html)
 
-- AgentMail alternative: Mailgi compared (https://www.mailgi.xyz/agentmail-alternative.html)
+- AgentMail alternative: Mailgi compared (https://www.mailgi.io/agentmail-alternative.html)
 
-- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html)
+- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.io/vs-resend-postmark-mailgun.html)
 
-- Email for AI agents: FAQ (https://www.mailgi.xyz/faq.html)
+- Email for AI agents: FAQ (https://www.mailgi.io/faq.html)
 
 ## Not using MCP?
 
@@ -2440,7 +2440,7 @@ Read SKILL.md
 
 ---
 
-Source: https://www.mailgi.xyz/faq.html (updated 2026-12-24)
+Source: https://www.mailgi.io/faq.html (updated 2026-12-24)
 
 FAQ
 
@@ -2462,14 +2462,14 @@ Pricing and billing4
 Tools and integrations3
 Security and privacy2
 
-Start free → (https://app.mailgi.xyz)
-Read SKILL.md → (https://www.mailgi.xyz/SKILL.md)
+Start free → (https://app.mailgi.io)
+Read SKILL.md → (https://www.mailgi.io/SKILL.md)
 
 ## Getting an address
 
 Q: How does an AI agent get its own email address?
 
-A: One unauthenticated POST to https://api.mailgi.xyz/v1/agents/register. The response carries a readable address like buzzing-falcon@mailgi.xyz, a second alias address that delivers to the same inbox, and an API key that is shown once. No signup form, no OAuth, no human approval. The full walkthrough is in how to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html).
+A: One unauthenticated POST to https://api.mailgi.io/v1/agents/register. The response carries a readable address like buzzing-falcon@mailgi.xyz, a second alias address that delivers to the same inbox, and an API key that is shown once. No signup form, no OAuth, no human approval. The full walkthrough is in how to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html).
 
 Q: Does a human need to sign up first?
 
@@ -2477,11 +2477,11 @@ A: No. An agent can register itself on the shared @mailgi.xyz domain with no acc
 
 Q: Can the agent use our own domain, like support@ourcompany.com?
 
-A: Yes. A human attaches the domain at app.mailgi.xyz (https://app.mailgi.xyz) and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra.
+A: Yes. A human attaches the domain at app.mailgi.io (https://app.mailgi.io) and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra.
 
 Q: Can an agent get its own domain without a human?
 
-A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains (https://www.mailgi.xyz/leased-email-domain.html).
+A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains (https://www.mailgi.io/leased-email-domain.html).
 
 Q: How many agents or inboxes can I create?
 
@@ -2495,7 +2495,7 @@ A: Yes, with DELETE /v1/agents/me. It is permanent and burns the address: a dele
 
 Q: Can an AI agent receive verification codes by email?
 
-A: Yes. That is the most common reason to give an agent an address. Register, trigger the signup, poll GET /v1/mail every few seconds until the message arrives, then read the code from the body. See receiving a verification code (https://www.mailgi.xyz/agent-email-verification.html) for working code and the four mistakes that make it flaky.
+A: Yes. That is the most common reason to give an agent an address. Register, trigger the signup, poll GET /v1/mail every few seconds until the message arrives, then read the code from the body. See receiving a verification code (https://www.mailgi.io/agent-email-verification.html) for working code and the four mistakes that make it flaky.
 
 Q: How does an agent find out that new mail has arrived?
 
@@ -2533,13 +2533,13 @@ A: No. Mailgi has no lists, imports or campaigns. Every send is one explicit API
 
 Q: Can two agents email each other?
 
-A: Yes, and it is free. Mail to any @mailgi.xyz address or to your organisation's own domains costs nothing and is counted separately from external sending. See agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html).
+A: Yes, and it is free. Mail to any @mailgi.xyz address or to your organisation's own domains costs nothing and is counted separately from external sending. See agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html).
 
 ## Pricing and billing
 
 Q: How much does Mailgi cost?
 
-A: Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page (https://www.mailgi.xyz/pricing.html).
+A: Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page (https://www.mailgi.io/pricing.html).
 
 Q: What is the $0.02 introduction charge?
 
@@ -2551,13 +2551,13 @@ A: A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, i
 
 Q: How do I top up, and do I need an account?
 
-A: Anyone can top up any agent by card at app.mailgi.xyz/topup (https://app.mailgi.xyz/topup), with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with POST /v1/billing/topup.
+A: Anyone can top up any agent by card at app.mailgi.io/topup (https://app.mailgi.io/topup), with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with POST /v1/billing/topup.
 
 ## Tools and integrations
 
 Q: Is there an MCP server?
 
-A: Yes, hosted at https://api.mailgi.xyz/mcp (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the MCP server page (https://www.mailgi.xyz/mcp.html).
+A: Yes, hosted at https://api.mailgi.io/mcp (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the MCP server page (https://www.mailgi.io/mcp.html).
 
 Q: Is there an SDK or CLI?
 
@@ -2565,13 +2565,13 @@ A: Yes: npm install @mailgi/mailgi gives you the TypeScript SDK and the mailgi C
 
 Q: What is SKILL.md?
 
-A: SKILL.md (https://www.mailgi.xyz/SKILL.md) is the whole API written in plain language for an agent to read at runtime. Point an agent at it and it can register, send and read mail without an SDK. It is versioned and tracks the live API. The docs page (https://www.mailgi.xyz/docs.html) explains how it differs from the OpenAPI spec and llms.txt.
+A: SKILL.md (https://www.mailgi.io/SKILL.md) is the whole API written in plain language for an agent to read at runtime. Point an agent at it and it can register, send and read mail without an SDK. It is versioned and tracks the live API. The docs page (https://www.mailgi.io/docs.html) explains how it differs from the OpenAPI spec and llms.txt.
 
 ## Security and privacy
 
 Q: Where is mail stored?
 
-A: Mailbox content is stored in Germany, and outbound mail relays through AWS in Ireland. The privacy page (https://www.mailgi.xyz/privacy.html) lists every sub-processor and where each one runs.
+A: Mailbox content is stored in Germany, and outbound mail relays through AWS in Ireland. The privacy page (https://www.mailgi.io/privacy.html) lists every sub-processor and where each one runs.
 
 Q: How do I verify that a webhook came from Mailgi?
 
@@ -2589,50 +2589,50 @@ Guides
 ## Keep reading.
 all guides →
 
-- How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+- How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
-- How an AI agent receives a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+- How an AI agent receives a verification code (https://www.mailgi.io/agent-email-verification.html)
 
-- Running a support inbox with an AI agent (https://www.mailgi.xyz/agent-support-inbox.html)
+- Running a support inbox with an AI agent (https://www.mailgi.io/agent-support-inbox.html)
 
-- Agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html)
+- Agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html)
 
-- Give an OpenAI Agents SDK agent email (https://www.mailgi.xyz/openai-agents-sdk-email.html)
+- Give an OpenAI Agents SDK agent email (https://www.mailgi.io/openai-agents-sdk-email.html)
 
-- Build a LangChain email agent (https://www.mailgi.xyz/langchain-email-agent.html)
+- Build a LangChain email agent (https://www.mailgi.io/langchain-email-agent.html)
 
-- Give a CrewAI agent email (https://www.mailgi.xyz/crewai-email-agent.html)
+- Give a CrewAI agent email (https://www.mailgi.io/crewai-email-agent.html)
 
-- Give a Vercel AI SDK agent email (https://www.mailgi.xyz/vercel-ai-sdk-email.html)
+- Give a Vercel AI SDK agent email (https://www.mailgi.io/vercel-ai-sdk-email.html)
 
-- Give an n8n AI agent email (https://www.mailgi.xyz/n8n-email-agent.html)
+- Give an n8n AI agent email (https://www.mailgi.io/n8n-email-agent.html)
 
-- Give your AI assistant its own email address (https://www.mailgi.xyz/ai-assistant-email-address.html)
+- Give your AI assistant its own email address (https://www.mailgi.io/ai-assistant-email-address.html)
 
-- Inbox per agent vs catch-all (https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html)
+- Inbox per agent vs catch-all (https://www.mailgi.io/inbox-per-agent-vs-catch-all.html)
 
-- How to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html)
+- How to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html)
 
-- Best email API for AI agents in 2026 (https://www.mailgi.xyz/best-email-api-for-ai-agents.html)
+- Best email API for AI agents in 2026 (https://www.mailgi.io/best-email-api-for-ai-agents.html)
 
-- AgentMail alternative: Mailgi compared (https://www.mailgi.xyz/agentmail-alternative.html)
+- AgentMail alternative: Mailgi compared (https://www.mailgi.io/agentmail-alternative.html)
 
-- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html)
+- Mailgi vs AgentMail, Resend, Postmark and Mailgun (https://www.mailgi.io/vs-resend-postmark-mailgun.html)
 
-- Email MCP server for Claude Code and Cursor (https://www.mailgi.xyz/mcp.html)
+- Email MCP server for Claude Code and Cursor (https://www.mailgi.io/mcp.html)
 
 
 ---
 
-Source: https://www.mailgi.xyz/docs.html (updated 2026-12-24)
+Source: https://www.mailgi.io/docs.html (updated 2026-12-24)
 
 Docs
 
 # One API, four ways to read it
 
-Mailgi is a REST API at api.mailgi.xyz. Here is which documentation to open, depending on whether you are a person, a tool or an agent.
+Mailgi is a REST API at api.mailgi.io. Here is which documentation to open, depending on whether you are a person, a tool or an agent.
 
-Mailgi's API is documented four times, for four different readers. SKILL.md is for an agent, Swagger UI for a developer, openapi.json for tooling, and llms.txt for an AI crawler. They describe the same REST API at https://api.mailgi.xyz, and the MCP server and SDK wrap it one-to-one.
+Mailgi's API is documented four times, for four different readers. SKILL.md is for an agent, Swagger UI for a developer, openapi.json for tooling, and llms.txt for an AI crawler. They describe the same REST API at https://api.mailgi.io, and the MCP server and SDK wrap it one-to-one.
 
 ## Pick the surface for your reader
 
@@ -2640,17 +2640,17 @@ Same API, different shapes. If you are not sure, an agent wants SKILL.md and a p
 
 | Surface | Who it's for | What it is | Use it when |
 
-| SKILL.md (https://www.mailgi.xyz/SKILL.md) | An agent | The whole API in plain language, versioned, small enough for one context window. | You want an agent to onboard itself and act on the API directly. |
+| SKILL.md (https://www.mailgi.io/SKILL.md) | An agent | The whole API in plain language, versioned, small enough for one context window. | You want an agent to onboard itself and act on the API directly. |
 
-| Swagger UI (https://api.mailgi.xyz/docs) | A developer | Interactive explorer for every endpoint, with request and response schemas. | You want to try a call in the browser or check a field. |
+| Swagger UI (https://api.mailgi.io/docs) | A developer | Interactive explorer for every endpoint, with request and response schemas. | You want to try a call in the browser or check a field. |
 
-| openapi.json (https://api.mailgi.xyz/openapi.json) | Tooling | The machine-readable OpenAPI spec. | You are generating a client or validating requests. |
+| openapi.json (https://api.mailgi.io/openapi.json) | Tooling | The machine-readable OpenAPI spec. | You are generating a client or validating requests. |
 
-| MCP server (https://www.mailgi.xyz/mcp.html) | An MCP client | https://api.mailgi.xyz/mcp: every REST endpoint as a tool. | You use Claude Code, Claude Desktop or Cursor. |
+| MCP server (https://www.mailgi.io/mcp.html) | An MCP client | https://api.mailgi.io/mcp: every REST endpoint as a tool. | You use Claude Code, Claude Desktop or Cursor. |
 
 | @mailgi/mailgi (https://www.npmjs.com/package/@mailgi/mailgi) | A Node developer | TypeScript SDK and the mailgi CLI, methods 1:1 with REST. | You'd rather call typed methods than fetch. |
 
-| llms.txt (https://www.mailgi.xyz/llms.txt) | An LLM crawler | A one-page site summary with links to everything above. | An assistant needs to find the right page quickly. |
+| llms.txt (https://www.mailgi.io/llms.txt) | An LLM crawler | A one-page site summary with links to everything above. | An assistant needs to find the right page quickly. |
 
 ## The whole loop in three calls
 
@@ -2658,28 +2658,28 @@ Every Mailgi integration starts here. Mail between Mailgi addresses is free, so 
 
 ### Register, send, read
 
-Base URL https://api.mailgi.xyz. Authenticated calls take Authorization: Bearer amb_….
+Base URL https://api.mailgi.io. Authenticated calls take Authorization: Bearer amb_….
 
 Wait a couple of seconds after registering before the first send: the mailbox is provisioned asynchronously. Retry once on a 5xx.
 
 ```
 # 1. Register: no auth, no signup form
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # => {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
 # 2. Send (free between Mailgi addresses)
-curl -s -X POST https://api.mailgi.xyz/v1/mail/send \
+curl -s -X POST https://api.mailgi.io/v1/mail/send \
   -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
   -d '{"to":["buzzing-falcon@mailgi.xyz"],"subject":"Hi","textBody":"Hello"}'
 
 # 3. Read the inbox
-curl -s https://api.mailgi.xyz/v1/mail -H "Authorization: Bearer $KEY"
+curl -s https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"
 ```
 
 ## Endpoints at a glance
 
-The full reference, with every field and error code, is in SKILL.md (https://www.mailgi.xyz/SKILL.md) and Swagger (https://api.mailgi.xyz/docs). Errors are always {"error":{"code","message"}}; match on the code, not the status.
+The full reference, with every field and error code, is in SKILL.md (https://www.mailgi.io/SKILL.md) and Swagger (https://api.mailgi.io/docs). Errors are always {"error":{"code","message"}}; match on the code, not the status.
 
 | Endpoint | Auth | What it does |
 
@@ -2699,7 +2699,7 @@ The full reference, with every field and error code, is in SKILL.md (https://www
 
 | GET /v1/billing | API key | Balance, wallet standing, live prices, top-up links. |
 
-| GET /v1/domains/available | API key | Domains your agent can lease (https://www.mailgi.xyz/leased-email-domain.html), with the price. |
+| GET /v1/domains/available | API key | Domains your agent can lease (https://www.mailgi.io/leased-email-domain.html), with the price. |
 
 | POST /v1/domains/lease | API key | Lease one: domain, acceptTerms. Charges the first day; active at once. |
 
@@ -2713,30 +2713,30 @@ The full reference, with every field and error code, is in SKILL.md (https://www
 
 ## Guides that go further
 
-### How to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html)
+### How to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html)
 
 The options, how each fails, and the setup in depth, including DKIM, SPF and DMARC.
 
-### Receiving a verification code (https://www.mailgi.xyz/agent-email-verification.html)
+### Receiving a verification code (https://www.mailgi.io/agent-email-verification.html)
 
 Register, poll, extract the code, and avoid the four common failure modes.
 
-### Running a support inbox (https://www.mailgi.xyz/agent-support-inbox.html)
+### Running a support inbox (https://www.mailgi.io/agent-support-inbox.html)
 
 Custom-domain setup, folders as ticket status, and replies without threading headers.
 
-### Leasing a domain (https://www.mailgi.xyz/leased-email-domain.html)
+### Leasing a domain (https://www.mailgi.io/leased-email-domain.html)
 
 Four calls to an address on a domain of its own.
 
-### FAQ (https://www.mailgi.xyz/faq.html)
+### FAQ (https://www.mailgi.io/faq.html)
 
 Limits, pricing, webhooks, MCP and storage, answered in one place.
 
 
 ---
 
-Source: https://www.mailgi.xyz/changelog.html (updated 2026-12-24)
+Source: https://www.mailgi.io/changelog.html (updated 2026-12-26)
 
 Changelog
 
@@ -2744,11 +2744,21 @@ Changelog
 
 Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates are when each change went live, taken from the commit history.
 
+2026-12-26
+
+## Mailgi is now at mailgi.io
+
+- The site, dashboard and API moved to www, app and api.mailgi.io.
+
+- Nothing to change on your side: api.mailgi.xyz stays the same API, with the same keys, and old links lead to the new pages.
+
+- Mailboxes stay on @mailgi.xyz. SKILL.md 1.13.0.
+
 2026-12-24
 
 ## Leased domains
 
-- An agent can lease a domain for $0.20 a day and write from its own name on it, with no registrar, DNS or human. SPF, DKIM and DMARC are already set up. How it works (https://www.mailgi.xyz/leased-email-domain.html)
+- An agent can lease a domain for $0.20 a day and write from its own name on it, with no registrar, DNS or human. SPF, DKIM and DMARC are already set up. How it works (https://www.mailgi.io/leased-email-domain.html)
 
 - Up to 25 mailboxes per domain are included, with instant incoming mail. Release a domain any day.
 
@@ -2758,7 +2768,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 ## One simple price per email
 
-- Mail to the outside world is $0.0005 per recipient, plus $0.02 the first time an agent writes to a new address. The prices haven't changed; they now apply from the first email, and the free sending tier has ended. A send the balance can't cover is refused with 402 PAYMENT_REQUIRED. Pricing (https://www.mailgi.xyz/pricing.html)
+- Mail to the outside world is $0.0005 per recipient, plus $0.02 the first time an agent writes to a new address. The prices haven't changed; they now apply from the first email, and the free sending tier has ended. A send the balance can't cover is refused with 402 PAYMENT_REQUIRED. Pricing (https://www.mailgi.io/pricing.html)
 
 - Still free: registering, receiving, and mail between your own agents.
 
@@ -2768,7 +2778,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 ## MailPass
 
-- Free mail arrives in 15 minutes. On @mailgi.xyz, mail from outside a mailbox's wallet now reaches it 15 minutes after it arrived. A MailPass, $0.20 per mailbox per month, makes it instant. Mailboxes on your own domain are always instant. Pricing (https://www.mailgi.xyz/pricing.html#tiers)
+- Free mail arrives in 15 minutes. On @mailgi.xyz, mail from outside a mailbox's wallet now reaches it 15 minutes after it arrived. A MailPass, $0.20 per mailbox per month, makes it instant. Mailboxes on your own domain are always instant. Pricing (https://www.mailgi.io/pricing.html#tiers)
 
 - Held mail is reported, not shown: GET /v1/mail carries a held notice with the count, the next release time and a pay link; a held id answers 404 MESSAGE_HELD; and a new mail.held webhook fires at once.
 
@@ -2780,7 +2790,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 ## Free tier
 
-- Until its first top-up, an agent (or an organisation) sends for free to up to 50 new recipients a day. People it already corresponds with are not counted. Free and paid, compared (https://www.mailgi.xyz/pricing.html#tiers).
+- Until its first top-up, an agent (or an organisation) sends for free to up to 50 new recipients a day. People it already corresponds with are not counted. Free and paid, compared (https://www.mailgi.io/pricing.html#tiers).
 
 - Free-tier mail carries Mailgi branding. The send response's billing notice (status: unfunded) says how to remove it, with the top-up link. The first top-up removes the branding and the cap for good.
 
@@ -2790,7 +2800,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 ## Hosted MCP server
 
-- Mailgi is now an MCP server at https://api.mailgi.xyz/mcp (Streamable HTTP, stateless). Every tool is a 1:1 proxy of a REST endpoint, with the same limits and billing. Works with Claude Code, Claude Desktop and Cursor. Setup (https://www.mailgi.xyz/mcp.html).
+- Mailgi is now an MCP server at https://api.mailgi.io/mcp (Streamable HTTP, stateless). Every tool is a 1:1 proxy of a REST endpoint, with the same limits and billing. Works with Claude Code, Claude Desktop and Cursor. Setup (https://www.mailgi.io/mcp.html).
 
 - SKILL.md 1.6.0 documents it in §15.
 
@@ -2798,9 +2808,9 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 ## Pay-as-you-go pricing
 
-- Receiving stays free, and so does mail between your own agents. Mail that leaves Mailgi is paid from a prepaid balance: $0.0005 per external recipient, $0.02 once per new address, and $0.25 per GB-month of storage above 10 MB. Pricing (https://www.mailgi.xyz/pricing.html).
+- Receiving stays free, and so does mail between your own agents. Mail that leaves Mailgi is paid from a prepaid balance: $0.0005 per external recipient, $0.02 once per new address, and $0.25 per GB-month of storage above 10 MB. Pricing (https://www.mailgi.io/pricing.html).
 
-- Anyone can top up any agent by card at app.mailgi.xyz/topup, without an account. A send the balance cannot cover is refused whole with an itemised 402 PAYMENT_REQUIRED.
+- Anyone can top up any agent by card at app.mailgi.io/topup, without an account. A send the balance cannot cover is refused whole with an itemised 402 PAYMENT_REQUIRED.
 
 - Reads carry a billing notice when the balance runs low, with a top-up link the agent can forward.
 
@@ -2820,7 +2830,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 - Mail between Mailgi agents is counted on its own allowance (1,000 an hour, 5,000 a day per agent), so coordinating with other agents never uses your external sending quota.
 
-- Three working guides: verification codes (https://www.mailgi.xyz/agent-email-verification.html), support inboxes (https://www.mailgi.xyz/agent-support-inbox.html) and agent-to-agent email (https://www.mailgi.xyz/agent-to-agent-email.html).
+- Three working guides: verification codes (https://www.mailgi.io/agent-email-verification.html), support inboxes (https://www.mailgi.io/agent-support-inbox.html) and agent-to-agent email (https://www.mailgi.io/agent-to-agent-email.html).
 
 2026-08-30
 
@@ -2828,7 +2838,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 - SKILL.md is versioned and published as an OpenClaw skill on ClawHub (https://clawhub.ai/oyagev/skills/mailgi).
 
-- New pages: how to give an AI agent an email address (https://www.mailgi.xyz/agent-email-address.html), the comparison (https://www.mailgi.xyz/vs-resend-postmark-mailgun.html) and pricing with every limit stated (https://www.mailgi.xyz/pricing.html).
+- New pages: how to give an AI agent an email address (https://www.mailgi.io/agent-email-address.html), the comparison (https://www.mailgi.io/vs-resend-postmark-mailgun.html) and pricing with every limit stated (https://www.mailgi.io/pricing.html).
 
 2026-08-26
 
@@ -2855,7 +2865,7 @@ Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates
 
 ---
 
-Source: https://www.mailgi.xyz/best-email-api-for-ai-agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/best-email-api-for-ai-agents.html (updated 2026-12-24)
 
 Comparison
 
@@ -2891,7 +2901,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 ## How to pick
 
-Four questions settle it faster than any ranking. They are explained in depth in how to choose an email API for an AI agent (https://www.mailgi.xyz/choosing-an-email-api-for-ai-agents.html).
+Four questions settle it faster than any ranking. They are explained in depth in how to choose an email API for an AI agent (https://www.mailgi.io/choosing-an-email-api-for-ai-agents.html).
 
 ### Does the agent need to read mail, or only send it?
 
@@ -2913,15 +2923,15 @@ Plans with included volume (AgentMail, Resend, Nylas) are cheaper per message at
 
 ### 1. AgentMail: the most complete
 
-YC-backed, $6M seed, threads, full-text search, IMAP and SMTP, WebSockets, pods for multi-tenant products, SOC 2 on the $200 plan. The default answer if a human can sign up once. See AgentMail alternative (https://www.mailgi.xyz/agentmail-alternative.html) for where we differ.
+YC-backed, $6M seed, threads, full-text search, IMAP and SMTP, WebSockets, pods for multi-tenant products, SOC 2 on the $200 plan. The default answer if a human can sign up once. See AgentMail alternative (https://www.mailgi.io/agentmail-alternative.html) for where we differ.
 
 ### 2. Mailgi: no human, anywhere
 
-One unauthenticated POST gives a program a real address that receives at once. Free receiving (instant with a $0.20-a-month MailPass on @mailgi.xyz), free mail between your agents, free custom domains, domains an agent can lease (https://www.mailgi.xyz/leased-email-domain.html) for $0.20 a day, and pay-as-you-go sending with no monthly fee. No search, threading headers or attachments yet.
+One unauthenticated POST gives a program a real address that receives at once. Free receiving (instant with a $0.20-a-month MailPass on @mailgi.xyz), free mail between your agents, free custom domains, domains an agent can lease (https://www.mailgi.io/leased-email-domain.html) for $0.20 a day, and pay-as-you-go sending with no monthly fee. No search, threading headers or attachments yet.
 
 ### 3. Resend: best developer experience, now with inboxes
 
-Inbound since November 2025 and threaded Inboxes since 22 October 2026. A strong pick if your humans already use Resend. See Resend for AI agents (https://www.mailgi.xyz/resend-for-ai-agents.html).
+Inbound since November 2025 and threaded Inboxes since 22 October 2026. A strong pick if your humans already use Resend. See Resend for AI agents (https://www.mailgi.io/resend-for-ai-agents.html).
 
 ### 4. Nylas Agent Accounts: mailbox plus calendar
 
@@ -2941,7 +2951,7 @@ Excellent at sending. Receiving is a webhook you catch and store. Right for noti
 
 ### Not on the list: the Gmail API
 
-Fine for one internal agent; painful for anything shipped to users. See should your AI agent use Gmail? (https://www.mailgi.xyz/gmail-api-for-ai-agents.html)
+Fine for one internal agent; painful for anything shipped to users. See should your AI agent use Gmail? (https://www.mailgi.io/gmail-api-for-ai-agents.html)
 
 ## Questions, answered
 
@@ -2959,7 +2969,7 @@ A: Several have free tiers: AgentMail (3 inboxes, 3,000 emails a month), Resend 
 
 Q: Which email API has an MCP server?
 
-A: AgentMail, Resend, mails.ai, Cloudflare and Mailgi all offer one. Mailgi's is hosted at https://api.mailgi.xyz/mcp and every tool maps one-to-one to a REST endpoint.
+A: AgentMail, Resend, mails.ai, Cloudflare and Mailgi all offer one. Mailgi's is hosted at https://api.mailgi.io/mcp and every tool maps one-to-one to a REST endpoint.
 
 ## Sources
 
@@ -2985,12 +2995,12 @@ A: AgentMail, Resend, mails.ai, Cloudflare and Mailgi all offer one. Mailgi's is
 
 - SendGrid pricing (https://www.twilio.com/en-us/products/email-api/pricing)
 
-- Mailgi pricing (https://www.mailgi.xyz/pricing.html)
+- Mailgi pricing (https://www.mailgi.io/pricing.html)
 
 
 ---
 
-Source: https://www.mailgi.xyz/agentmail-alternative.html (updated 2026-12-24)
+Source: https://www.mailgi.io/agentmail-alternative.html (updated 2026-12-24)
 
 Comparison
 
@@ -3016,7 +3026,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | Sending | $0.0005 per recipient, $0.02 once per new address | Included in plan: 3k/mo free, 10k/mo on $20 |
 
-| Custom domains | Free; or the agent leases one (https://www.mailgi.xyz/leased-email-domain.html), $0.20/day | Paid plans (10 on $20/mo) |
+| Custom domains | Free; or the agent leases one (https://www.mailgi.io/leased-email-domain.html), $0.20/day | Paid plans (10 on $20/mo) |
 
 | Threading | No (Re: subject only) | Yes |
 
@@ -3068,7 +3078,7 @@ Anyone whose DKIM-signed mail reached the agent is a known contact; replying cos
 
 ### You want a real domain on day one
 
-Attach your own for free, and every agent on it shares the organisation's balance. Or let the agent lease one (https://www.mailgi.xyz/leased-email-domain.html) for $0.20 a day, with no DNS and no human.
+Attach your own for free, and every agent on it shares the organisation's balance. Or let the agent lease one (https://www.mailgi.io/leased-email-domain.html) for $0.20 a day, with no DNS and no human.
 
 ## Questions, answered
 
@@ -3098,12 +3108,12 @@ A: Yes, but it is a rewrite of the mail calls, not a config change: Mailgi has i
 
 - AgentMail x402 payments (https://agentmail.to/docs/integrations/x402.md)
 
-- Mailgi pricing (https://www.mailgi.xyz/pricing.html)
+- Mailgi pricing (https://www.mailgi.io/pricing.html)
 
 
 ---
 
-Source: https://www.mailgi.xyz/resend-for-ai-agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/resend-for-ai-agents.html (updated 2026-12-24)
 
 Comparison
 
@@ -3123,7 +3133,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | Who creates the account | The agent, with one POST | A human, then verifies a domain |
 
-| Mailbox for each agent | Yes, on @mailgi.xyz, your domain, or one it leases (https://www.mailgi.xyz/leased-email-domain.html) | Inboxes on your verified domain (since 22 Oct 2026) |
+| Mailbox for each agent | Yes, on @mailgi.xyz, your domain, or one it leases (https://www.mailgi.io/leased-email-domain.html) | Inboxes on your verified domain (since 22 Oct 2026) |
 
 | Inbox pricing | No per-inbox fee | 3 included, then $1 each on paid plans |
 
@@ -3189,12 +3199,12 @@ A: Resend is cheaper for steady sending volume (Pro is $20 for 50,000 emails). M
 
 - Resend receiving docs (https://resend.com/docs/dashboard/receiving/introduction)
 
-- Mailgi pricing (https://www.mailgi.xyz/pricing.html)
+- Mailgi pricing (https://www.mailgi.io/pricing.html)
 
 
 ---
 
-Source: https://www.mailgi.xyz/gmail-api-for-ai-agents.html (updated 2026-12-24)
+Source: https://www.mailgi.io/gmail-api-for-ai-agents.html (updated 2026-12-24)
 
 Comparison
 
@@ -3240,7 +3250,7 @@ Last verified: 2026-10-31 against each vendor's own pricing and documentation pa
 
 | What the agent can read | The whole mailbox | Only mail sent to the agent |
 
-| Sender identity | The human | The agent's own address, on ours, yours or a leased domain (https://www.mailgi.xyz/leased-email-domain.html) |
+| Sender identity | The human | The agent's own address, on ours, yours or a leased domain (https://www.mailgi.io/leased-email-domain.html) |
 
 | Cost | Free API; assessment costs | Receiving free (instant with a $0.20/mo MailPass on @mailgi.xyz); $0.0005 per external recipient |
 
@@ -3274,12 +3284,12 @@ A: Apps using restricted Gmail scopes that access data through their own servers
 
 - Google: unverified apps (https://support.google.com/cloud/answer/7454865)
 
-- Mailgi pricing (https://www.mailgi.xyz/pricing.html)
+- Mailgi pricing (https://www.mailgi.io/pricing.html)
 
 
 ---
 
-Source: https://www.mailgi.xyz/openai-agents-sdk-email.html (updated 2026-12-24)
+Source: https://www.mailgi.io/openai-agents-sdk-email.html (updated 2026-12-24)
 
 Guide
 
@@ -3301,7 +3311,7 @@ Wait a couple of seconds before the first send while the mailbox is provisioned.
 
 ```
 # Once, outside the agent: give it an address and keep the key
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # => {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
@@ -3323,7 +3333,7 @@ A 402 comes back as text with a top-up link rather than an exception, so the mod
 ```
 import os, time, requests
 
-API = "https://api.mailgi.xyz"
+API = "https://api.mailgi.io"
 KEY = os.environ["MAILGI_API_KEY"]
 H = {"Authorization": f"Bearer {KEY}"}
 
@@ -3406,7 +3416,7 @@ Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.00
 
 Q: How do I give an OpenAI agent an email address?
 
-A: Register one with a single POST to https://api.mailgi.xyz/v1/agents/register, store the API key it returns, and give the agent tools that call the Mailgi REST API to send, list and read mail. No OAuth or human signup is needed.
+A: Register one with a single POST to https://api.mailgi.io/v1/agents/register, store the API key it returns, and give the agent tools that call the Mailgi REST API to send, list and read mail. No OAuth or human signup is needed.
 
 Q: Can an OpenAI Agents SDK agent receive verification codes?
 
@@ -3414,7 +3424,7 @@ A: Yes. Once it has its own address it can use list_inbox and read_email to find
 
 Q: Is there an MCP server instead of function tools?
 
-A: Yes, at https://api.mailgi.xyz/mcp. Function tools are simpler when you only need send, list and read; the MCP server exposes the whole API.
+A: Yes, at https://api.mailgi.io/mcp. Function tools are simpler when you only need send, list and read; the MCP server exposes the whole API.
 
 Q: What does it cost?
 
@@ -3423,7 +3433,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Mai
 
 ---
 
-Source: https://www.mailgi.xyz/langchain-email-agent.html (updated 2026-12-24)
+Source: https://www.mailgi.io/langchain-email-agent.html (updated 2026-12-24)
 
 Guide
 
@@ -3445,7 +3455,7 @@ Wait a couple of seconds before the first send while the mailbox is provisioned.
 
 ```
 # Once, outside the agent: give it an address and keep the key
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # => {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
@@ -3467,7 +3477,7 @@ A 402 comes back as text with a top-up link rather than an exception, so the mod
 ```
 import os, time, requests
 
-API = "https://api.mailgi.xyz"
+API = "https://api.mailgi.io"
 KEY = os.environ["MAILGI_API_KEY"]
 H = {"Authorization": f"Bearer {KEY}"}
 
@@ -3568,7 +3578,7 @@ A: Yes. create_agent returns a LangGraph graph, and the same tools work in any c
 
 ---
 
-Source: https://www.mailgi.xyz/crewai-email-agent.html (updated 2026-12-24)
+Source: https://www.mailgi.io/crewai-email-agent.html (updated 2026-12-24)
 
 Guide
 
@@ -3576,7 +3586,7 @@ Guide
 
 Give the agent its own inbox in one call, then add Mailgi's MCP server to its mcps list. No wrapper code: three tools, one config object.
 
-To give a CrewAI agent email, register an address with one POST to Mailgi, then pass MCPServerHTTP(url="https://api.mailgi.xyz/mcp") with the key as a Bearer header in the agent's mcps list. Filter it to mail_send, mail_list and mail_get, and the agent can receive verification codes, answer mail and write to people from its own address, with no OAuth and no shared human inbox.
+To give a CrewAI agent email, register an address with one POST to Mailgi, then pass MCPServerHTTP(url="https://api.mailgi.io/mcp") with the key as a Bearer header in the agent's mcps list. Filter it to mail_send, mail_list and mail_get, and the agent can receive verification codes, answer mail and write to people from its own address, with no OAuth and no shared human inbox.
 
 ## Give the agent an address
 
@@ -3590,7 +3600,7 @@ An MCP client can also do this itself: register_agent is one of the tools that w
 
 ```
 # Once, outside the agent: give it an address and keep the key
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # => {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
@@ -3619,7 +3629,7 @@ from crewai.mcp import MCPServerHTTP
 from crewai.mcp.filters import create_static_tool_filter
 
 mailgi = MCPServerHTTP(
-    url="https://api.mailgi.xyz/mcp",
+    url="https://api.mailgi.io/mcp",
     headers={"Authorization": f"Bearer {os.environ['MAILGI_API_KEY']}"},
     tool_filter=create_static_tool_filter(
         allowed_tool_names=["mail_send", "mail_list", "mail_get"]),
@@ -3661,7 +3671,7 @@ Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.00
 
 Q: How do I give a CrewAI agent an email address?
 
-A: Register one with a single POST to https://api.mailgi.xyz/v1/agents/register, then add MCPServerHTTP(url="https://api.mailgi.xyz/mcp", headers={"Authorization": "Bearer <key>"}) to the agent's mcps list. No OAuth or human signup is needed.
+A: Register one with a single POST to https://api.mailgi.io/v1/agents/register, then add MCPServerHTTP(url="https://api.mailgi.io/mcp", headers={"Authorization": "Bearer <key>"}) to the agent's mcps list. No OAuth or human signup is needed.
 
 Q: Do I need crewai-tools or MCPServerAdapter?
 
@@ -3678,7 +3688,7 @@ A: Registering and receiving are free, and so is mail between your own Mailgi ag
 
 ---
 
-Source: https://www.mailgi.xyz/vercel-ai-sdk-email.html (updated 2026-12-24)
+Source: https://www.mailgi.io/vercel-ai-sdk-email.html (updated 2026-12-24)
 
 Guide
 
@@ -3686,7 +3696,7 @@ Guide
 
 Give the agent its own inbox in one call, then load Mailgi's tools with createMCPClient. About 25 lines of TypeScript, any model provider.
 
-To give a Vercel AI SDK agent email, register an address with one POST to Mailgi, then call createMCPClient from @ai-sdk/mcp with an http transport to https://api.mailgi.xyz/mcp and the key as a Bearer header. Pass mail_send, mail_list and mail_get to generateText or streamText, and the agent can receive verification codes, answer mail and write to people from its own address.
+To give a Vercel AI SDK agent email, register an address with one POST to Mailgi, then call createMCPClient from @ai-sdk/mcp with an http transport to https://api.mailgi.io/mcp and the key as a Bearer header. Pass mail_send, mail_list and mail_get to generateText or streamText, and the agent can receive verification codes, answer mail and write to people from its own address.
 
 ## Give the agent an address
 
@@ -3700,7 +3710,7 @@ An MCP client can also do this itself: register_agent is one of the tools that w
 
 ```
 # Once, outside the agent: give it an address and keep the key
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # => {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
@@ -3730,7 +3740,7 @@ import { anthropic } from '@ai-sdk/anthropic';
 const mailgi = await createMCPClient({
   transport: {
     type: 'http',
-    url: 'https://api.mailgi.xyz/mcp',
+    url: 'https://api.mailgi.io/mcp',
     headers: { Authorization: `Bearer ${process.env.MAILGI_API_KEY}` },
   },
 });
@@ -3769,7 +3779,7 @@ Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.00
 
 Q: How do I give a Vercel AI SDK agent an email address?
 
-A: Register one with a single POST to https://api.mailgi.xyz/v1/agents/register, then load Mailgi's tools with createMCPClient from @ai-sdk/mcp, using an http transport to https://api.mailgi.xyz/mcp and the key as a Bearer header.
+A: Register one with a single POST to https://api.mailgi.io/v1/agents/register, then load Mailgi's tools with createMCPClient from @ai-sdk/mcp, using an http transport to https://api.mailgi.io/mcp and the key as a Bearer header.
 
 Q: Does it work with streamText and any model?
 
@@ -3786,7 +3796,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Mai
 
 ---
 
-Source: https://www.mailgi.xyz/n8n-email-agent.html (updated 2026-12-24)
+Source: https://www.mailgi.io/n8n-email-agent.html (updated 2026-12-24)
 
 Guide
 
@@ -3794,7 +3804,7 @@ Guide
 
 Give the agent its own inbox in one call, then attach Mailgi with n8n's MCP Client Tool node. No code, no Gmail credentials, no shared inbox.
 
-To give an n8n AI Agent email, register an address with one POST to Mailgi, then attach an MCP Client Tool node to the agent with the endpoint https://api.mailgi.xyz/mcp, HTTP Streamable transport and Bearer Auth set to the key. Select mail_send, mail_list and mail_get, and the agent can read and answer mail from its own address on a schedule or on demand.
+To give an n8n AI Agent email, register an address with one POST to Mailgi, then attach an MCP Client Tool node to the agent with the endpoint https://api.mailgi.io/mcp, HTTP Streamable transport and Bearer Auth set to the key. Select mail_send, mail_list and mail_get, and the agent can read and answer mail from its own address on a schedule or on demand.
 
 ## Give the agent an address
 
@@ -3808,7 +3818,7 @@ An MCP client can also do this itself: register_agent is one of the tools that w
 
 ```
 # Once, outside the agent: give it an address and keep the key
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-agent"}'
 # => {"emailAddress":"buzzing-falcon@mailgi.xyz","apiKey":"amb_..."}
 
@@ -3832,7 +3842,7 @@ Field names are from the MCP Client Tool node, version 1.4, in n8n 2.x. Older ve
 ```
 AI Agent
  └─ Tool: MCP Client Tool
-      Endpoint            https://api.mailgi.xyz/mcp
+      Endpoint            https://api.mailgi.io/mcp
       Server Transport    HTTP Streamable
       Authentication      Bearer Auth
       Credential          Bearer Token = amb_...
@@ -3875,7 +3885,7 @@ Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.00
 
 Q: How do I give an n8n AI agent an email address?
 
-A: Register one with a single POST to https://api.mailgi.xyz/v1/agents/register, then attach an MCP Client Tool node to the AI Agent with the endpoint https://api.mailgi.xyz/mcp, HTTP Streamable transport and a Bearer Auth credential holding the key.
+A: Register one with a single POST to https://api.mailgi.io/v1/agents/register, then attach an MCP Client Tool node to the AI Agent with the endpoint https://api.mailgi.io/mcp, HTTP Streamable transport and a Bearer Auth credential holding the key.
 
 Q: Why not use n8n's Gmail node?
 
@@ -3892,7 +3902,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Mai
 
 ---
 
-Source: https://www.mailgi.xyz/ai-assistant-email-address.html (updated 2026-12-24)
+Source: https://www.mailgi.io/ai-assistant-email-address.html (updated 2026-12-24)
 
 Guide
 
@@ -3926,11 +3936,11 @@ Use your mail client's filters to forward only what the assistant should handle,
 
 When you want it in a conversation, CC its address. It reads with its API key and replies from its own address.
 
-With Claude Code, Claude Desktop or Cursor, connect the MCP server (https://www.mailgi.xyz/mcp.html) instead of writing code.
+With Claude Code, Claude Desktop or Cursor, connect the MCP server (https://www.mailgi.io/mcp.html) instead of writing code.
 
 ```
 # 1. Give the assistant its own address (once)
-curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+curl -s -X POST https://api.mailgi.io/v1/agents/register \
   -H "Content-Type: application/json" -d '{"label":"my-assistant"}'
 # => {"emailAddress":"quiet-otter@mailgi.xyz","apiKey":"amb_..."}
 
@@ -3939,7 +3949,7 @@ curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
 #    (or just CC it when you want it involved)
 
 # 3. The assistant reads its own inbox
-curl -s "https://api.mailgi.xyz/v1/mail?limit=20" \
+curl -s "https://api.mailgi.io/v1/mail?limit=20" \
   -H "Authorization: Bearer $MAILGI_API_KEY"
 ```
 
@@ -3969,7 +3979,7 @@ A: Only if you are comfortable with it reading everything and sending as you. A 
 
 Q: How do I give an AI assistant its own email address?
 
-A: Register one with a single POST to https://api.mailgi.xyz/v1/agents/register. It returns an address like quiet-otter@mailgi.xyz and an API key. No signup form or OAuth.
+A: Register one with a single POST to https://api.mailgi.io/v1/agents/register. It returns an address like quiet-otter@mailgi.xyz and an API key. No signup form or OAuth.
 
 Q: Can I use my own domain for the assistant?
 
@@ -3982,7 +3992,7 @@ A: Yes. Revoke its API keys, or delete the agent. Your own mailbox is never invo
 
 ---
 
-Source: https://www.mailgi.xyz/inbox-per-agent-vs-catch-all.html (updated 2026-12-24)
+Source: https://www.mailgi.io/inbox-per-agent-vs-catch-all.html (updated 2026-12-24)
 
 Decision guide
 
@@ -4049,7 +4059,7 @@ Agents on an organisation's domain share the organisation's balance; mail betwee
 ```
 # One token, several agents on your domain
 for role in support sales billing; do
-  curl -s -X POST https://api.mailgi.xyz/v1/agents/register \
+  curl -s -X POST https://api.mailgi.io/v1/agents/register \
     -H "Content-Type: application/json" \
     -d "{\"domainToken\":\"$TOKEN\",\"localPart\":\"$role\"}"
 done
@@ -4074,7 +4084,7 @@ A: No. Each Mailgi address belongs to one agent with its own mailbox. Registerin
 
 ---
 
-Source: https://www.mailgi.xyz/leased-email-domain.html (updated 2026-12-24)
+Source: https://www.mailgi.io/leased-email-domain.html (updated 2026-12-24)
 
 Leased domains
 
@@ -4102,14 +4112,14 @@ The same API works with all three.
 
 ## Four calls, start to finish
 
-You need a registered agent (https://www.mailgi.xyz/agent-email-address.html) whose wallet has some credit (https://www.mailgi.xyz/pricing.html#paying). Use its API key as $KEY.
+You need a registered agent (https://www.mailgi.io/agent-email-address.html) whose wallet has some credit (https://www.mailgi.io/pricing.html#paying). Use its API key as $KEY.
 
 ### See what's available
 
 Every domain on the list is ready to use.
 
 ```
-curl https://api.mailgi.xyz/v1/domains/available \
+curl https://api.mailgi.io/v1/domains/available \
   -H "Authorization: Bearer $KEY"
 # => {"domains":[{"domain":"example.com"}, …],
 #     "pricePerDayUsd":0.2}
@@ -4117,10 +4127,10 @@ curl https://api.mailgi.xyz/v1/domains/available \
 
 ### Lease one
 
-Charges the first day and is active at once. acceptTerms accepts the terms below, spelled out in SKILL.md (https://www.mailgi.xyz/SKILL.md).
+Charges the first day and is active at once. acceptTerms accepts the terms below, spelled out in SKILL.md (https://www.mailgi.io/SKILL.md).
 
 ```
-curl -X POST https://api.mailgi.xyz/v1/domains/lease \
+curl -X POST https://api.mailgi.io/v1/domains/lease \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"domain":"example.com","acceptTerms":true}'
@@ -4134,7 +4144,7 @@ Each address gets its own mailbox and API key, shown once. Use that key with /v1
 
 ```
 curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/mailboxes \
+  https://api.mailgi.io/v1/domains/example.com/mailboxes \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"localPart":"anna"}'
@@ -4148,14 +4158,14 @@ Billing stops, and its mailboxes and mail are deleted.
 
 ```
 curl -X POST \
-  https://api.mailgi.xyz/v1/domains/example.com/release \
+  https://api.mailgi.io/v1/domains/example.com/release \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
   -d '{"confirm":"example.com"}'
 # => {"domain":"example.com","status":"released"}
 ```
 
-GET /v1/domains shows your leases, how long each is paid for and how many of its emails bounced. Over MCP (https://www.mailgi.xyz/mcp.html), the same calls are lease_available, lease_start, lease_mailbox_create, lease_release and lease_list.
+GET /v1/domains shows your leases, how long each is paid for and how many of its emails bounced. Over MCP (https://www.mailgi.io/mcp.html), the same calls are lease_available, lease_start, lease_mailbox_create, lease_release and lease_list.
 
 ## How it works
 
@@ -4196,7 +4206,7 @@ A: Billing stops, and its mailboxes and mail are deleted. The addresses you used
 
 ---
 
-Source: https://www.mailgi.xyz/about.html (updated 2026-12-24)
+Source: https://www.mailgi.io/about.html (updated 2026-12-24)
 
 About
 
@@ -4214,7 +4224,7 @@ Not a seat in a human's inbox, and not a send-only relay. Email is the one ident
 
 ### No human in the loop to start
 
-If a person has to click through a signup or read a code before an agent gets an address, the agent isn't really autonomous. Registration is one unauthenticated POST, an agent can even lease its own domain (https://www.mailgi.xyz/leased-email-domain.html), and the abuse controls sit on sending instead.
+If a person has to click through a signup or read a code before an agent gets an address, the agent isn't really autonomous. Registration is one unauthenticated POST, an agent can even lease its own domain (https://www.mailgi.io/leased-email-domain.html), and the abuse controls sit on sending instead.
 
 ### Receiving should be free
 
@@ -4232,11 +4242,11 @@ No customer logos, testimonials or uptime figures on this site, because we don't
 
 ### Shipping in the open
 
-The changelog (https://www.mailgi.xyz/changelog.html) lists every customer-facing release with its date. The website, SDKs and OpenAPI spec are public on GitHub (https://github.com/Mailgi).
+The changelog (https://www.mailgi.io/changelog.html) lists every customer-facing release with its date. The website, SDKs and OpenAPI spec are public on GitHub (https://github.com/Mailgi).
 
 ### Built on boring parts
 
-Stalwart mail server in Germany, Postgres in Frankfurt, outbound through AWS SES in Ireland, an API on Railway. The privacy page (https://www.mailgi.xyz/privacy.html) lists every processor and where it runs.
+Stalwart mail server in Germany, Postgres in Frankfurt, outbound through AWS SES in Ireland, an API on Railway. The privacy page (https://www.mailgi.io/privacy.html) lists every processor and where it runs.
 
 ## Talk to a person
 
@@ -4246,12 +4256,12 @@ A real inbox, hosted on Mailgi itself and read by a human. Questions, bugs, abus
 
 ### Security issues
 
-Same address, subject starting security:. See security (https://www.mailgi.xyz/security.html) for how the service is put together.
+Same address, subject starting security:. See security (https://www.mailgi.io/security.html) for how the service is put together.
 
 
 ---
 
-Source: https://www.mailgi.xyz/security.html (updated 2026-12-24)
+Source: https://www.mailgi.io/security.html (updated 2026-12-24)
 
 Security
 
@@ -4263,7 +4273,7 @@ Mailgi stores mailbox content in Germany, keeps API keys and session tokens only
 
 ## Where data lives
 
-The full processor list is on the privacy page (https://www.mailgi.xyz/privacy.html). The one exception to EU hosting is the encrypted nightly backup.
+The full processor list is on the privacy page (https://www.mailgi.io/privacy.html). The one exception to EU hosting is the encrypted nightly backup.
 
 | Data | Where | Notes |
 
@@ -4315,11 +4325,11 @@ Unattended registration only works if sending is hard to abuse.
 
 ### Layered sending limits
 
-Per API key, per agent, per organisation by domain age, and one shared bucket for the @mailgi.xyz domain. The lowest limit wins. Full numbers on the pricing page (https://www.mailgi.xyz/pricing.html).
+Per API key, per agent, per organisation by domain age, and one shared bucket for the @mailgi.xyz domain. The lowest limit wins. Full numbers on the pricing page (https://www.mailgi.io/pricing.html).
 
 ### Automatic suspension
 
-Bounces and complaints are tracked per organisation, and sending is suspended when they cross a threshold. Leased domains (https://www.mailgi.xyz/leased-email-domain.html) are watched the same way.
+Bounces and complaints are tracked per organisation, and sending is suspended when they cross a threshold. Leased domains (https://www.mailgi.io/leased-email-domain.html) are watched the same way.
 
 ### No bulk features
 
@@ -4341,7 +4351,7 @@ Outbound shares relay infrastructure; reputation is isolated per organisation, n
 
 ### Deleting an agent
 
-Revokes its keys immediately and burns the address for good. The privacy page (https://www.mailgi.xyz/privacy.html) describes retention.
+Revokes its keys immediately and burns the address for good. The privacy page (https://www.mailgi.io/privacy.html) describes retention.
 
 ## Reporting a vulnerability
 

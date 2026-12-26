@@ -6,7 +6,7 @@
  * measurement change becomes a UI change, not a deploy.
  *
  * Configure IN THE GTM UI, deliberately not here:
- *   - cross-domain linking www.mailgi.xyz <-> app.mailgi.xyz
+ *   - cross-domain linking www.mailgi.io <-> app.mailgi.io
  *   - the Google Ads and GA4 tags themselves
  *   - conversion triggers
  *
@@ -73,7 +73,7 @@
    * — this does not replace them, and removing either breaks a different
    * dashboard.
    *
-   * NOTE: the `app.mailgi.xyz` and `SKILL.md` href substrings are now matched
+   * NOTE: the `app.mailgi.io` and `SKILL.md` href substrings are now matched
    * in TWO files, here and in analytics.js. That is the click contract in
    * docs/website-brief.md §2.4 — if you restructure CTA markup, re-check both
    * or one of them silently stops counting.
@@ -85,7 +85,7 @@
     var link = event.target && event.target.closest && event.target.closest("a[href]");
     if (!link) return;
     var href = link.getAttribute("href") || "";
-    if (href.indexOf("app.mailgi.xyz") !== -1) {
+    if (href.indexOf("app.mailgi.io") !== -1) {
       window.dataLayer.push({ event: "clicked_dashboard", source_page: window.location.pathname });
     } else if (href.indexOf("SKILL.md") !== -1) {
       window.dataLayer.push({ event: "clicked_skill_md", source_page: window.location.pathname });

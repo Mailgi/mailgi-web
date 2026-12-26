@@ -9,11 +9,11 @@
  * which means the cookie path is exercised *only in production*. A mismatch
  * between this file's attribute string and the dashboard's would therefore not
  * fail any test; it would surface as visitors being re-prompted when they cross
- * from www.mailgi.xyz to app.mailgi.xyz, with no error anywhere. The string is
+ * from www.mailgi.io to app.mailgi.io, with no error anywhere. The string is
  * pinned here so a drift is a test failure rather than a support ticket.
  *
  * And WHY NOT jsdom: its cookie jar serves from localhost and silently rejects
- * both `Domain=.mailgi.xyz` and `Secure`. A test that writes through the real
+ * both `Domain=.mailgi.io` and `Secure`. A test that writes through the real
  * jar and then reads it back can pass while asserting on nothing. This fakes
  * the hostname and intercepts the `document.cookie` setter, so what is checked
  * is the exact string the browser would receive.
@@ -104,7 +104,7 @@ console.log("consent cookie contract");
 
 /* ── 1. the exact attribute string, on a production hostname ─────────────── */
 {
-  const { body, written } = makeEnv({ hostname: "www.mailgi.xyz" });
+  const { body, written } = makeEnv({ hostname: "www.mailgi.io" });
   const banner = body.children[0];
   const accept = banner.children[1].children[1];      // actions -> [Decline, Accept]
   accept["on:click"]();
@@ -112,7 +112,7 @@ console.log("consent cookie contract");
   check("Accept writes exactly one cookie", written.cookies.length, 1);
   const c = written.cookies[0] || "";
   check("  name=value", c.split(";")[0], "mailgi_consent=granted");
-  checkMatch("  Domain=.mailgi.xyz", c, /;\s*Domain=\.mailgi\.xyz(;|$)/);
+  checkMatch("  Domain=.mailgi.io", c, /;\s*Domain=\.mailgi\.io(;|$)/);
   checkMatch("  Path=/", c, /;\s*Path=\/(;|$)/);
   checkMatch("  SameSite=Lax", c, /;\s*SameSite=Lax(;|$)/);
   checkMatch("  Secure", c, /;\s*Secure(;|$)/);
@@ -122,7 +122,7 @@ console.log("consent cookie contract");
 
 /* ── 2. Decline persists too — an unrecorded Decline re-prompts forever ──── */
 {
-  const { body, written } = makeEnv({ hostname: "www.mailgi.xyz" });
+  const { body, written } = makeEnv({ hostname: "www.mailgi.io" });
   const banner = body.children[0];
   banner.children[1].children[0]["on:click"]();       // Decline
   check("Decline writes a cookie", written.cookies.length, 1);
@@ -141,7 +141,7 @@ console.log("consent cookie contract");
 /* ── 4. read precedence: a cookie set on www must win on app ─────────────── */
 {
   const { body, win } = makeEnv({
-    hostname: "app.mailgi.xyz",
+    hostname: "app.mailgi.io",
     cookie: "mailgi_consent=granted",
     storage: { mailgi_consent: "denied" },            // stale local value
   });
@@ -153,7 +153,7 @@ console.log("consent cookie contract");
 
 /* ── 5. a declined visitor is never granted ─────────────────────────────── */
 {
-  const { body, win } = makeEnv({ hostname: "www.mailgi.xyz", cookie: "mailgi_consent=denied" });
+  const { body, win } = makeEnv({ hostname: "www.mailgi.io", cookie: "mailgi_consent=denied" });
   check("declined: no banner", body.children.length, 0);
   check("  and no consent update", win.dataLayer.filter((a) => a[0] === "consent").length, 0);
 }
@@ -162,7 +162,7 @@ console.log("consent cookie contract");
  * While GTM_ID is blank nothing is stored, so asking would be claiming
  * something untrue and taxing every landing-page visit for nothing. */
 {
-  const { body, written } = makeEnv({ hostname: "www.mailgi.xyz", gtmEnabled: false });
+  const { body, written } = makeEnv({ hostname: "www.mailgi.io", gtmEnabled: false });
   check("container disabled: no banner", body.children.length, 0);
   check("  and nothing written", written.cookies.length + Object.keys(written.storage).length, 0);
 }
@@ -172,7 +172,7 @@ console.log("consent cookie contract");
  * re-asked, and consent must be re-applied before the container reads it. */
 {
   const { body, win } = makeEnv({
-    hostname: "www.mailgi.xyz",
+    hostname: "www.mailgi.io",
     cookie: "mailgi_consent=granted",
     gtmEnabled: false,
   });

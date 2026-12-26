@@ -1,8 +1,8 @@
 # Overrides Railpack's default static-site Caddyfile (a Caddyfile at the repo
 # root replaces the generated one). Based verbatim on
 # railwayapp/railpack core/providers/staticfile/Caddyfile.template — keep it
-# in sync if that template changes; the only intentional addition is the
-# apex -> www redirect below.
+# in sync if that template changes; the only intentional additions are the
+# redirects below.
 {
 	admin off
 	persist_config off
@@ -25,20 +25,30 @@
 	respond /health 200
 
 	# ── Apex -> www, 301 ──────────────────────────────────────────────────────
-	# Restores the behaviour GitHub Pages gave us before the move to Railway
-	# (http://mailgi.xyz already 301'd to https://www.mailgi.xyz/).
+	# Every canonical, the sitemap, llms.txt and the JSON-LD name www.mailgi.io.
+	# Serving the same content on both hosts would hand search engines and AI
+	# crawlers two URLs per page. {uri} preserves path and query.
+	@apex host mailgi.io
+	redir @apex https://www.mailgi.io{uri} permanent
+
+	# ── mailgi.xyz -> mailgi.io ───────────────────────────────────────────────
+	# The old address. Pages redirect to the same path. The files agents fetch
+	# at runtime are still served here, because many fetchers report a redirect
+	# to another domain instead of following it. The IndexNow key stays so
+	# search engines can still verify the old host.
 	#
-	# This matters more than cosmetics here: every <link rel="canonical">, the
-	# sitemap, llms.txt and the JSON-LD all name www.mailgi.xyz. Serving the
-	# same content on both hosts would hand search engines and AI crawlers two
-	# URLs for every page — splitting ranking signals and directly undercutting
-	# the GEO work this site exists to support.
-	#
-	# Placed before the header/file_server directives so the redirect wins
-	# without ever touching the filesystem. {uri} preserves path and query, so
-	# https://mailgi.xyz/agents.html?x=1 lands on the www equivalent intact.
-	@apex host mailgi.xyz
-	redir @apex https://www.mailgi.xyz{uri} permanent
+	# 302 for the first days, then change to `permanent`: browsers cache a 301
+	# and it can't be taken back.
+	@agentfiles_old {
+		host mailgi.xyz www.mailgi.xyz
+		path /SKILL.md /llms.txt /llms-full.txt
+	}
+	header @agentfiles_old Link "<https://www.mailgi.io{path}>; rel=\"canonical\""
+	@old {
+		host mailgi.xyz www.mailgi.xyz
+		not path /SKILL.md /llms.txt /llms-full.txt /fe93e7cc883db5bd049b9b11bbb7b222.txt /health
+	}
+	redir @old https://www.mailgi.io{uri} 302
 
 	# ── One URL per page, 301 ─────────────────────────────────────────────────
 	# try_files below serves /agents as /agents.html, and /index.html is the

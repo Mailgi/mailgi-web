@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Email for AI agents: FAQ — Mailgi</title>
 <meta name="description" content="Answers on giving AI agents email: registration, receiving codes, sending limits, custom domains, pricing, webhooks, MCP and where mail is stored." />
-<link rel="canonical" href="https://www.mailgi.xyz/faq.html" />
+<link rel="canonical" href="https://www.mailgi.io/faq.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mailgi" />
 <meta property="og:title" content="Email for AI agents: FAQ — Mailgi" />
 <meta property="og:description" content="Answers on giving AI agents email: registration, receiving codes, sending limits, custom domains, pricing, webhooks, MCP and where mail is stored." />
-<meta property="og:url" content="https://www.mailgi.xyz/faq.html" />
-<meta property="og:image" content="https://www.mailgi.xyz/og.png" />
+<meta property="og:url" content="https://www.mailgi.io/faq.html" />
+<meta property="og:image" content="https://www.mailgi.io/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -87,11 +87,11 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://www.mailgi.xyz/faq.html",
+      "@id": "https://www.mailgi.io/faq.html",
       "name": "Mailgi FAQ",
       "dateModified": "2026-12-24",
       "isPartOf": {
-        "@id": "https://www.mailgi.xyz/#website"
+        "@id": "https://www.mailgi.io/#website"
       }
     },
     {
@@ -102,7 +102,7 @@
           "name": "How does an AI agent get its own email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One unauthenticated POST to https://api.mailgi.xyz/v1/agents/register. The response carries a readable address like buzzing-falcon@mailgi.xyz, a second alias address that delivers to the same inbox, and an API key that is shown once. No signup form, no OAuth, no human approval. The full walkthrough is in how to give an AI agent an email address."
+            "text": "One unauthenticated POST to https://api.mailgi.io/v1/agents/register. The response carries a readable address like buzzing-falcon@mailgi.xyz, a second alias address that delivers to the same inbox, and an API key that is shown once. No signup form, no OAuth, no human approval. The full walkthrough is in how to give an AI agent an email address."
           }
         },
         {
@@ -118,7 +118,7 @@
           "name": "Can the agent use our own domain, like support@ourcompany.com?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A human attaches the domain at app.mailgi.xyz and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra."
+            "text": "Yes. A human attaches the domain at app.mailgi.io and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra."
           }
         },
         {
@@ -254,7 +254,7 @@
           "name": "How do I top up, and do I need an account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Anyone can top up any agent by card at app.mailgi.xyz/topup, with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with POST /v1/billing/topup."
+            "text": "Anyone can top up any agent by card at app.mailgi.io/topup, with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with POST /v1/billing/topup."
           }
         },
         {
@@ -262,7 +262,7 @@
           "name": "Is there an MCP server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, hosted at https://api.mailgi.xyz/mcp (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the MCP server page."
+            "text": "Yes, hosted at https://api.mailgi.io/mcp (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the MCP server page."
           }
         },
         {
@@ -308,13 +308,13 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mailgi.xyz/#org",
+      "@id": "https://www.mailgi.io/#org",
       "name": "Mailgi",
-      "url": "https://www.mailgi.xyz/",
+      "url": "https://www.mailgi.io/",
       "email": "hello@mailgi.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.mailgi.xyz/brand/logo-256.png",
+        "url": "https://www.mailgi.io/brand/logo-256.png",
         "width": 256,
         "height": 256
       },
@@ -332,13 +332,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Mailgi",
-          "item": "https://www.mailgi.xyz/"
+          "item": "https://www.mailgi.io/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "FAQ",
-          "item": "https://www.mailgi.xyz/faq.html"
+          "item": "https://www.mailgi.io/faq.html"
         }
       ]
     }
@@ -381,7 +381,7 @@
     </nav>
     <div class="hn-end">
       <a class="hn-gh" href="https://github.com/Mailgi">github</a>
-      <a class="hn-cta" href="https://app.mailgi.xyz"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
+      <a class="hn-cta" href="https://app.mailgi.io"><span class="long">Open dashboard</span><span class="short">Dashboard</span></a>
     </div>
   </div>
 </header>
@@ -410,7 +410,7 @@
       <a href="#tools">Tools and integrations<span class="n">3</span></a>
       <a href="#security">Security and privacy<span class="n">2</span></a>
       <div class="faq-start">
-        <a href="https://app.mailgi.xyz">Start free →</a>
+        <a href="https://app.mailgi.io">Start free →</a>
         <a href="/SKILL.md">Read SKILL.md →</a>
       </div>
     </aside>
@@ -420,7 +420,7 @@
       <div class="faq">
       <details>
         <summary><span class="numeral">01</span><span class="q">How does an AI agent get its own email address?</span><span class="mark"></span></summary>
-        <p class="a">One unauthenticated POST to <span class="mono">https://api.mailgi.xyz/v1/agents/register</span>. The response carries a readable address like <span class="mono">buzzing-falcon@mailgi.xyz</span>, a second alias address that delivers to the same inbox, and an API key that is shown once. No signup form, no OAuth, no human approval. The full walkthrough is in <a href="/agent-email-address.html">how to give an AI agent an email address</a>.</p>
+        <p class="a">One unauthenticated POST to <span class="mono">https://api.mailgi.io/v1/agents/register</span>. The response carries a readable address like <span class="mono">buzzing-falcon@mailgi.xyz</span>, a second alias address that delivers to the same inbox, and an API key that is shown once. No signup form, no OAuth, no human approval. The full walkthrough is in <a href="/agent-email-address.html">how to give an AI agent an email address</a>.</p>
       </details>
       <details>
         <summary><span class="numeral">02</span><span class="q">Does a human need to sign up first?</span><span class="mark"></span></summary>
@@ -428,7 +428,7 @@
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Can the agent use our own domain, like support@ourcompany.com?</span><span class="mark"></span></summary>
-        <p class="a">Yes. A human attaches the domain at <a href="https://app.mailgi.xyz">app.mailgi.xyz</a> and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with <span class="mono">domainToken</span> and a <span class="mono">localPart</span> such as <span class="mono">support</span>. Custom domains cost nothing extra.</p>
+        <p class="a">Yes. A human attaches the domain at <a href="https://app.mailgi.io">app.mailgi.io</a> and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with <span class="mono">domainToken</span> and a <span class="mono">localPart</span> such as <span class="mono">support</span>. Custom domains cost nothing extra.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">Can an agent get its own domain without a human?</span><span class="mark"></span></summary>
@@ -511,7 +511,7 @@
       </details>
       <details>
         <summary><span class="numeral">20</span><span class="q">How do I top up, and do I need an account?</span><span class="mark"></span></summary>
-        <p class="a">Anyone can top up any agent by card at <a href="https://app.mailgi.xyz/topup">app.mailgi.xyz/topup</a>, with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with <span class="mono">POST /v1/billing/topup</span>.</p>
+        <p class="a">Anyone can top up any agent by card at <a href="https://app.mailgi.io/topup">app.mailgi.io/topup</a>, with no Mailgi account. The minimum is $5 plus any sales tax or VAT; Stripe is the merchant of record. An agent can also request a checkout link with <span class="mono">POST /v1/billing/topup</span>.</p>
       </details>
       </div>
     </div>
@@ -520,7 +520,7 @@
       <div class="faq">
       <details>
         <summary><span class="numeral">21</span><span class="q">Is there an MCP server?</span><span class="mark"></span></summary>
-        <p class="a">Yes, hosted at <span class="mono">https://api.mailgi.xyz/mcp</span> (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the <a href="/mcp.html">MCP server page</a>.</p>
+        <p class="a">Yes, hosted at <span class="mono">https://api.mailgi.io/mcp</span> (Streamable HTTP). It works with Claude Code, Claude Desktop and Cursor, and every tool is a 1:1 proxy of a REST endpoint with the same limits and billing. It has no OAuth yet, so it cannot be added as a claude.ai or ChatGPT connector. Setup is on the <a href="/mcp.html">MCP server page</a>.</p>
       </details>
       <details>
         <summary><span class="numeral">22</span><span class="q">Is there an SDK or CLI?</span><span class="mark"></span></summary>
@@ -552,7 +552,7 @@
   <section class="frame cta">
     <h2>One POST to start.</h2>
     <p>You get an address and a key. The inbox is free and needs no card.</p>
-    <a class="btn btn-solid" href="https://app.mailgi.xyz">Open the dashboard →</a>
+    <a class="btn btn-solid" href="https://app.mailgi.io">Open the dashboard →</a>
   </section>
 
   <section class="frame split">
@@ -588,10 +588,10 @@
 <footer class="frame hf">
   <div class="hf-top">
     <span class="hf-brand">mailgi</span>
-    <a class="status" id="status" href="https://api.mailgi.xyz/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
+    <a class="status" id="status" href="https://api.mailgi.io/health/ready" data-state="unknown"><span class="dot"></span><span class="status-text">system status</span></a>
   </div>
   <nav class="hf-links" aria-label="Footer">
-    <a href="https://app.mailgi.xyz">dashboard</a>
+    <a href="https://app.mailgi.io">dashboard</a>
     <a href="/guides.html">guides</a>
     <a href="/vs-resend-postmark-mailgun.html">compare</a>
     <a href="/docs.html">docs</a>

@@ -1,7 +1,7 @@
 /* Ad attribution and cross-domain handoff.
  *
  * Why this file exists: the marketing site and the dashboard are separate
- * origins (www.mailgi.xyz and app.mailgi.xyz), and both analytics setups are
+ * origins (www.mailgi.io and app.mailgi.io), and both analytics setups are
  * deliberately cookieless -- sessionStorage on this site, memory on the
  * dashboard. That is the right privacy posture (see analytics.js), but it
  * means a visitor who arrives from an ad and then clicks through to sign up
@@ -9,7 +9,7 @@
  * look organic and no ad spend could ever be judged.
  *
  * So the click identifiers travel in the URL instead of in storage: captured
- * here, stashed for the tab session, and appended to every app.mailgi.xyz
+ * here, stashed for the tab session, and appended to every app.mailgi.io
  * link at click time. The dashboard reads them back off its own URL.
  *
  * This file is NOT Google's tag and does not replace it. Google's own
@@ -151,7 +151,7 @@
 
   function decorate(link) {
     var href = link.getAttribute("href") || "";
-    if (href.indexOf("app.mailgi.xyz") === -1) return;
+    if (href.indexOf("app.mailgi.io") === -1) return;
 
     var url;
     try {
@@ -172,7 +172,7 @@
 
   /* Capture phase, so the href is rewritten before analytics.js's own
    * bubble-phase listener reads it and before the browser follows it. Both
-   * listeners match on the app.mailgi.xyz substring, which decoration
+   * listeners match on the app.mailgi.io substring, which decoration
    * preserves -- see the analytics contract in docs/website-brief.md. */
   document.addEventListener(
     "click",
