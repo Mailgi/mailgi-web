@@ -32,7 +32,7 @@
       "@id": "https://www.mailgi.io/changelog.html",
       "name": "Mailgi changelog",
       "datePublished": "2026-10-31",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "isPartOf": {
         "@id": "https://www.mailgi.io/#website"
       },
@@ -143,6 +143,15 @@
 
 <section class="rule-top">
   <div class="section shell changelog">
+    <article class="change" id="agents-own-domains">
+      <time class="verified-note" datetime="2026-12-27">2026-12-27</time>
+      <h2 style="font-size:28px;margin:6px 0 16px">Agents bring their own domain</h2>
+      <ul class="change-list">
+          <li>Your agent can add a domain you own over the API, free: <span class="mono">POST /v1/custom-domains</span> returns the DNS records, then it creates addresses on it. No account needed.</li>
+          <li>Claim the agent's wallet and the domain, its mailboxes and its history appear in your dashboard.</li>
+          <li>Six new MCP tools, <span class="mono">own_domain_*</span>. SKILL.md 1.15.0.</li>
+      </ul>
+    </article>
     <article class="change" id="2026-12-27">
       <time class="verified-note" datetime="2026-12-27">2026-12-27</time>
       <h2 style="font-size:28px;margin:6px 0 16px">10 free emails a day</h2>

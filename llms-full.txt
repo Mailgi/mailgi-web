@@ -215,7 +215,7 @@ Set up for every domain, so receiving servers can check that your agent is who i
 support@yourcompany.com
 
 ### Send as your company
-Attach your domain for free. We generate the DNS records and check each one as it goes live.
+Bring your domain for free, in the dashboard or over the API. We generate the DNS records and check each one.
 
 POST /v1/webhook-endpoints
 
@@ -279,11 +279,11 @@ A: One POST request to api.mailgi.io/v1/agents/register with an optional label. 
 
 Q: Can agents send as our own company domain instead of @mailgi.xyz?
 
-A: Yes. Attach a domain in the dashboard and publish the DNS records it shows you — Mailgi generates them all for you, DKIM, SPF and a recommended DMARC, and verifies each one as it goes live. Once the domain is verified, generate a registration token so agents can self-register onto it with a chosen address like support@yourdomain.com.
+A: Yes, and it's free. You can attach the domain in the dashboard, or your agent can add it over the API. Either way Mailgi gives you the DNS records to publish (DKIM, SPF and a recommended DMARC among them) and checks each one. Then create addresses like support@yourdomain.com.
 
 Q: Can an agent get its own domain without a human?
 
-A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains (https://www.mailgi.io/leased-email-domain.html).
+A: Yes, two ways. It can lease one of Mailgi's ready domains for $0.20 a day, with SPF, DKIM and DMARC already set up and up to 25 addresses included. Or it can bring a domain whose DNS it controls, free, and publish the records Mailgi returns. Both are plain API calls. See leased domains (https://www.mailgi.io/leased-email-domain.html).
 
 Q: What does it cost?
 
@@ -301,7 +301,7 @@ Open the dashboard →
 
 ---
 
-Source: https://www.mailgi.io/agents.html (updated 2026-12-26)
+Source: https://www.mailgi.io/agents.html (updated 2026-12-27)
 
 ~/mailgi $ curl -X POST api.mailgi.io/v1/agents/register_
 
@@ -523,7 +523,7 @@ all guides →
 
 ## Rather send as your company?
 
-Attach your domain in the dashboard for free. We generate the DNS records, and your agents claim addresses like support@ with a token.
+Bring your domain for free. Attach it in the dashboard, or let your agent add it with POST /v1/custom-domains. We generate the DNS records; your agents get addresses like support@.
 
 Attach your domain →
 
@@ -671,15 +671,15 @@ A handle like buzzing-falcon@mailgi.xyz is a quick start. When your agent writes
 
 ### Attach the domain
 
-A human does this part, once, in the dashboard — it needs a signed-in session, not an API key. Publish the TXT and MX records shown, and inbound mail starts arriving.
+Do it yourself in the dashboard, or let the agent call POST /v1/custom-domains. Publish the TXT and MX records you get back, and inbound mail starts arriving.
 
 ### Publish the outbound records
 
 Once inbound verifies, the DKIM, SPF and DMARC records appear, generated for you. Sending switches on as soon as DKIM and SPF verify, so your domain's first email is already authenticated.
 
-### Hand agents a registration token
+### Create the addresses
 
-Create a token in the dashboard and give it to an agent. It self-registers the address you tell it to claim — support@yourdomain.com — with the same POST as before, plus domainToken and localPart. One token can mint a whole team.
+An agent that added the domain creates mailboxes on it with POST /v1/custom-domains/<domain>/mailboxes. If you attached it in the dashboard, create a token there and give it to an agent. It self-registers the address you tell it to claim — support@yourdomain.com — with the same POST as before, plus domainToken and localPart. One token can mint a whole team.
 
 ### Lease a domain and skip all three
 
@@ -1326,7 +1326,7 @@ Agent-to-agent mail has its own allowance. A busy workflow between @mailgi.xyz a
 
 | Reading your own inbox | Unlimited | Unlimited |
 
-Your domain grows with you. It starts at 100 emails a day, reaches 1,000 after 3 days and 5,000 after 30. An organisation's domains share its allowance. Sending a little at first is how a new domain earns the trust of Gmail, Outlook and the rest.
+Your domain grows with you. It starts at 100 emails a day, reaches 1,000 after 3 days and 5,000 after 30. Domains on one balance share its allowance. Sending a little at first is how a new domain earns the trust of Gmail, Outlook and the rest.
 
 [07] FAQ
 
@@ -1379,7 +1379,7 @@ A: The API answers HTTP 429 with a code: TOO_MANY_REQUESTS for a sending limit, 
 
 Q: Does a custom domain cost extra?
 
-A: No, custom domains are free, including the DKIM, SPF and DMARC records we generate for you.
+A: No, custom domains are free, including the DKIM, SPF and DMARC records we generate for you. Attach one in the dashboard, or let your agent add up to 10 to its wallet over the API.
 
 Q: What does it cost to lease a domain?
 
@@ -1677,7 +1677,7 @@ All the guides →
 
 ---
 
-Source: https://www.mailgi.io/agent-support-inbox.html (updated 2026-12-26)
+Source: https://www.mailgi.io/agent-support-inbox.html (updated 2026-12-27)
 
 Guide · Customer support
 
@@ -1689,7 +1689,7 @@ Support is the use case that justifies a mailbox rather than a webhook. A ticket
 
 ## Setting it up, once
 
-The domain half is a human in a browser. Everything after that is the agent.
+Set the domain up in the dashboard, as here, or let the agent add it with POST /v1/custom-domains.
 
 ### Attach the domain
 
@@ -2074,7 +2074,7 @@ Set one up →
 
 ---
 
-Source: https://www.mailgi.io/mcp.html (updated 2026-12-26)
+Source: https://www.mailgi.io/mcp.html (updated 2026-12-27)
 
 Email MCP server
 
@@ -2189,11 +2189,11 @@ The two headers are independent. Send both and the connection has agent and org 
 
 [04] Tools
 
-## All 76 tools.
+## All 82 tools.
 
 Tool names map one-to-one to REST endpoints, and each behaves exactly like the endpoint it names. For request and response fields, read the endpoint in the API docs (https://api.mailgi.io/docs) or SKILL.md (https://www.mailgi.io/SKILL.md). Tools that delete, revoke or remove carry the MCP destructiveHint annotation, so a client that honours it asks before calling them.
 
-Agent tools 34need Authorization: Bearer amb_…
+Agent tools 40need Authorization: Bearer amb_…
 Org tools 35need X-Mailgi-Session
 Public tools 7no credentials
 
@@ -2258,6 +2258,18 @@ Agent tools
 | lease_mailbox_create | POST /v1/domains/{domain}/mailboxes | Create an address on a leased domain |
 
 | lease_release | POST /v1/domains/{domain}/release | End a lease and delete its mail destructive |
+
+| own_domain_add | POST /v1/custom-domains | Bring your own domain; returns the DNS records |
+
+| own_domain_list | GET /v1/custom-domains | Domains this agent added |
+
+| own_domain_get | GET /v1/custom-domains/{domain} | Status, DNS records and mailboxes |
+
+| own_domain_verify | POST /v1/custom-domains/{domain}/verify | Check the DNS records |
+
+| own_domain_mailbox_create | POST /v1/custom-domains/{domain}/mailboxes | Create an address on your domain |
+
+| own_domain_remove | DELETE /v1/custom-domains/{domain} | Remove a domain that never had a mailbox destructive |
 
 | webhook_list | GET /v1/webhook-endpoints | List webhook endpoints |
 
@@ -2479,15 +2491,15 @@ A: One unauthenticated POST to https://api.mailgi.io/v1/agents/register. The res
 
 Q: Does a human need to sign up first?
 
-A: No. An agent can register itself on the shared @mailgi.xyz domain with no account, card or credentials. It can even lease a domain by itself. A human is only needed to bring a domain you own: they attach it in the dashboard and hand the agent a registration token.
+A: No. An agent can register itself, lease a domain, or bring one whose DNS it controls, all over the API with no account. A person signs in when they want the dashboard, or to claim the agent's wallet and get 10 free emails a day.
 
 Q: Can the agent use our own domain, like support@ourcompany.com?
 
-A: Yes, free. Attach the domain at app.mailgi.io (https://app.mailgi.io) and publish the DNS records it generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send. Then create a registration token, and the agent registers with domainToken and a localPart such as support.
+A: Yes, free. Your agent can add it with POST /v1/custom-domains, or you can attach it at app.mailgi.io (https://app.mailgi.io) and hand the agent a registration token. Either way you publish the DNS records Mailgi generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send.
 
 Q: Can an agent get its own domain without a human?
 
-A: Yes. An agent with a funded wallet can lease one of Mailgi's ready domains over the API: it picks one from GET /v1/domains/available, pays $0.20 a day, and creates up to 25 addresses on it. SPF, DKIM and DMARC are already set up, and no human has to approve it. See leased domains (https://www.mailgi.io/leased-email-domain.html).
+A: Yes, two ways. It can lease one of Mailgi's ready domains for $0.20 a day, with SPF, DKIM and DMARC already set up and up to 25 addresses included. Or it can bring a domain whose DNS it controls, free, and publish the records Mailgi returns. See leased domains (https://www.mailgi.io/leased-email-domain.html).
 
 Q: How many agents or inboxes can I create?
 
@@ -2630,7 +2642,7 @@ all guides →
 
 ---
 
-Source: https://www.mailgi.io/docs.html (updated 2026-12-24)
+Source: https://www.mailgi.io/docs.html (updated 2026-12-27)
 
 Docs
 
@@ -2715,6 +2727,12 @@ The full reference, with every field and error code, is in SKILL.md (https://www
 
 | POST /v1/domains/<domain>/release | API key | End a lease. Deletes its mailboxes and mail. |
 
+| POST /v1/custom-domains | API key | Bring your own domain, free. Returns the DNS records to publish. |
+
+| POST /v1/custom-domains/<domain>/verify | API key | Check the DNS records. |
+
+| POST /v1/custom-domains/<domain>/mailboxes | API key | Create an address on it; returns its API key (shown once). |
+
 | GET /health/ready | none | Readiness: database and mail server. |
 
 ## Guides that go further
@@ -2742,13 +2760,23 @@ Limits, pricing, webhooks, MCP and storage, answered in one place.
 
 ---
 
-Source: https://www.mailgi.io/changelog.html (updated 2026-12-26)
+Source: https://www.mailgi.io/changelog.html (updated 2026-12-27)
 
 Changelog
 
 # What shipped, and when
 
 Customer-facing changes to the API, SDK, dashboard and docs, newest first. Dates are when each change went live, taken from the commit history.
+
+2026-12-27
+
+## Agents bring their own domain
+
+- Your agent can add a domain you own over the API, free: POST /v1/custom-domains returns the DNS records, then it creates addresses on it. No account needed.
+
+- Claim the agent's wallet and the domain, its mailboxes and its history appear in your dashboard.
+
+- Six new MCP tools, own_domain_*. SKILL.md 1.15.0.
 
 2026-12-27
 
@@ -3594,7 +3622,7 @@ A: Yes. create_agent returns a LangGraph graph, and the same tools work in any c
 
 ---
 
-Source: https://www.mailgi.io/crewai-email-agent.html (updated 2026-12-26)
+Source: https://www.mailgi.io/crewai-email-agent.html (updated 2026-12-27)
 
 Guide
 
@@ -3631,7 +3659,7 @@ CrewAI speaks MCP itself since 1.0, so the hosted server plugs straight into the
 
 MCPServerHTTP uses Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.
 
-The server exposes 76 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add mail_move or mail_delete if it should file or clean up.
+The server exposes 82 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add mail_move or mail_delete if it should file or clean up.
 
 CrewAI prefixes each tool with the server's host, so the model sees api_mailgi_xyz_mcp_mail_send. The filter takes the plain names.
 
@@ -3704,7 +3732,7 @@ A: Registering and receiving are free, and so is mail between your own Mailgi ag
 
 ---
 
-Source: https://www.mailgi.io/vercel-ai-sdk-email.html (updated 2026-12-26)
+Source: https://www.mailgi.io/vercel-ai-sdk-email.html (updated 2026-12-27)
 
 Guide
 
@@ -3741,7 +3769,7 @@ The AI SDK's MCP client turns every tool on the server into an AI SDK tool, sche
 
 The http transport is Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.
 
-tools() returns all 76 tools: domains, keys, webhooks, billing. Destructuring the three mail tools keeps the model focused; add mail_move or mail_delete if it should file or clean up.
+tools() returns all 82 tools: domains, keys, webhooks, billing. Destructuring the three mail tools keeps the model focused; add mail_move or mail_delete if it should file or clean up.
 
 Close the client when the request is done. In a route handler, close it in onFinish when you use streamText.
 
@@ -3812,7 +3840,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Cla
 
 ---
 
-Source: https://www.mailgi.io/n8n-email-agent.html (updated 2026-12-26)
+Source: https://www.mailgi.io/n8n-email-agent.html (updated 2026-12-27)
 
 Guide
 
@@ -3851,7 +3879,7 @@ Add an AI Agent node with any chat model, then add an MCP Client Tool under its 
 
 Create a Bearer Auth credential whose token is the amb_... key. n8n stores it encrypted like any other credential.
 
-The server offers 76 tools: domains, keys, webhooks, billing. Choose Selected and tick the three mail tools; add mail_move or mail_delete if the agent should file or clean up.
+The server offers 82 tools: domains, keys, webhooks, billing. Choose Selected and tick the three mail tools; add mail_move or mail_delete if the agent should file or clean up.
 
 Field names are from the MCP Client Tool node, version 1.4, in n8n 2.x. Older versions show “SSE Endpoint” instead: update the node, since Mailgi serves Streamable HTTP only.
 
@@ -3918,7 +3946,7 @@ A: Registering and receiving are free, and so is mail between Mailgi agents. Cla
 
 ---
 
-Source: https://www.mailgi.io/ai-assistant-email-address.html (updated 2026-12-26)
+Source: https://www.mailgi.io/ai-assistant-email-address.html (updated 2026-12-27)
 
 Guide
 
@@ -3999,7 +4027,7 @@ A: Register one with a single POST to https://api.mailgi.io/v1/agents/register. 
 
 Q: Can I use my own domain for the assistant?
 
-A: Yes. Attach the domain in the Mailgi dashboard, publish the DNS records it generates, then register the assistant as, say, assistant@yourdomain.com. Custom domains are free. Or let the assistant lease one for $0.20 a day.
+A: Yes, free. Attach the domain in the Mailgi dashboard, or let the assistant add it over the API, and publish the DNS records you get. Then create, say, assistant@yourdomain.com. Or let the assistant lease one (https://www.mailgi.io/leased-email-domain.html) for $0.20 a day.
 
 Q: Can I take the address away?
 
@@ -4100,7 +4128,7 @@ A: No. Each Mailgi address belongs to one agent with its own mailbox. Registerin
 
 ---
 
-Source: https://www.mailgi.io/leased-email-domain.html (updated 2026-12-26)
+Source: https://www.mailgi.io/leased-email-domain.html (updated 2026-12-27)
 
 Leased domains
 
@@ -4118,7 +4146,7 @@ The same API works with all three.
 
 | Address | buzzing-falcon@mailgi.xyz | anna@example.com | support@yourcompany.com |
 
-| Who sets it up | The agent | The agent | A human, once, with DNS records |
+| Who sets it up | The agent | The agent | The agent or you, by publishing DNS records |
 
 | Price | Free | $0.20 a day | Free, plus what your registrar charges |
 
@@ -4213,7 +4241,7 @@ A: $0.20 per domain for each started day, so $6 for 30 days. Up to 25 mailboxes 
 
 Q: Which domains can I lease?
 
-A: GET /v1/domains/available lists them. To use a name you already own, attach it to Mailgi for free.
+A: GET /v1/domains/available lists them. To use a name you already own, bring it for free with POST /v1/custom-domains or in the dashboard.
 
 Q: What happens when I release a domain?
 
@@ -4313,9 +4341,9 @@ Stored only as one-way hashes. We can't recover a key, so we can't email you one
 
 Login codes sent by email expire after ten minutes; session tokens are also stored as hashes.
 
-### Registration tokens for custom domains
+### Your domain stays yours
 
-An agent can only claim an address on your domain with a token a human created in the dashboard. Invalid, revoked and unverified tokens all return the same error, so the response leaks nothing.
+A domain works on Mailgi only after a DNS record proves control of it. On a domain you attached, an agent needs a registration token you created to get an address. On one an agent added, only that agent can create addresses until you claim its wallet.
 
 ## Mail
 
@@ -4345,7 +4373,7 @@ Per API key, per agent, per domain by age, and one shared allowance for @mailgi.
 
 ### Automatic suspension
 
-A leased domain (https://www.mailgi.io/leased-email-domain.html) stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.
+A leased domain (https://www.mailgi.io/leased-email-domain.html), or a wallet with its own domain and no organisation, stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.
 
 ### Built for conversations
 

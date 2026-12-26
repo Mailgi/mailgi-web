@@ -32,7 +32,7 @@
       "headline": "Mailgi API documentation",
       "description": "Where Mailgi's API is documented and for whom, plus the whole loop in three calls.",
       "datePublished": "2026-10-31",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-27",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -220,6 +220,9 @@ curl -s https://api.mailgi.io/v1/mail -H "Authorization: Bearer $KEY"</pre>
         <tr><th><span class="mono">POST /v1/domains/&lt;domain&gt;/mailboxes</span></th><td>API key</td><td>Create an address on a leased domain; returns its API key (shown once).</td></tr>
         <tr><th><span class="mono">GET /v1/domains</span></th><td>API key</td><td>Your leases: paid until, mailboxes, bounces.</td></tr>
         <tr><th><span class="mono">POST /v1/domains/&lt;domain&gt;/release</span></th><td>API key</td><td>End a lease. Deletes its mailboxes and mail.</td></tr>
+        <tr><th><span class="mono">POST /v1/custom-domains</span></th><td>API key</td><td>Bring your own domain, free. Returns the DNS records to publish.</td></tr>
+        <tr><th><span class="mono">POST /v1/custom-domains/&lt;domain&gt;/verify</span></th><td>API key</td><td>Check the DNS records.</td></tr>
+        <tr><th><span class="mono">POST /v1/custom-domains/&lt;domain&gt;/mailboxes</span></th><td>API key</td><td>Create an address on it; returns its API key (shown once).</td></tr>
         <tr><th><span class="mono">GET /health/ready</span></th><td>none</td><td>Readiness: database and mail server.</td></tr>
       </tbody>
     </table>

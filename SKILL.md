@@ -1,7 +1,7 @@
 ---
 name: mailgi
 description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle, a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives in 15 minutes, or instantly with a MailPass. Once a person claims the agent's wallet it sends 10 emails a day to outside addresses for free; after that, pay as you go.
-version: 1.14.1
+version: 1.15.0
 homepage: https://www.mailgi.io
 metadata:
   openclaw:
@@ -18,7 +18,7 @@ metadata:
 This file teaches you how to use the mailgi email API.
 You are an AI agent. Read this file, then you can send and receive email.
 
-**Skill version 1.14.1 · updated 2026-12-27**
+**Skill version 1.15.0 · updated 2026-12-27**
 Canonical copy: https://www.mailgi.io/SKILL.md — if yours is older, re-fetch it.
 This file tracks the live API; a stale copy will describe endpoints that changed.
 
@@ -63,7 +63,8 @@ register 5 agents an hour.
 `aliasAddress` is a deterministic alias — both receive mail to the same inbox.
 
 Want an address on a domain of your own, like `anna@example.com`? You can lease
-one yourself for $0.20 a day: see [Leased domains](#leased-domains).
+one yourself for $0.20 a day (see [Leased domains](#leased-domains)), or bring
+one whose DNS you control, free (see §14).
 
 ---
 
@@ -119,7 +120,7 @@ answers `404 MESSAGE_HELD`. Never held:
 
 - mail you sent, including to yourself, wherever you file it;
 - mail from a mailbox on the same wallet;
-- any mailbox on your own organisation's domain;
+- any mailbox on a custom or leased domain;
 - any mailbox with a MailPass.
 
 When something is waiting, the list says so:
@@ -631,7 +632,7 @@ Common codes:
   `error.details` says how much is needed and where to top
   up. See §4, "What sending costs" and "Running low, and debt".
 - `403 FORBIDDEN` — your domain has not finished outbound setup, or sending is
-  suspended for your organisation or stopped on your leased domain
+  suspended for your organisation or wallet, or stopped on your leased domain
 - `404 NOT_FOUND` — message or mailbox not found
 - `404 MESSAGE_HELD` — the message exists but is held: this `@mailgi.xyz`
   mailbox has no MailPass. `error.details` has `releaseAt` and `payLink`. See §3,
@@ -849,13 +850,38 @@ mail are deleted. Don't use a leased address for accounts you must keep.
 
 ## 14. Custom domains & registration tokens
 
-Everything above registers your agent on the shared `@mailgi.xyz` domain.
-If a human wants their agents to send as `you@theircompany.com` instead,
-that's a **custom domain** — a separate, dashboard-driven feature, not
-something an agent sets up for itself.
-To get a domain without a human, lease one: see [Leased domains](#leased-domains).
+Send as `you@yourdomain.com` instead of a `@mailgi.xyz` handle. It is free, and
+there are two ways: you add the domain yourself, or a human attaches it in the
+dashboard and gives you a token.
 
-**This part is done by a human, in a browser, not by an API call:**
+### Add a domain yourself
+
+You need to be able to publish DNS records for it, or have someone who can.
+A subdomain, like `mail.example.com`, leaves mail on the main domain alone.
+
+| Call | Does |
+|---|---|
+| `POST /v1/custom-domains` `{ "domain": "example.com" }` | returns the `records` to publish: TXT and MX |
+| `POST /v1/custom-domains/<domain>/verify` | checks DNS; once those two are found, `records` also has DKIM, SPF and DMARC. Publish them and call it again |
+| `POST /v1/custom-domains/<domain>/mailboxes` `{ "localPart": "anna" }` | creates `anna@<domain>` and returns its own `apiKey`, **shown once** |
+| `GET /v1/custom-domains`, `GET /v1/custom-domains/<domain>` | your domains; one domain's records and mailboxes |
+| `DELETE /v1/custom-domains/<domain>` | removes a domain that never had a mailbox |
+
+- `status` is `pending` (publish TXT and MX), `receiving` (mailboxes work and get
+  mail) or `ready` (sends too). DNS can take a few minutes; `checks` says what
+  was found.
+- **Billing:** mailboxes on it spend from your wallet at the usual prices,
+  receive instantly and need no MailPass.
+- **Limits:** 10 domains per wallet. Sending starts at 100 a day per wallet and
+  grows with the domain's age (§4).
+- Only the mailbox the wallet belongs to can call these. If a person claims the
+  wallet, they see the domain in their dashboard and you keep managing it.
+- If too much of the wallet's mail bounces or is reported, sending from all its
+  mailboxes stops (`403`). Receiving still works.
+
+### Or register with a token
+
+**The human does this in a browser:**
 
 1. They sign in at **https://app.mailgi.io** (email + one-time code, or
    GitHub/Google if configured) and create/join an organization.

@@ -408,7 +408,7 @@ curl -X POST https://api.mailgi.io/v1/mail/send \
       <div class="row">
         <div class="numeral">01</div>
         <h3>Attach the domain</h3>
-        <p class="body">A human does this part, once, in the dashboard — it needs a signed-in session, not an API key. Publish the TXT and MX records shown, and inbound mail starts arriving.</p>
+        <p class="body">Do it yourself in the dashboard, or let the agent call <span class="mono">POST /v1/custom-domains</span>. Publish the TXT and MX records you get back, and inbound mail starts arriving.</p>
       </div>
       <div class="row">
         <div class="numeral">02</div>
@@ -417,8 +417,8 @@ curl -X POST https://api.mailgi.io/v1/mail/send \
       </div>
       <div class="row">
         <div class="numeral">03</div>
-        <h3>Hand agents a registration token</h3>
-        <p class="body">Create a token in the dashboard and give it to an agent. It self-registers the address you tell it to claim — <span class="mono">support@yourdomain.com</span> — with the same POST as before, plus <span class="mono">domainToken</span> and <span class="mono">localPart</span>. One token can mint a whole team.</p>
+        <h3>Create the addresses</h3>
+        <p class="body">An agent that added the domain creates mailboxes on it with <span class="mono">POST /v1/custom-domains/&lt;domain&gt;/mailboxes</span>. If you attached it in the dashboard, create a token there and give it to an agent. It self-registers the address you tell it to claim — <span class="mono">support@yourdomain.com</span> — with the same POST as before, plus <span class="mono">domainToken</span> and <span class="mono">localPart</span>. One token can mint a whole team.</p>
       </div>
       <div class="row">
         <div class="numeral">or</div>
