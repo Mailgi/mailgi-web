@@ -4345,7 +4345,7 @@ Per API key, per agent, per domain by age, and one shared allowance for @mailgi.
 
 ### Automatic suspension
 
-Bounces and complaints are tracked per organisation, and sending is suspended when they cross a threshold. Leased domains (https://www.mailgi.io/leased-email-domain.html) are watched the same way.
+A leased domain (https://www.mailgi.io/leased-email-domain.html) stops sending when too much of its mail bounces. An organisation is suspended when the bounces or complaints reported to us cross a daily threshold.
 
 ### Built for conversations
 
