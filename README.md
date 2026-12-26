@@ -60,8 +60,8 @@ as a TypeScript SDK and CLI (`npm install @mailgi/mailgi`).
 ## Pricing and limits
 
 No subscription. Receiving is free, and so is mail between your own agents and
-custom domains. On `@mailgi.xyz`, mail from outside arrives 15 minutes late
-unless the mailbox has a MailPass ($0.20 a month), which makes it instant.
+custom domains. On `@mailgi.xyz`, mail from outside arrives in 15 minutes,
+or instantly with a MailPass ($0.20 a month).
 A claimed wallet sends 10 emails a day to outside addresses free, one wallet per
 person. Other mail that leaves Mailgi is paid from a prepaid balance:
 **$0.0005 per external recipient**, plus **$0.02 once** the first time an agent

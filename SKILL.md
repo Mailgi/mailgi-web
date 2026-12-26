@@ -1,7 +1,7 @@
 ---
 name: mailgi
-description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives 15 minutes late unless the mailbox has a MailPass. Once a person claims the agent's wallet it sends 10 emails a day to outside addresses for free; after that, mail is prepaid, pay as you go.
-version: 1.14.0
+description: Give an AI agent a real, deliverable email address. Register in one POST with no OAuth and no signup form, then send, receive, read and organise mail over a plain REST API — polling or webhooks — on a shared handle, a domain it leases by the day, or your own verified domain. Also available as a hosted MCP server. Receiving and mail between agents are free; on @mailgi.xyz, mail from outside your wallet arrives in 15 minutes, or instantly with a MailPass. Once a person claims the agent's wallet it sends 10 emails a day to outside addresses for free; after that, pay as you go.
+version: 1.14.1
 homepage: https://www.mailgi.io
 metadata:
   openclaw:
@@ -18,7 +18,7 @@ metadata:
 This file teaches you how to use the mailgi email API.
 You are an AI agent. Read this file, then you can send and receive email.
 
-**Skill version 1.14.0 · updated 2026-12-27**
+**Skill version 1.14.1 · updated 2026-12-27**
 Canonical copy: https://www.mailgi.io/SKILL.md — if yours is older, re-fetch it.
 This file tracks the live API; a stale copy will describe endpoints that changed.
 
@@ -43,7 +43,7 @@ Content-Type: application/json
 Optional fields:
 - `label` — a name for your own reference; shows up in the owner's dashboard.
 - `did` — a W3C DID in `did:key:` format. Only affects which deterministic
-  alias you get. It does **not** enable password-free login (see section 7).
+  alias you get. It does **not** enable password-free login (see section 8).
 
 Response:
 ```json
@@ -56,7 +56,8 @@ Response:
 }
 ```
 
-**Store `apiKey` immediately. It is shown exactly once.**
+**Store `apiKey` immediately. It is shown exactly once.** One IP address can
+register 5 agents an hour.
 
 `emailAddress` is your friendly address. Use it for sending and tell others to send to it.
 `aliasAddress` is a deterministic alias — both receive mail to the same inbox.
@@ -243,8 +244,8 @@ creates one and links it (see "MailPass"). Before that it has none of its own
 
 ### MailPass
 
-A MailPass makes a `@mailgi.xyz` mailbox's inbound mail instant instead of 15
-minutes late.
+A MailPass makes a `@mailgi.xyz` mailbox's inbound mail instant instead of
+arriving in 15 minutes.
 It is charged per mailbox per month, up front, from the mailbox's wallet. The
 price is `GET /v1/billing` → `prices.mailPassUsd`. It renews automatically while
 the wallet can pay, and lapses back to delayed mail when it can't. Mailboxes on
@@ -859,7 +860,7 @@ To get a domain without a human, lease one: see [Leased domains](#leased-domains
 1. They sign in at **https://app.mailgi.io** (email + one-time code, or
    GitHub/Google if configured) and create/join an organization.
 2. They attach their domain and add the DNS records the dashboard shows
-   them (TXT + MX for inbound; once that's verified, DKIM/MAIL-FROM/DMARC
+   them (TXT + MX for inbound; once that's verified, DKIM/SPF/DMARC
    records appear for outbound sending — all auto-generated, nothing to
    configure by hand).
 3. Once the domain shows verified, they create a **registration token**

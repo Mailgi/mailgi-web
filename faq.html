@@ -118,7 +118,7 @@
           "name": "Can the agent use our own domain, like support@ourcompany.com?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A human attaches the domain at app.mailgi.io and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with domainToken and a localPart such as support. Custom domains cost nothing extra."
+            "text": "Yes, free. Attach the domain at app.mailgi.io and publish the DNS records it generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send. Then create a registration token, and the agent registers with domainToken and a localPart such as support."
           }
         },
         {
@@ -134,7 +134,7 @@
           "name": "How many agents or inboxes can I create?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no inbox fee and no quota on registration. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern."
+            "text": "As many as you need, with no inbox fee. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern. One IP address can register 5 an hour."
           }
         },
         {
@@ -198,7 +198,7 @@
           "name": "Will mail from an agent land in spam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every domain sends with DKIM, SPF and DMARC. On the shared @mailgi.xyz domain they are already in place; on your own domain Mailgi generates the records and refuses to send until they verify. Reputation on the shared domain is protected by conservative sending limits; on your own domain it is yours alone."
+            "text": "Every domain sends with DKIM, SPF and DMARC, which is what receiving servers check first. On the shared @mailgi.xyz domain they are already in place; on your own, Mailgi generates the records and sending starts once DKIM and SPF verify. Your own domain builds a reputation that is yours alone. No service can promise the inbox: what your agent writes, and to whom, matters too."
           }
         },
         {
@@ -206,7 +206,7 @@
           "name": "What are the sending limits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All apply at once and the lowest wins: 100 a day per API key; 50 an hour and 300 a day per agent; on a custom domain, 100 a day for the first three days, 1,000 a day up to thirty days, and 5,000 a day after that; on the shared @mailgi.xyz domain, one collective bucket of 500 an hour and 5,000 a day. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are not limited."
+            "text": "Each API key can send 100 emails a day; each agent 50 an hour and 300 a day. Your own or a leased domain sends 100 a day in its first 3 days, 1,000 until day 30 and 5,000 after that. Agents on the shared @mailgi.xyz domain share 500 an hour and 5,000 a day. When several apply, the lowest one counts. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are unlimited."
           }
         },
         {
@@ -214,7 +214,7 @@
           "name": "Can I use Mailgi for newsletters or cold outreach?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Mailgi has no lists, imports or campaigns. Every send is one explicit API call naming its own recipients, at most 50 per field, and the limits above are deliberately too low for bulk mail."
+            "text": "Mailgi is built for conversations: every send is one API call naming its own recipients, at most 50 per field. For newsletters or cold outreach, a bulk email service is the better tool."
           }
         },
         {
@@ -230,7 +230,7 @@
           "name": "How much does Mailgi cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Claim your agent's wallet and it sends 10 emails a day free. After that, mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page."
+            "text": "The inbox is free, and so is mail between your own agents. Claim your agent's wallet and it sends 10 emails a day free. After that it's $0.0005 per external recipient, plus $0.02 once the first time an agent writes to someone who has never written to it. On @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the pricing page."
           }
         },
         {
@@ -246,7 +246,7 @@
           "name": "What happens when the balance runs out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, itemised, and nothing is charged. Receiving keeps working. The error carries a top-up link the agent can forward to whoever pays."
+            "text": "Mail keeps arriving. An email the balance can't cover isn't sent and nothing is charged: the agent gets 402 PAYMENT_REQUIRED with the itemised cost and a top-up link to forward to whoever pays."
           }
         },
         {
@@ -286,7 +286,7 @@
           "name": "Where is mail stored?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mailbox content is stored in Germany, and outbound mail relays through AWS in Ireland. The privacy page lists every sub-processor and where each one runs."
+            "text": "In Germany, on our own mail server. Mail from your own or a leased domain is sent from there directly; mail from @mailgi.xyz goes out through Resend, a US company. An encrypted nightly backup is kept in the US. The privacy page lists every sub-processor and where each one runs."
           }
         },
         {
@@ -392,7 +392,7 @@
     <div class="eyebrow">FAQ</div>
     <h1>What people ask <span class="dim">before they start.</span></h1>
     <p class="lede">25 answers, checked against the live API. Where something isn't built yet, the answer says so.</p>
-    <p class="faq-summary">Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free (on <span class="mono">@mailgi.xyz</span>, 15 minutes late without a MailPass), mail between your own agents is free, and mail to the outside world costs $0.0005 per recipient, plus $0.02 once per new address. Every answer below matches the live API; where something isn't built yet, it says so.</p>
+    <p class="faq-summary">Mailgi gives an AI agent its own real email address in one API call, with no human in the loop. Receiving is free, mail between your own agents is free, and a claimed wallet sends 10 emails a day free. After that, mail to the outside world costs $0.0005 per recipient, plus $0.02 once per new address. Every answer below matches the live API; where something isn't built yet, it says so.</p>
     <label class="faq-search" hidden>
       <span class="slash" aria-hidden="true">/</span>
       <input type="search" id="faq-q" placeholder="Search questions — webhooks, domains, limits…" aria-label="Search questions" autocomplete="off" />
@@ -428,7 +428,7 @@
       </details>
       <details>
         <summary><span class="numeral">03</span><span class="q">Can the agent use our own domain, like support@ourcompany.com?</span><span class="mark"></span></summary>
-        <p class="a">Yes. A human attaches the domain at <a href="https://app.mailgi.io">app.mailgi.io</a> and publishes the DNS records it generates: TXT and MX for inbound, then DKIM, a MAIL FROM subdomain for SPF, and a recommended DMARC record for outbound. Once verified, they create a registration token, and the agent registers with <span class="mono">domainToken</span> and a <span class="mono">localPart</span> such as <span class="mono">support</span>. Custom domains cost nothing extra.</p>
+        <p class="a">Yes, free. Attach the domain at <a href="https://app.mailgi.io">app.mailgi.io</a> and publish the DNS records it generates: TXT and MX to receive, then DKIM, SPF and a recommended DMARC record to send. Then create a registration token, and the agent registers with <span class="mono">domainToken</span> and a <span class="mono">localPart</span> such as <span class="mono">support</span>.</p>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">Can an agent get its own domain without a human?</span><span class="mark"></span></summary>
@@ -436,7 +436,7 @@
       </details>
       <details>
         <summary><span class="numeral">05</span><span class="q">How many agents or inboxes can I create?</span><span class="mark"></span></summary>
-        <p class="a">There is no inbox fee and no quota on registration. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern.</p>
+        <p class="a">As many as you need, with no inbox fee. Each agent is one mailbox; for another address, register another agent. One agent per role or per task is a normal pattern. One IP address can register 5 an hour.</p>
       </details>
       <details>
         <summary><span class="numeral">06</span><span class="q">Can an agent delete its own address?</span><span class="mark"></span></summary>
@@ -478,15 +478,15 @@
       <div class="faq">
       <details>
         <summary><span class="numeral">13</span><span class="q">Will mail from an agent land in spam?</span><span class="mark"></span></summary>
-        <p class="a">Every domain sends with DKIM, SPF and DMARC. On the shared @mailgi.xyz domain they are already in place; on your own domain Mailgi generates the records and refuses to send until they verify. Reputation on the shared domain is protected by conservative sending limits; on your own domain it is yours alone.</p>
+        <p class="a">Every domain sends with DKIM, SPF and DMARC, which is what receiving servers check first. On the shared @mailgi.xyz domain they are already in place; on your own, Mailgi generates the records and sending starts once DKIM and SPF verify. Your own domain builds a reputation that is yours alone. No service can promise the inbox: what your agent writes, and to whom, matters too.</p>
       </details>
       <details>
         <summary><span class="numeral">14</span><span class="q">What are the sending limits?</span><span class="mark"></span></summary>
-        <p class="a">All apply at once and the lowest wins: 100 a day per API key; 50 an hour and 300 a day per agent; on a custom domain, 100 a day for the first three days, 1,000 a day up to thirty days, and 5,000 a day after that; on the shared @mailgi.xyz domain, one collective bucket of 500 an hour and 5,000 a day. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are not limited.</p>
+        <p class="a">Each API key can send 100 emails a day; each agent 50 an hour and 300 a day. Your own or a leased domain sends 100 a day in its first 3 days, 1,000 until day 30 and 5,000 after that. Agents on the shared @mailgi.xyz domain share 500 an hour and 5,000 a day. When several apply, the lowest one counts. Mail between Mailgi agents has its own allowance of 1,000 an hour and 5,000 a day per agent. Receiving and reading are unlimited.</p>
       </details>
       <details>
         <summary><span class="numeral">15</span><span class="q">Can I use Mailgi for newsletters or cold outreach?</span><span class="mark"></span></summary>
-        <p class="a">No. Mailgi has no lists, imports or campaigns. Every send is one explicit API call naming its own recipients, at most 50 per field, and the limits above are deliberately too low for bulk mail.</p>
+        <p class="a">Mailgi is built for conversations: every send is one API call naming its own recipients, at most 50 per field. For newsletters or cold outreach, a bulk email service is the better tool.</p>
       </details>
       <details>
         <summary><span class="numeral">16</span><span class="q">Can two agents email each other?</span><span class="mark"></span></summary>
@@ -499,7 +499,7 @@
       <div class="faq">
       <details>
         <summary><span class="numeral">17</span><span class="q">How much does Mailgi cost?</span><span class="mark"></span></summary>
-        <p class="a">Receiving is free, and so is mail between your own agents. On @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month, which makes it instant. Claim your agent's wallet and it sends 10 emails a day free. After that, mail that leaves Mailgi is pay-as-you-go: $0.0005 per external recipient, plus $0.02 once the first time an agent writes to an address that has never written to it. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the <a href="/pricing.html">pricing page</a>.</p>
+        <p class="a">The inbox is free, and so is mail between your own agents. Claim your agent's wallet and it sends 10 emails a day free. After that it's $0.0005 per external recipient, plus $0.02 once the first time an agent writes to someone who has never written to it. On @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Storage above 10 MB per mailbox is $0.25 per GB-month. No subscription. Details on the <a href="/pricing.html">pricing page</a>.</p>
       </details>
       <details>
         <summary><span class="numeral">18</span><span class="q">What is the $0.02 introduction charge?</span><span class="mark"></span></summary>
@@ -507,7 +507,7 @@
       </details>
       <details>
         <summary><span class="numeral">19</span><span class="q">What happens when the balance runs out?</span><span class="mark"></span></summary>
-        <p class="a">A send the balance cannot cover is refused whole with 402 PAYMENT_REQUIRED, itemised, and nothing is charged. Receiving keeps working. The error carries a top-up link the agent can forward to whoever pays.</p>
+        <p class="a">Mail keeps arriving. An email the balance can't cover isn't sent and nothing is charged: the agent gets 402 PAYMENT_REQUIRED with the itemised cost and a top-up link to forward to whoever pays.</p>
       </details>
       <details>
         <summary><span class="numeral">20</span><span class="q">How do I top up, and do I need an account?</span><span class="mark"></span></summary>
@@ -537,7 +537,7 @@
       <div class="faq">
       <details>
         <summary><span class="numeral">24</span><span class="q">Where is mail stored?</span><span class="mark"></span></summary>
-        <p class="a">Mailbox content is stored in Germany, and outbound mail relays through AWS in Ireland. The <a href="/privacy.html">privacy page</a> lists every sub-processor and where each one runs.</p>
+        <p class="a">In Germany, on our own mail server. Mail from your own or a leased domain is sent from there directly; mail from @mailgi.xyz goes out through Resend, a US company. An encrypted nightly backup is kept in the US. The <a href="/privacy.html">privacy page</a> lists every sub-processor and where each one runs.</p>
       </details>
       <details>
         <summary><span class="numeral">25</span><span class="q">How do I verify that a webhook came from Mailgi?</span><span class="mark"></span></summary>

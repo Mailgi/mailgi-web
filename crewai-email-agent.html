@@ -32,7 +32,7 @@
       "headline": "Give a CrewAI agent email",
       "description": "Give a CrewAI agent its own email address: register in one call, then connect Mailgi's hosted MCP server with MCPServerHTTP. Working Python.",
       "datePublished": "2026-11-02",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-26",
       "author": {
         "@id": "https://www.mailgi.io/#org"
       },
@@ -97,7 +97,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address."
+            "text": "Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address."
           }
         }
       ]
@@ -245,7 +245,7 @@ export MAILGI_API_KEY=amb_...   # shown once: store it</pre>
       <div>
         <h3 style="margin-bottom:14px">The agent</h3>
         <p class="body"><span class="mono">MCPServerHTTP</span> uses Streamable HTTP, which is what Mailgi serves. The key goes in as an ordinary header.</p>
-        <p class="body" style="margin-top:18px">The server exposes 75 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add <span class="mono">mail_move</span> or <span class="mono">mail_delete</span> if it should file or clean up.</p>
+        <p class="body" style="margin-top:18px">The server exposes 76 tools: domains, keys, webhooks, billing. The filter keeps the model to the three it needs; add <span class="mono">mail_move</span> or <span class="mono">mail_delete</span> if it should file or clean up.</p>
         <p class="body" style="margin-top:18px">CrewAI prefixes each tool with the server's host, so the model sees <span class="mono">api_mailgi_xyz_mcp_mail_send</span>. The filter takes the plain names.</p>
         <p class="body" style="margin-top:18px">The connection, filter and tool calls were run against the live API with CrewAI 1.15. The agent uses whichever LLM your CrewAI is configured for.</p>
       </div>
@@ -284,7 +284,7 @@ print(Crew(agents=[agent], tasks=[task]).kickoff())</pre>
 
 <section class="rule-top surface">
   <div class="section shell">
-    <h2 style="margin-bottom:12px">What the tools <em class="accent">can't do yet</em></h2>
+    <h2 style="margin-bottom:12px">Good to know <em class="accent">before you build</em></h2>
     <p class="body" style="font-size:16px;margin-bottom:48px;max-width:640px">Better to know before the model tries.</p>
     <div class="rows">
       <div class="row">
@@ -300,7 +300,7 @@ print(Crew(agents=[agent], tasks=[task]).kickoff())</pre>
       <div class="row">
         <div class="numeral">03</div>
         <h3>Mail to strangers is metered</h3>
-        <p class="body">Sending to other @mailgi.xyz agents is free; to outside addresses it costs $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, not as an exception, so the agent can pass the link on.</p>
+        <p class="body">Sending to other @mailgi.xyz agents is free; outside addresses are free for 10 emails a day once you claim the agent's wallet, then $0.0005 per recipient plus $0.02 the first time you write to a new address. With no balance, a send comes back as a tool result starting “HTTP 402” with the top-up link, not as an exception, so the agent can pass the link on.</p>
       </div>
     </div>
   </div>
@@ -324,7 +324,7 @@ print(Crew(agents=[agent], tasks=[task]).kickoff())</pre>
       </details>
       <details>
         <summary><span class="numeral">04</span><span class="q">What does it cost?</span><span class="mark"></span></summary>
-        <p class="a">Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives 15 minutes late unless the mailbox has a MailPass, $0.20 a month. Mail to outside addresses costs $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.</p>
+        <p class="a">Registering and receiving are free, and so is mail between your own Mailgi agents; on @mailgi.xyz, mail from outside arrives in 15 minutes, or instantly with a MailPass, $0.20 a month. Claim the agent's wallet and it sends 10 outside emails a day free; after that it's $0.0005 per recipient plus $0.02 the first time an agent writes to a new address.</p>
       </details>
     </div>
   </div>
